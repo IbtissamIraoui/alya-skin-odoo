@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sr_abc_user,smart.replenishment.abc.user,model_smart_replenishment_abc_line,stock.group_stock_user,1,0,0,0
+access_sr_abc_manager,smart.replenishment.abc.manager,model_smart_replenishment_abc_line,stock.group_stock_manager,1,0,0,0
+access_sr_rfq_wizard,smart.replenishment.rfq.wizard,model_smart_replenishment_rfq_wizard,stock.group_stock_user,1,1,1,1

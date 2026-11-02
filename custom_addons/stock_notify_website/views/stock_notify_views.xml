@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_notify_request_list" model="ir.ui.view">
+        <field name="name">stock.notify.request.list</field>
+        <field name="model">stock.notify.request</field>
+        <field name="arch" type="xml">
+            <list string="Demandes de disponibilité"
+                  decoration-success="state == 'notified'"
+                  decoration-danger="state == 'error'">
+                <field name="create_date" string="Créée le"/>
+                <field name="product_tmpl_id"/>
+                <field name="email"/>
+                <field name="state" widget="badge"/>
+                <field name="mail_state"/>
+                <field name="notified_at"/>
+                <field name="error_message" optional="hide"/>
+                <button name="action_retry" type="object" string="Réessayer"
+                        invisible="state != 'error'" groups="stock.group_stock_manager"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="stock_notify_request_form" model="ir.ui.view">
+        <field name="name">stock.notify.request.form</field>
+        <field name="model">stock.notify.request</field>
+        <field name="arch" type="xml">
+            <form string="Demande de disponibilité">
+                <header>
+                    <button name="action_retry" type="object" string="Réessayer"
+                            class="btn-primary" invisible="state != 'error'"
+                            groups="stock.group_stock_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,notified,error"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="product_tmpl_id"/>
+                        <field name="email"/>
+                        <field name="mail_id"/>
+                        <field name="mail_state"/>
+                        <field name="notified_at"/>
+                        <field name="error_message" invisible="not error_message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="stock_notify_request_action" model="ir.actions.act_window">
+        <field name="name">Demandes de disponibilité</field>
+        <field name="res_model">stock.notify.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="stock_notify_request_menu"
+              name="Demandes de disponibilité"
+              parent="stock.menu_stock_root"
+              action="stock_notify_request_action"
+              sequence="80"
+              groups="stock.group_stock_user"/>
+</odoo>

@@ -1,0 +1,6 @@
+﻿id,name,country_code,city,email
+supplier_kbeauty,Import K-beauty,KR,Fès,contact@kbeauty.example.invalid
+supplier_japan,Import japonais,JP,Casablanca,contact@japan.example.invalid
+supplier_europe,Distributeur européen,FR,Rabat,contact@europe.example.invalid
+supplier_morocco,Cosmétiques marocains,MA,Fès,contact@maroc.example.invalid
+supplier_backup,Fournisseur pharmaceutique de secours,MA,Casablanca,contact@backup.example.invalid

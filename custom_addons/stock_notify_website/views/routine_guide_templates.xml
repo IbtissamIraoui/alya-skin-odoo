@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="alyaskin_routine_guide" name="Alya Skin - Guide de choix">
+        <t t-call="website.layout">
+            <main id="wrap" class="alyaskin-guide">
+                <section class="alya-guide-hero">
+                    <div class="container">
+                        <p class="alya-eyebrow">LE CONSEIL ALYA SKIN</p>
+                        <h1>Un petit guide pour trouver votre prochain soin.</h1>
+                        <p>Répondez à quelques questions pour mieux comprendre votre peau et obtenir une routine simple avec des produits disponibles. Ce guide est gratuit.</p>
+                        <span class="alya-guide-badge"><span class="fa fa-lightbulb-o" aria-hidden="true"/> Guide intelligent basé sur le catalogue</span>
+                        <p class="mt-3"><a href="/guide-routine-premium" class="alya-text-link">Essayer le conseiller de routine Alya →</a></p>
+                    </div>
+                </section>
+                <section class="container alya-guide-content">
+                    <div class="alya-guide-form-card">
+                        <form action="/guide-routine" method="post" class="alya-guide-form">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="alya-guide-step">
+                                <span class="alya-guide-step__number">01</span>
+                                <label for="alya_skin_type">Quel est votre type de peau ?</label>
+                                <select id="alya_skin_type" name="skin_type" class="form-select" required="required">
+                                    <option value="" disabled="disabled" t-att-selected="not answers.get('skin_type')">Choisissez une réponse</option>
+                                    <option t-foreach="skin_types.items()" t-as="item" t-att-value="item[0]" t-att-selected="item[0] == answers.get('skin_type')" t-out="item[1]"/>
+                                </select>
+                            </div>
+                            <div class="alya-guide-step">
+                                <span class="alya-guide-step__number">02</span>
+                                <label for="alya_imperfections">Votre peau présente-t-elle des imperfections ?</label>
+                                <select id="alya_imperfections" name="imperfections" class="form-select" required="required">
+                                    <option value="" disabled="disabled" t-att-selected="not answers.get('imperfections')">Choisissez une réponse</option>
+                                    <option t-foreach="yes_no.items()" t-as="item" t-att-value="item[0]" t-att-selected="item[0] == answers.get('imperfections')" t-out="item[1]"/>
+                                </select>
+                            </div>
+                            <div class="alya-guide-step">
+                                <span class="alya-guide-step__number">03</span>
+                                <label for="alya_sensitive">Votre peau est-elle sensible ?</label>
+                                <select id="alya_sensitive" name="sensitive" class="form-select" required="required">
+                                    <option value="" disabled="disabled" t-att-selected="not answers.get('sensitive')">Choisissez une réponse</option>
+                                    <option t-foreach="yes_no.items()" t-as="item" t-att-value="item[0]" t-att-selected="item[0] == answers.get('sensitive')" t-out="item[1]"/>
+                                </select>
+                            </div>
+                            <fieldset class="alya-guide-step alya-guide-concerns">
+                                <legend><span class="alya-guide-step__number">04</span>Quels sont vos principaux besoins ?</legend>
+                                <div class="alya-guide-concerns__grid">
+                                    <label t-foreach="needs.items()" t-as="need" class="alya-guide-concern">
+                                        <input type="checkbox" name="needs" t-att-value="need[0]" t-att-checked="need[0] in answers.get('needs', [])"/>
+                                        <span t-out="need[1]['label']"/>
+                                    </label>
+                                </div>
+                            </fieldset>
+                            <div class="alya-guide-step">
+                                <span class="alya-guide-step__number">05</span>
+                                <label for="alya_age_range">Quelle est votre tranche d’âge ?</label>
+                                <select id="alya_age_range" name="age_range" class="form-select" required="required">
+                                    <option value="" disabled="disabled" t-att-selected="not answers.get('age_range')">Choisissez une réponse</option>
+                                    <option t-foreach="age_ranges.items()" t-as="item" t-att-value="item[0]" t-att-selected="item[0] == answers.get('age_range')" t-out="item[1]"/>
+                                </select>
+                            </div>
+                            <div class="alya-guide-step">
+                                <span class="alya-guide-step__number">06</span>
+                                <label for="alya_budget">Quel budget maximum par produit ?</label>
+                                <select id="alya_budget" name="budget" class="form-select">
+                                    <option t-foreach="budget_options" t-as="budget_option" t-att-value="budget_option[0]" t-att-selected="budget_option[0] == answers.get('budget')" t-out="budget_option[1]"/>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn alya-button">Voir mon résultat <span aria-hidden="true">→</span></button>
+                            <p t-if="error" class="alert alert-danger mt-3" role="alert" t-out="error"/>
+                            <p class="alya-guide-privacy">Vos choix servent uniquement à préparer cette sélection et ne sont pas enregistrés dans votre compte.</p>
+                        </form>
+                    </div>
+
+                    <div t-if="result" class="alya-guide-results" aria-live="polite">
+                        <div class="alya-guide-results__heading">
+                            <p class="alya-eyebrow">VOTRE RÉSULTAT</p>
+                            <h2>Indication de type de peau : <span t-out="result['indication']"/></h2>
+                            <h3>Vos besoins</h3>
+                            <ul><li t-foreach="result['needs_text']" t-as="line" t-out="line"/></ul>
+                            <div class="row">
+                                <div class="col-md-6"><h3>Routine du matin</h3><ol><li t-foreach="result['morning_steps']" t-as="step" t-out="step"/></ol></div>
+                                <div class="col-md-6"><h3>Routine du soir</h3><ol><li t-foreach="result['evening_steps']" t-as="step" t-out="step"/></ol></div>
+                            </div>
+                            <h3>Nos conseils</h3>
+                            <ul><li t-foreach="result['tips']" t-as="tip" t-out="tip"/></ul>
+                            <h3>Produits suggérés et disponibles</h3>
+                        </div>
+                        <div t-if="not result['has_products']" class="alert alert-info" role="status">
+                            Aucun produit de ces catégories n’est en stock pour le moment.
+                        </div>
+                        <div t-elif="not result['within_budget']" class="alert alert-info" role="status">
+                            Aucun produit de cette catégorie ne correspond actuellement à votre budget. Voici les options les moins chères à comparer.
+                        </div>
+                        <div t-if="result['products']" class="row g-4">
+                            <t t-foreach="result['products']" t-as="product">
+                                <div class="col-6 col-lg-4">
+                                    <article class="alya-product-card h-100">
+                                        <a t-att-href="product.website_url" class="alya-product-card__image">
+                                            <img t-att-src="'/web/image/product.template/%s/image_512' % product.id" t-att-alt="product.name" loading="lazy"/>
+                                        </a>
+                                        <div class="alya-product-card__body">
+                                            <p class="alya-product-kicker" t-out="product.categ_id.name"/>
+                                            <h3><a t-att-href="product.website_url" t-field="product.name"/></h3>
+                                            <div class="alya-product-card__bottom">
+                                                <span t-field="product.list_price" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                                <a t-att-href="product.website_url" class="alya-product-card__arrow" t-att-aria-label="'Voir ' + product.name">→</a>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                    <aside class="alya-guide-disclaimer">
+                        <strong>À savoir :</strong> ce guide donne une indication générale à partir de vos réponses. Il ne constitue pas un diagnostic et ne vérifie ni les allergies ni les traitements. En cas de lésion suspecte, de douleur ou de problème persistant, consultez un dermatologue. Vos réponses ne sont pas enregistrées.
+                    </aside>
+                </section>
+            </main>
+        </t>
+    </template>
+</odoo>

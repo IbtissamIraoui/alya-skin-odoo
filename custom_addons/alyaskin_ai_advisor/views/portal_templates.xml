@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_alya" inherit_id="portal.portal_my_home" name="Mes analyses Alya">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Mes analyses Alya</t>
+                <t t-set="url" t-value="'/my/analyses-alya'"/>
+                <t t-set="text">Retrouvez vos analyses achetées et vos rapports</t>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_analyses" name="Historique des analyses Alya">
+        <t t-call="portal.portal_layout">
+            <t t-set="no_breadcrumbs" t-value="True"/>
+            <h2 class="mt-3">Mes analyses Alya</h2>
+            <p t-if="not analyses">Vous n’avez pas encore acheté d’analyse.</p>
+            <table t-if="analyses" class="table">
+                <thead><tr><th>Commande</th><th>Date</th><th>État</th><th/></tr></thead>
+                <tbody>
+                    <tr t-foreach="analyses" t-as="analysis">
+                        <td t-out="analysis.sale_order_id.name"/>
+                        <td><span t-field="analysis.create_date" t-options="{'widget': 'date'}"/></td>
+                        <td><span t-field="analysis.state"/></td>
+                        <td><a t-if="analysis.state in ('paid', 'analyzed')" t-att-href="'/guide-routine-premium/analyse/%s' % analysis.access_token">Ouvrir</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </t>
+    </template>
+</odoo>

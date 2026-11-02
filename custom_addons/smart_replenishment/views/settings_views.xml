@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_smart_replenishment" model="ir.ui.view">
+        <field name="name">res.config.settings.smart.replenishment</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app name="smart_replenishment" string="Réapprovisionnement intelligent"
+                     data-string="Réapprovisionnement intelligent"
+                     groups="stock.group_stock_manager">
+                    <block title="Calcul des alertes">
+                        <setting string="Période d'analyse" help="Nombre de jours de livraisons terminées utilisés pour estimer la demande.">
+                            <field name="sr_analysis_days"/>
+                        </setting>
+                        <setting string="Stock de sécurité">
+                            <field name="sr_safety_days"/>
+                        </setting>
+                        <setting string="Couverture cible">
+                            <field name="sr_target_days"/>
+                        </setting>
+                    </block>
+                    <block title="Score des fournisseurs">
+                        <setting string="Poids de la ponctualité"><field name="sr_weight_punctuality"/></setting>
+                        <setting string="Poids de la conformité des quantités"><field name="sr_weight_quantity"/></setting>
+                        <setting string="Poids de la stabilité des prix"><field name="sr_weight_price"/></setting>
+                    </block>
+                    <block title="Automatisation">
+                        <setting string="Demandes de prix automatiques"
+                                 help="Quand cette option est active, les produits critiques sans RFQ ouverte créent une demande de prix.">
+                            <field name="sr_auto_rfq"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+# Environnement Python local
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Odoo local et données générées
+/odoo/
+/odoo-20.0.tar.gz
+*.log
+*.dump
+*.sql
+
+# Configuration locale et secrets
+.env
+*.conf
+/data/demo/DEMO_CREDENTIALS.txt
+
+# Archive temporaire des sources téléchargées
+/odoo-20.0.tar.gz
+
+# Exécution Odoo et sauvegardes (sessions, pièces jointes, copies de la base)
+/data/odoo-runtime/
+/data/backups/
+
+# Fichiers locaux
+.DS_Store
+*.tmp
+/.claude/

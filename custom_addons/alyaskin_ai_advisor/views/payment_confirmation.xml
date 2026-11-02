@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="website_sale_confirmation_alya_analysis" inherit_id="website_sale.confirmation" name="Accès analyse Alya après paiement">
+        <xpath expr="//div[@id='oe_structure_website_sale_confirmation_1']" position="before">
+            <div t-if="alya_analysis_url" class="alert alert-success mt-3" role="status">
+                <h3>Votre accès Alya est prêt</h3>
+                <p>Votre commande est payée et sa facture a été créée. L’accès à votre analyse est valable sept jours.</p>
+                <a class="btn alya-button" t-att-href="alya_analysis_url">Commencer mon analyse avec Alya →</a>
+            </div>
+        </xpath>
+    </template>
+</odoo>

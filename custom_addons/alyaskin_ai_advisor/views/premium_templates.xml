@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="premium_link_name" inherit_id="stock_notify_website.alyaskin_routine_guide" name="Nom du conseiller premium Alya">
+        <xpath expr="//a[@href='/guide-routine-premium']" position="replace">
+            <a href="/guide-routine-premium" class="alya-text-link">Découvrir l’analyse IA Alya Premium · 50 DH →</a>
+        </xpath>
+    </template>
+
+    <template id="purchase_page" name="Alya — service d’analyse premium">
+        <t t-call="website.layout">
+            <main id="wrap" class="alyaskin-guide alya-ai-page">
+                <section class="alya-guide-hero"><div class="container">
+                    <p class="alya-eyebrow">ALYA · SERVICE PREMIUM</p>
+                    <h1>Analyse de peau Alya Premium</h1>
+                    <p>Une observation cosmétique de votre photo, quelques questions pour affiner la routine, des produits en stock et une recherche de dermatologues près de chez vous.</p>
+                    <span class="alya-guide-badge">50 DH · accès valable 7 jours · une analyse</span>
+                </div></section>
+                <section class="container alya-guide-content">
+                    <div class="alya-guide-form-card">
+                        <h2>Votre achat inclut</h2>
+                        <ul>
+                            <li>Une analyse photo avec consentement explicite</li>
+                            <li>Une routine matin et soir basée sur les références et stocks Alya</li>
+                            <li>Un rapport consultable en ligne et en PDF, avec l’ajout de la routine au panier</li>
+                            <li>Une recherche de dermatologues par ville ou géolocalisation</li>
+                        </ul>
+                        <p t-if="provider == 'mock'" class="alert alert-info">Mode <strong>Mock</strong> : résultat de démonstration local. Pour activer l’analyse par image, l’administrateur doit configurer Anthropic dans Paramètres → Conseiller IA Alya.</p>
+                        <p class="alert alert-warning">L’analyse est indicative : elle ne constitue pas un diagnostic médical et ne remplace pas un dermatologue.</p>
+                        <p t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+                        <form action="/alya/skin-analysis/checkout" method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <label class="d-flex align-items-start gap-2 mb-3"><input type="checkbox" name="accept_terms" value="1" required="required"/><span>J’accepte les <a href="/alya/conditions" target="_blank">conditions d’utilisation et la politique de confidentialité</a>.</span></label>
+                            <button class="btn alya-button" type="submit">Obtenir mon analyse (50 DH) →</button>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </t>
+    </template>
+
+    <template id="analysis_page" name="Alya — analyse de peau et routine">
+        <t t-call="website.layout">
+            <main id="wrap" class="alyaskin-guide alya-ai-page">
+                <section class="alya-guide-hero"><div class="container">
+                    <p class="alya-eyebrow">ALYA · CONSEILLER BEAUTÉ</p>
+                    <h1>Votre analyse et votre routine Alya</h1>
+                    <p>Accès lié à une commande payée. Il expire le <span t-field="entitlement.expires_at"/>.</p>
+                </div></section>
+                <section class="container alya-guide-content">
+                    <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+                    <div t-if="quality_error" class="alert alert-warning" role="alert"><span t-out="quality_error"/> Votre analyse payée reste disponible : reprenez la photo.</div>
+                    <div t-if="not analysis" class="alya-guide-form-card">
+                        <h2>Étape 1 — prenez ou importez une photo</h2>
+                        <p>Placez le visage de face, sans filtre, dans une lumière douce. La photo est envoyée au service configuré après votre consentement et n’est pas conservée par Alya. Le résultat est une estimation cosmétique, pas un diagnostic médical.</p>
+                        <div class="alya-camera-box" data-alya-paid-camera="true">
+                            <button type="button" class="btn alya-button" data-alya-camera-open="true">Ouvrir la caméra</button>
+                            <div class="alya-camera-live d-none" data-alya-camera-live="true">
+                                <video data-alya-video="true" autoplay="autoplay" muted="muted" playsinline="playsinline" aria-label="Aperçu de la caméra"/>
+                                <div class="d-flex gap-2 mt-2">
+                                    <button type="button" class="btn alya-button" data-alya-capture="true">Prendre la photo</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-outline-secondary d-none" data-alya-retake="true">Reprendre la photo</button>
+                            <img class="alya-paid-photo d-none" data-alya-photo-preview="true" alt="Aperçu de la photo à analyser"/>
+                            <canvas class="d-none" data-alya-canvas="true"/>
+                        </div>
+                        <form method="post" enctype="multipart/form-data" class="alya-guide-form mt-3">
+                            <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                            <label for="alya_analysis_photo">Ou importer JPEG, PNG ou WebP (4 Mo max.)</label>
+                            <input id="alya_analysis_photo" name="photo" type="file" class="form-control" accept="image/jpeg,image/png,image/webp" required="required" data-alya-photo-file="true"/>
+                            <label class="d-flex align-items-start gap-2"><input type="checkbox" name="face_visible" value="1" required="required"/>Mon visage est entièrement visible, de face, net et sans filtre.</label>
+                            <label class="d-flex align-items-start gap-2"><input type="checkbox" name="photo_consent" value="1" required="required"/>J’accepte que ma photo soit envoyée au fournisseur IA indiqué par Alya pour cette analyse. Elle est traitée en mémoire et n’est pas enregistrée dans Odoo.</label>
+                            <button class="btn alya-button" type="submit">Analyser ma photo avec Alya →</button>
+                        </form>
+                    </div>
+                    <section t-if="analysis" class="alya-guide-results" aria-live="polite">
+                        <div class="alya-guide-form-card">
+                            <p class="alya-eyebrow">OBSERVATIONS COSMÉTIQUES · À CONFIRMER</p>
+                            <p t-if="request.env['ir.config_parameter'].sudo().get_param('alyaskin_ai.provider', 'mock') == 'mock'" class="alert alert-warning">Résultat Mock de démonstration : aucune IA de vision n’a analysé cette photo.</p>
+                            <p>Type de peau estimé : <strong t-out="labels['profiles'].get(analysis['skin_type_estimate'], analysis['skin_type_estimate'])"/> · confiance indicative <span t-out="int(analysis['confidence'] * 100)"/> %.</p>
+                            <h2>Observations visuelles</h2>
+                            <ul><li t-foreach="analysis['observations']" t-as="observation"><strong t-out="zone_labels.get(observation['zone'], observation['zone'])"/> — <span t-out="observation['description']"/></li></ul>
+                            <p t-if="not analysis['observations']">Aucune observation ne peut être formulée à partir de cette photo.</p>
+                            <h3>Préoccupations visuelles estimées</h3>
+                            <ul><li t-foreach="analysis['concerns']" t-as="concern" t-out="labels['concerns'].get(concern, concern)"/></ul>
+                            <div t-if="analysis['red_flags']" class="alert alert-warning" role="alert">
+                                <strong>Consultez un dermatologue.</strong>
+                                <ul><li t-foreach="analysis['red_flags']" t-as="flag" t-out="safe_red_flags[flag]"/></ul>
+                                <p>Alya ne propose aucun produit pour les points nécessitant un avis professionnel.</p>
+                            </div>
+                        </div>
+                    </section>
+                    <section t-if="refine" class="alya-guide-form-card mt-4">
+                        <h2>Étape 2 — quelques questions pour affiner votre routine</h2>
+                        <form method="post" class="alya-guide-form">
+                            <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                            <input type="hidden" name="step" value="refine"/>
+                            <label for="alya_skin_type">Type de peau naturel</label>
+                            <select id="alya_skin_type" name="skin_type" class="form-select" required="required">
+                                <option value="">Choisissez</option>
+                                <option value="dry">Sèche</option><option value="oily">Grasse</option><option value="combination">Mixte</option><option value="normal">Normale</option><option value="sensitive">Sensible</option><option value="unsure">Je ne sais pas</option>
+                            </select>
+                            <label for="alya_after_wash">Après le lavage, votre peau est plutôt…</label>
+                            <select id="alya_after_wash" name="after_wash" class="form-select" required="required"><option value="">Choisissez</option><option value="tight">Tendue</option><option value="comfortable">Confortable</option><option value="shiny">Brillante</option></select>
+                            <label for="alya_main_concern">Votre préoccupation principale</label>
+                            <select id="alya_main_concern" name="main_concern" class="form-select" required="required"><option value="">Choisissez</option><option t-foreach="concerns" t-as="concern" t-att-value="concern.key" t-out="concern.name"/></select>
+                            <label for="alya_reactivity">Réactivité aux nouveaux soins</label>
+                            <select id="alya_reactivity" name="reactivity" class="form-select" required="required"><option value="">Choisissez</option><option value="yes">Souvent</option><option value="sometimes">Parfois</option><option value="no">Rarement</option></select>
+                            <label for="alya_budget">Budget de la routine (DH)</label>
+                            <select id="alya_budget" name="budget" class="form-select" required="required"><option value="150">150 DH</option><option value="250" selected="selected">250 DH</option><option value="400">400 DH</option><option value="800">800 DH</option></select>
+                            <label for="alya_age_range">Votre tranche d’âge</label>
+                            <select id="alya_age_range" name="age_range" class="form-select" required="required"><option value="">Choisissez</option><option t-foreach="age_ranges.items()" t-as="age" t-att-value="age[0]" t-out="age[1]"/></select>
+                            <label for="alya_current_routine">Votre routine actuelle</label>
+                            <select id="alya_current_routine" name="current_routine" class="form-select" required="required"><option value="">Choisissez</option><option t-foreach="current_routines.items()" t-as="item" t-att-value="item[0]" t-out="item[1]"/></select>
+                            <label for="alya_makeup">Vous maquillez-vous ?</label>
+                            <select id="alya_makeup" name="makeup" class="form-select" required="required"><option value="">Choisissez</option><option value="yes">Oui</option><option value="no">Non</option></select>
+                            <fieldset>
+                                <legend class="fs-6">Actifs à éviter (facultatif)</legend>
+                                <label t-foreach="actives" t-as="active" class="d-flex align-items-start gap-2"><input type="checkbox" name="avoid_actives" t-att-value="active.key"/><span t-out="active.name"/></label>
+                            </fieldset>
+                            <label for="alya_avoid_text">Allergies ou autres ingrédients à éviter (facultatif)</label>
+                            <input id="alya_avoid_text" name="avoid_text" class="form-control" maxlength="200" placeholder="Ex. parfum, huile essentielle"/>
+                            <label for="alya_city">Votre ville, pour les dermatologues (facultatif)</label>
+                            <select id="alya_city" name="city" class="form-select"><option value="">Je préfère ne pas la préciser</option><optgroup t-foreach="regions.items()" t-as="region" t-att-label="region[0]"><option t-foreach="region[1]" t-as="city" t-att-value="city" t-out="city"/></optgroup></select>
+                            <button class="btn alya-button" type="submit">Construire ma routine Alya →</button>
+                        </form>
+                    </section>
+                    <section t-if="routine" class="alya-guide-results">
+                        <div class="alya-guide-form-card">
+                            <h2>Votre rapport Alya</h2>
+                            <h3>Vos informations</h3>
+                            <ul><li t-foreach="summary" t-as="line" t-out="line"/></ul>
+                            <div t-if="routine.get('needs')">
+                                <h3>Vos besoins cutanés</h3>
+                                <ul><li t-foreach="routine['needs']" t-as="need" t-out="need"/></ul>
+                            </div>
+                            <div t-if="routine['red_flag_messages']" class="alert alert-warning"><strong>Consultez un dermatologue avant d’utiliser un produit sur le point signalé.</strong><ul><li t-foreach="routine['red_flag_messages']" t-as="message" t-out="message"/></ul></div>
+                            <p t-if="routine.get('avoid_warning')" class="alert alert-warning">Vos exclusions sont appliquées aux actifs documentés. La composition complète de nombreux produits n’est pas renseignée : contrôlez la liste INCI de chaque emballage avant usage.</p>
+                            <t t-if="not routine['blocked_for_safety']">
+                                <t t-foreach="[('morning', 'Routine du matin'), ('evening', 'Routine du soir')]" t-as="moment">
+                                    <h3 t-out="moment[1]"/>
+                                    <ol class="alya-routine-list">
+                                        <li t-foreach="routine[moment[0]]" t-as="item">
+                                            <strong t-out="item['label']"/>
+                                            <p t-if="not item.get('name')" class="form-text" t-out="item.get('missing_note')"/>
+                                            <article t-if="item.get('name')" class="alya-routine-product">
+                                                <a t-att-href="item['url']"><img t-att-src="item['image_url']" t-att-alt="item['name']" loading="lazy"/></a>
+                                                <div>
+                                                    <a t-att-href="item['url']" t-out="item['name']"/>
+                                                    <p class="form-text mb-1" t-out="item['description']"/>
+                                                    <p class="mb-1"><strong><t t-out="'%.2f' % item['price']"/> DH</strong> · <span t-if="item['available_qty'] > 0">En stock</span><span t-else="">Rupture de stock</span></p>
+                                                    <p class="form-text mb-1"><t t-out="item['inci']"/></p>
+                                                    <form t-if="item['available_qty'] > 0" method="post" t-att-action="'/guide-routine-premium/analyse/%s/panier' % token">
+                                                        <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                                                        <input type="hidden" name="product_id" t-att-value="item['product_id']"/>
+                                                        <button class="btn btn-sm btn-outline-secondary" type="submit">Ajouter au panier</button>
+                                                    </form>
+                                                </div>
+                                            </article>
+                                        </li>
+                                    </ol>
+                                </t>
+                            </t>
+                            <p t-if="routine.get('metadata_note')" class="form-text" t-out="routine['metadata_note']"/>
+                            <ul t-if="routine['conflicts']" class="alert alert-info"><li t-foreach="routine['conflicts']" t-as="conflict" t-out="conflict"/></ul>
+                            <p>Prix total de la routine : <strong t-out="'%.2f' % routine['total']"/> DH hors taxes et livraison · budget indiqué : <span t-out="routine['budget']"/> DH</p>
+                            <a class="btn btn-outline-secondary" t-att-href="'/guide-routine-premium/analyse/%s/pdf' % token">Télécharger le PDF</a>
+                            <form class="d-inline" method="post" t-att-action="'/guide-routine-premium/analyse/%s/panier' % token"><input type="hidden" name="csrf_token" t-att-value="csrf_token"/><button class="btn alya-button" t-if="not routine['blocked_for_safety']" type="submit">Ajouter la routine au panier</button></form>
+                            <div t-if="routine.get('advice')">
+                                <h3 class="mt-4">Conseils d’utilisation</h3>
+                                <ul><li t-foreach="routine['advice']" t-as="tip" t-out="tip"/></ul>
+                            </div>
+                            <h3 class="mt-4">Précautions</h3>
+                            <ul><li t-foreach="routine['precautions']" t-as="tip" t-out="tip"/></ul>
+                        </div>
+                        <div class="alya-guide-form-card mt-4" data-alya-doctors="true" t-att-data-token="token">
+                            <h2>Trouver un dermatologue</h2>
+                            <p>Choisissez une ville ou autorisez votre position. Les notes ne mesurent pas la compétence médicale.</p>
+                            <select class="form-select mb-2" data-alya-doctors-city="true" aria-label="Ville"><option value="">Choisissez une ville</option><optgroup t-foreach="regions.items()" t-as="region" t-att-label="region[0]"><option t-foreach="region[1]" t-as="city" t-att-value="city" t-att-selected="answers.get('city') == city" t-out="city"/></optgroup></select>
+                            <button type="button" class="btn alya-button" data-alya-doctors-city-search="true">Chercher dans cette ville</button>
+                            <button type="button" class="btn btn-outline-secondary" data-alya-doctors-search="true">Chercher près de moi</button>
+                            <p class="form-text" data-alya-doctors-status="true" aria-live="polite"/>
+                            <article t-foreach="doctors" t-as="doctor" class="alya-doctor-card">
+                                <h3 t-out="doctor['name']"/>
+                                <p><t t-out="doctor['specialty']"/><t t-if="doctor['city']"> · <t t-out="doctor['city']"/></t><t t-if="doctor['distance_km'] is not None"> · environ <t t-out="doctor['distance_km']"/> km</t></p>
+                                <p t-out="doctor['address']"/>
+                                <p t-if="doctor['rating']"><t t-out="doctor['rating']"/>/5<t t-if="doctor['review_count']"> · <t t-out="doctor['review_count']"/> avis</t> · source : <t t-out="doctor['source']"/></p>
+                                <p t-else="">Aucune note disponible · source : <t t-out="doctor['source']"/></p>
+                                <p t-if="doctor['phone']"><a t-att-href="'tel:%s' % doctor['phone']" t-out="doctor['phone']"/></p>
+                                <a t-if="doctor['maps_url']" t-att-href="doctor['maps_url']" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a>
+                                <a t-if="doctor['website']" class="ms-3" t-att-href="doctor['website']" target="_blank" rel="noopener noreferrer">Contact ou rendez-vous</a>
+                            </article>
+                            <a class="alya-text-link d-none" data-alya-maps-fallback="true" target="_blank" rel="noopener noreferrer">Ouvrir la recherche Google Maps →</a>
+                            <small class="d-block mt-2">Résultats Google, sans affiliation avec Alya Skin.</small>
+                        </div>
+                        <form class="mt-4" method="post" t-att-action="'/guide-routine-premium/analyse/%s/supprimer' % token">
+                            <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                            <button class="btn btn-link text-danger p-0" type="submit">Supprimer mes données d’analyse</button>
+                        </form>
+                    </section>
+                    <aside class="alya-guide-disclaimer">Alya donne une estimation cosmétique, jamais un diagnostic. Les profils/actifs du catalogue sont des données de démonstration et les INCI doivent être vérifiés sur l’emballage. En cas de signal d’alerte, consultez un dermatologue et ne traitez pas ce point avec les produits proposés.</aside>
+                </section>
+            </main>
+        </t>
+    </template>
+
+    <template id="data_deleted_page" name="Alya — données supprimées">
+        <t t-call="website.layout"><main class="container py-5"><h1>Vos données ont été supprimées</h1><p>Vos réponses, votre analyse et votre routine sont effacées. La commande reste conservée pour la comptabilité.</p><a href="/shop" class="btn alya-button">Retour à la boutique</a></main></t>
+    </template>
+
+    <template id="conditions_page" name="Alya — conditions et confidentialité">
+        <t t-call="website.layout">
+            <main id="wrap" class="container py-5 alya-ai-page">
+                <h1>Conditions d’utilisation et confidentialité</h1>
+                <h2>Le service</h2>
+                <p>L’analyse Alya coûte 50 DH et donne droit à une analyse, à utiliser dans les sept jours suivant le paiement. Elle est activée uniquement après confirmation du paiement.</p>
+                <h2>Limites de l’analyse</h2>
+                <p>Alya décrit des caractéristiques visibles de la peau à titre indicatif. Ce n’est ni un dispositif médical ni un diagnostic, et ce service ne prescrit aucun médicament. En présence d’une lésion suspecte, d’une douleur, d’un problème persistant ou d’une aggravation, consultez un dermatologue.</p>
+                <h2>Votre photo</h2>
+                <p>La photo n’est traitée qu’après votre consentement. Elle est analysée en mémoire, transmise au fournisseur d’intelligence artificielle configuré par Alya Skin, et n’est pas enregistrée dans Odoo.</p>
+                <h2>Vos données</h2>
+                <p>Vos réponses, le résultat de l’analyse et la routine sont conservés pour vous permettre de consulter votre rapport, puis effacés automatiquement 90 jours après la fin de votre accès. Vous pouvez les supprimer à tout moment depuis votre rapport. Votre position n’est utilisée que pour la recherche demandée et n’est pas conservée.</p>
+                <h2>Dermatologues</h2>
+                <p>Les fiches, notes et avis proviennent de la source indiquée. Alya Skin n’est pas affiliée à ces professionnels et ne les évalue pas.</p>
+                <h2>Contact</h2>
+                <p>Pour toute question sur vos données : <a href="mailto:alyaskin@gmail.com">alyaskin@gmail.com</a>.</p>
+            </main>
+        </t>
+    </template>
+
+    <template id="expired_page" name="Alya — accès expiré">
+        <t t-call="website.layout"><main class="container py-5"><h1>Votre accès Alya a expiré</h1><p>Le lien d’analyse était valable sept jours après l’achat.</p><a href="/guide-routine-premium" class="btn alya-button">Acheter une nouvelle analyse</a></main></t>
+    </template>
+</odoo>

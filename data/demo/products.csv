@@ -1,0 +1,50 @@
+﻿id,name,default_code,origin,categ_id,list_price,standard_price,barcode,type,is_storable,sale_ok,purchase_ok,is_published
+product_001,COSRX Low pH Good Morning Gel Cleanser,ALY-001,Corée,cat_cleanser,155,96,6110000000001,consu,1,1,1,1
+product_002,COSRX Advanced Snail 96 Mucin Essence,ALY-002,Corée,cat_serums,220,138,6110000000002,consu,1,1,1,1
+product_003,Beauty of Joseon Glow Serum,ALY-003,Corée,cat_serums,195,121,6110000000003,consu,1,1,1,1
+product_004,Beauty of Joseon Relief Sun,ALY-004,Corée,cat_solar,185,115,6110000000004,consu,1,1,1,1
+product_005,Anua Heartleaf 77 Soothing Toner,ALY-005,Corée,cat_cleanser,245,154,6110000000005,consu,1,1,1,1
+product_006,Laneige Water Sleeping Mask,ALY-006,Corée,cat_moisturizers,315,201,6110000000006,consu,1,1,1,1
+product_007,Dr.Jart+ Ceramidin Cream,ALY-007,Corée,cat_moisturizers,365,234,6110000000007,consu,1,1,1,1
+product_008,Skin1004 Madagascar Centella Ampoule,ALY-008,Corée,cat_serums,235,149,6110000000008,consu,1,1,1,1
+product_009,Isntree Hyaluronic Acid Toner,ALY-009,Corée,cat_cleanser,205,128,6110000000009,consu,1,1,1,1
+product_010,Some By Mi AHA BHA PHA Miracle Serum,ALY-010,Corée,cat_serums,215,133,6110000000010,consu,1,1,1,1
+product_011,Round Lab Birch Juice Moisturizing Cream,ALY-011,Corée,cat_moisturizers,285,181,6110000000011,consu,1,1,1,1
+product_012,La Roche-Posay Cicaplast Baume B5+,ALY-012,France,cat_moisturizers,145,91,6110000000012,consu,1,1,1,1
+product_013,La Roche-Posay Effaclar Purifying Gel,ALY-013,France,cat_cleanser,135,84,6110000000013,consu,1,1,1,1
+product_014,Bioderma Sensibio H2O,ALY-014,France,cat_cleanser,125,77,6110000000014,consu,1,1,1,1
+product_015,Bioderma Atoderm Intensive Baume,ALY-015,France,cat_moisturizers,195,123,6110000000015,consu,1,1,1,1
+product_016,Avène Cicalfate+ Restorative Cream,ALY-016,France,cat_moisturizers,155,97,6110000000016,consu,1,1,1,1
+product_017,Avène Cleanance Cleansing Gel,ALY-017,France,cat_cleanser,145,89,6110000000017,consu,1,1,1,1
+product_018,Vichy Minéral 89 Hyaluronic Serum,ALY-018,France,cat_serums,325,208,6110000000018,consu,1,1,1,1
+product_019,Vichy Capital Soleil UV-Age Daily,ALY-019,France,cat_solar,285,181,6110000000019,consu,1,1,1,1
+product_020,NUXE Huile Prodigieuse,ALY-020,France,cat_body,265,168,6110000000020,consu,1,1,1,1
+product_021,Uriage Eau Thermale Water Cream,ALY-021,France,cat_moisturizers,185,116,6110000000021,consu,1,1,1,1
+product_022,Uriage Bariéderm Cica-Cream,ALY-022,France,cat_moisturizers,165,103,6110000000022,consu,1,1,1,1
+product_023,Atlas Naturel Huile d'Argan,ALY-023,Maroc,cat_body,120,72,6110000000023,consu,1,1,1,1
+product_024,Atlas Naturel Poudre de Ghassoul,ALY-024,Maroc,cat_body,55,30,6110000000024,consu,1,1,1,1
+product_025,Atlas Naturel Savon Noir à l'Eucalyptus,ALY-025,Maroc,cat_body,45,24,6110000000025,consu,1,1,1,1
+product_026,Atlas Naturel Eau de Rose,ALY-026,Maroc,cat_cleanser,50,27,6110000000026,consu,1,1,1,1
+product_027,Atlas Naturel Shampooing à l'Argan,ALY-027,Maroc,cat_hair,75,42,6110000000027,consu,1,1,1,1
+product_028,Atlas Naturel Crème Mains à l'Argan,ALY-028,Maroc,cat_body,65,36,6110000000028,consu,1,1,1,1
+product_029,Atlas Naturel Coffret Rituel Hammam,ALY-029,Maroc,cat_sets,190,112,6110000000029,consu,1,1,1,1
+product_030,Hada Labo Gokujyun Lotion Hydratante,ALY-030,Japon,cat_serums,175,105,6110000000030,consu,1,1,1,1
+product_031,Biore UV Aqua Rich Watery Essence,ALY-031,Japon,cat_solar,165,98,6110000000031,consu,1,1,1,1
+product_032,Anessa Perfect UV Milk,ALY-032,Japon,cat_solar,295,186,6110000000032,consu,1,1,1,1
+product_033,Eucerin UreaRepair Plus Lotion,ALY-033,Europe,cat_body,185,112,6110000000033,consu,1,1,1,1
+product_034,Weleda Skin Food Original,ALY-034,Europe,cat_moisturizers,145,86,6110000000034,consu,1,1,1,1
+product_035,ISDIN Fusion Water SPF 50,ALY-035,Europe,cat_solar,255,158,6110000000035,consu,1,1,1,1
+product_036,CeraVe Moisturizing Cream,ALY-036,États-Unis,cat_moisturizers,155,92,6110000000036,consu,1,1,1,1
+product_037,CeraVe Foaming Facial Cleanser,ALY-037,États-Unis,cat_cleanser,145,86,6110000000037,consu,1,1,1,1
+product_038,Alya Skin Gel nettoyant doux de démonstration,ALY-038,Maroc,cat_cleanser,89,44,6110000000038,consu,1,1,1,1
+product_039,Alya Skin Eau tonique florale de démonstration,ALY-039,Maroc,cat_cleanser,79,38,6110000000039,consu,1,1,1,1
+product_040,Alya Skin Sérum hydratant de démonstration,ALY-040,Maroc,cat_serums,139,70,6110000000040,consu,1,1,1,1
+product_041,Alya Skin Sérum éclat de démonstration,ALY-041,Maroc,cat_serums,159,81,6110000000041,consu,1,1,1,1
+product_042,Alya Skin Crème visage légère de démonstration,ALY-042,Maroc,cat_moisturizers,119,60,6110000000042,consu,1,1,1,1
+product_043,Alya Skin Crème visage confort de démonstration,ALY-043,Maroc,cat_moisturizers,149,76,6110000000043,consu,1,1,1,1
+product_044,Alya Skin Baume corps nourrissant de démonstration,ALY-044,Maroc,cat_body,129,65,6110000000044,consu,1,1,1,1
+product_045,Alya Skin Lotion corps quotidienne de démonstration,ALY-045,Maroc,cat_body,99,50,6110000000045,consu,1,1,1,1
+product_046,Alya Skin Crème mains de démonstration,ALY-046,Maroc,cat_body,49,24,6110000000046,consu,1,1,1,1
+product_047,Alya Skin Protection solaire de démonstration SPF 50,ALY-047,Maroc,cat_solar,169,86,6110000000047,consu,1,1,1,1
+product_048,Alya Skin Shampooing doux de démonstration,ALY-048,Maroc,cat_hair,89,45,6110000000048,consu,1,1,1,1
+product_049,Alya Skin Coffret découverte de démonstration,ALY-049,Maroc,cat_sets,229,116,6110000000049,consu,1,1,1,1

@@ -1,0 +1,35 @@
+{
+    "name": "Alya — Analyse premium et conseiller de peau",
+    "summary": "Analyse photo consentie, achat à 50 DH, routine catalogue et recherche de dermatologues",
+    "version": "19.0.1.1.0",
+    "category": "Website/eCommerce",
+    "author": "Alya Skin — projet universitaire",
+    "license": "LGPL-3",
+    "depends": [
+        "stock_notify_website",
+        "website_sale",
+        "account",
+        "portal",
+        "payment_demo",
+    ],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/taxonomies.xml",
+        "data/analysis_product.xml",
+        "data/cron.xml",
+        "views/settings_views.xml",
+        "views/premium_templates.xml",
+        "views/payment_confirmation.xml",
+        "views/backend_views.xml",
+        "views/portal_templates.xml",
+    ],
+    "assets": {
+        "web.assets_frontend": [
+            "alyaskin_ai_advisor/static/src/css/alyaskin_ai.css",
+            "alyaskin_ai_advisor/static/src/js/alyaskin_ai.js",
+        ],
+    },
+    "post_init_hook": "post_init_hook",
+    "installable": True,
+    "application": True,
+}

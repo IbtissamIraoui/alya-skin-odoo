@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_skin_profile_user,alyaskin.skin.profile user,model_alyaskin_skin_profile,base.group_user,1,0,0,0
+access_skin_concern_user,alyaskin.skin.concern user,model_alyaskin_skin_concern,base.group_user,1,0,0,0
+access_skin_active_user,alyaskin.skin.active user,model_alyaskin_skin_active,base.group_user,1,0,0,0
+access_skin_analysis_manager,alyaskin.skin.analysis manager,model_alyaskin_skin_analysis,base.group_system,1,1,1,1
+access_skin_analysis_sales,alyaskin.skin.analysis sales,model_alyaskin_skin_analysis,sales_team.group_sale_manager,1,0,0,0

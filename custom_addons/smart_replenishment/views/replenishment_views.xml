@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_replenishment" model="ir.ui.view">
+        <field name="name">product.template.form.smart.replenishment</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_documents']" position="before">
+                <button name="action_download_replenishment_pdf" type="object"
+                        string="Fiche PDF" icon="fa-file-pdf-o" class="oe_stat_button"
+                        groups="stock.group_stock_user" invisible="not is_storable"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="smart_replenishment" string="Réapprovisionnement intelligent" invisible="not is_storable">
+                    <group>
+                        <group string="Paramètres">
+                            <field name="sr_manual_threshold"/>
+                            <field name="sr_best_supplier_id" readonly="1"/>
+                        </group>
+                        <group string="Indicateurs calculés">
+                            <field name="sr_average_daily_demand"/>
+                            <field name="sr_alert_threshold"/>
+                            <field name="sr_stock_coverage_days"/>
+                            <field name="sr_suggested_qty"/>
+                            <field name="sr_alert_level" widget="badge"/>
+                            <field name="sr_last_recomputed"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Les indicateurs sont recalculés par la tâche planifiée horaire.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_replenishment_list" model="ir.ui.view">
+        <field name="name">product.template.list.smart.replenishment</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Produits à réapprovisionner"
+                  decoration-danger="sr_alert_level == 'critical'"
+                  decoration-warning="sr_alert_level == 'attention'">
+                <field name="default_code"/>
+                <field name="name"/>
+                <field name="qty_available" string="Stock physique"/>
+                <field name="sr_average_daily_demand"/>
+                <field name="sr_alert_threshold"/>
+                <field name="sr_stock_coverage_days"/>
+                <field name="sr_suggested_qty"/>
+                <field name="sr_best_supplier_id"/>
+                <field name="sr_alert_level" widget="badge"/>
+                <field name="sr_last_recomputed" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_template_replenishment_graph" model="ir.ui.view">
+        <field name="name">product.template.graph.smart.replenishment</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <graph string="Quantités suggérées par niveau" type="bar">
+                <field name="sr_alert_level" type="row"/>
+                <field name="sr_suggested_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="product_template_replenishment_action" model="ir.actions.act_window">
+        <field name="name">Réapprovisionnement intelligent</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="domain">[('is_storable', '=', True)]</field>
+        <field name="context">{'search_default_filter_to_purchase': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('product_template_replenishment_list')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('product_template_replenishment_graph')})]"/>
+    </record>
+
+    <record id="smart_abc_line_list" model="ir.ui.view">
+        <field name="name">smart.replenishment.abc.line.list</field>
+        <field name="model">smart.replenishment.abc.line</field>
+        <field name="arch" type="xml">
+            <list string="Analyse ABC" default_order="cumulative_revenue asc, id" create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_refresh" type="object" string="Recalculer l'analyse" class="btn-primary" groups="stock.group_stock_manager"/>
+                </header>
+                <field name="default_code"/>
+                <field name="product_tmpl_id"/>
+                <field name="revenue" sum="Total chiffre d'affaires"/>
+                <field name="cumulative_revenue"/>
+                <field name="cumulative_percent"/>
+                <field name="abc_class" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="smart_abc_line_pivot" model="ir.ui.view">
+        <field name="name">smart.replenishment.abc.line.pivot</field>
+        <field name="model">smart.replenishment.abc.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse ABC">
+                <field name="abc_class" type="row"/>
+                <field name="product_tmpl_id" type="row"/>
+                <field name="revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="smart_abc_line_graph" model="ir.ui.view">
+        <field name="name">smart.replenishment.abc.line.graph</field>
+        <field name="model">smart.replenishment.abc.line</field>
+        <field name="arch" type="xml">
+            <graph string="Chiffre d'affaires par classe ABC" type="bar">
+                <field name="abc_class" type="row"/>
+                <field name="revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="smart_abc_line_action" model="ir.actions.act_window">
+        <field name="name">Analyse ABC</field>
+        <field name="res_model">smart.replenishment.abc.line</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('smart_abc_line_list')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('smart_abc_line_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('smart_abc_line_graph')})]"/>
+    </record>
+
+    <menuitem id="smart_replenishment_root" name="Réapprovisionnement" parent="stock.menu_stock_root" sequence="70" groups="stock.group_stock_user"/>
+    <menuitem id="smart_replenishment_products" name="Produits à réapprovisionner" parent="smart_replenishment_root" action="product_template_replenishment_action" sequence="10" groups="stock.group_stock_user"/>
+    <menuitem id="smart_replenishment_abc" name="Analyse ABC" parent="smart_replenishment_root" action="smart_abc_line_action" sequence="20" groups="stock.group_stock_user"/>
+    <menuitem id="smart_replenishment_rfq" name="Assistant de demandes de prix" parent="smart_replenishment_root" action="smart_replenishment_rfq_wizard_action" sequence="30" groups="stock.group_stock_user"/>
+</odoo>

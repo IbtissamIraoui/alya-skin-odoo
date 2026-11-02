@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="alyaskin_routine_premium" name="Alya Skin - Conseiller local de routine">
+        <t t-call="website.layout">
+            <main id="wrap" class="alyaskin-guide">
+                <section class="alya-guide-hero"><div class="container">
+                    <p class="alya-eyebrow">LE CONSEILLER ALYA SKIN · VERSION LOCALE</p>
+                    <h1>Construisons votre routine, étape par étape.</h1>
+                    <p>Répondez à quelques questions : Alya applique ses propres règles et cherche les produits correspondants dans la boutique. Aucune photo ni API externe n’est nécessaire.</p>
+                </div></section>
+                <section class="container alya-guide-content">
+                    <div class="alya-guide-form-card">
+                        <div class="alya-camera-box mb-4" data-alya-camera-box="true">
+                            <h2>Photo de votre peau (facultatif)</h2>
+                            <p>La caméra et l’import restent sur votre appareil. Alya vérifie seulement la lumière et le format de l’image; les préoccupations cutanées sont précisées dans le questionnaire.</p>
+                            <button type="button" class="btn alya-button" data-alya-camera-start="true">Ouvrir la caméra</button>
+                            <div class="alya-camera-preview d-none" data-alya-camera-preview="true">
+                                <video class="w-100" data-alya-camera-video="true" autoplay="autoplay" muted="muted" playsinline="playsinline" aria-label="Aperçu caméra"/>
+                                <div class="d-flex gap-2 mt-2">
+                                    <button type="button" class="btn alya-button" data-alya-camera-capture="true">Prendre cette photo</button>
+                                    <button type="button" class="btn btn-outline-secondary" data-alya-camera-close="true">Fermer la caméra</button>
+                                </div>
+                            </div>
+                            <input type="file" class="form-control" data-alya-photo-input="true" accept="image/jpeg,image/png" aria-label="Importer une photo de peau"/>
+                            <img class="alya-camera-photo d-none" data-alya-photo-preview="true" alt="Aperçu de la photo sélectionnée"/>
+                            <canvas class="d-none" data-alya-camera-canvas="true"/>
+                            <p class="form-text" data-alya-camera-status="true" aria-live="polite">Aucune photo n’est envoyée à Odoo ni à un service externe.</p>
+                        </div>
+                        <form action="/guide-routine-premium" method="post" class="alya-guide-form">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="alya-guide-step">
+                                <span class="alya-guide-step__number">01</span>
+                                <label for="alya_premium_skin_profile">Comment décririez-vous votre peau ?</label>
+                                <select id="alya_premium_skin_profile" name="skin_profile" class="form-select" required="required">
+                                    <option value="" disabled="disabled" t-att-selected="not selected_skin_profile">Choisissez une réponse</option>
+                                    <t t-foreach="skin_profiles.items()" t-as="profile"><option t-att-value="profile[0]" t-att-selected="profile[0] == selected_skin_profile" t-out="profile[1]"/></t>
+                                </select>
+                            </div>
+                            <fieldset class="alya-guide-step alya-guide-concerns"><legend>Qu’aimeriez-vous améliorer ? <small>Choisissez 1 à 3 réponses.</small></legend>
+                                <div class="alya-guide-concerns__grid"><t t-foreach="skin_concerns" t-as="concern"><label class="alya-guide-concern"><input type="checkbox" name="skin_concerns" t-att-value="concern['key']" t-att-checked="concern['key'] in selected_concerns"/><span t-out="concern['label']"/></label></t></div>
+                                <p class="form-text" data-alya-selection-count="true" aria-live="polite">Choisissez une à trois préoccupations.</p>
+                            </fieldset>
+                            <label for="alya_premium_budget">Budget maximum</label>
+                            <select id="alya_premium_budget" name="budget" class="form-select" required="required"><t t-foreach="budget_options" t-as="option"><option t-att-value="option[0]" t-att-selected="option[0] == selected_budget" t-out="option[1]"/></t></select>
+                            <button class="btn alya-button" type="submit">Créer ma routine personnalisée →</button>
+                            <p class="form-text">Conseiller local de démonstration, sans paiement et sans envoi de données à un service externe.</p>
+                            <p t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+                        </form>
+                    </div>
+                    <section t-if="result" class="alya-guide-results" aria-live="polite">
+                        <p class="alya-eyebrow">VOTRE ROUTINE ALYA</p>
+                        <h2>Une proposition basée sur vos réponses</h2>
+                        <p>Profil indiqué : <strong t-out="result['skin_profile']"/>. Vos réponses ne sont pas enregistrées.</p>
+                        <h3>Le matin</h3><ol><li t-foreach="result['morning_steps']" t-as="step" t-out="step"/></ol>
+                        <h3>Le soir</h3><ol><li t-foreach="result['evening_steps']" t-as="step" t-out="step"/></ol>
+                        <p t-if="result.get('advice_note')" class="alert alert-info" t-out="result['advice_note']"/>
+                        <div t-if="not result['has_products']" class="alert alert-info" role="status">Aucun produit publié ne correspond encore à ces catégories dans le catalogue.</div>
+                        <div t-elif="not result['within_budget']" class="alert alert-info" role="status">Aucun produit n’entre dans le budget indiqué; voici les options les moins chères à comparer.</div>
+                        <h3 class="mt-4">Produits disponibles dans la boutique</h3>
+                        <div t-if="result['products']" class="row g-4"><div t-foreach="result['products']" t-as="product" class="col-6 col-lg-3"><article class="alya-product-card h-100"><a t-att-href="product.website_url" class="alya-product-card__image"><img t-att-src="'/web/image/product.template/%s/image_512' % product.id" t-att-alt="product.name" loading="lazy"/></a><div class="alya-product-card__body"><p class="alya-product-kicker" t-out="product.categ_id.name"/><h3><a t-att-href="product.website_url" t-field="product.name"/></h3><span t-field="product.list_price" t-options="{'widget':'monetary','display_currency':website.currency_id}"/></div></article></div></div>
+                    </section>
+                    <section class="alya-guide-form-card mt-4" data-alya-dermatologist-search="true">
+                        <h2>Dermatologues près de vous</h2>
+                        <p>Recherchez par ville ou province, ou utilisez votre position. Maps affiche les fiches, avis et notes disponibles dans votre secteur.</p>
+                        <label for="alya_dermatologist_city">Ville ou province</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            <input id="alya_dermatologist_city" class="form-control" type="text" placeholder="Ex. El Jadida, Casablanca, Rabat" data-alya-map-city="true"/>
+                            <button type="button" class="btn alya-button" data-alya-map-search="true">Voir les dermatologues</button>
+                            <button type="button" class="btn btn-outline-secondary" data-alya-map-location="true">Utiliser ma position</button>
+                        </div>
+                        <p class="form-text" data-alya-map-status="true" aria-live="polite">Votre position n’est utilisée qu’après votre autorisation.</p>
+                        <a class="alya-text-link d-none" data-alya-map-link="true" target="_blank" rel="noopener noreferrer">Ouvrir les résultats cartographiques →</a>
+                    </section>
+                    <aside class="alya-guide-disclaimer">La photo sert uniquement à vérifier son format et sa luminosité sur votre appareil. Les préoccupations cutanées sont auto-déclarées dans le questionnaire; Alya ne diagnostique pas et ne prétend pas reconnaître des problèmes depuis l’image. Les produits ne sont pas déclarés compatibles avec une allergie, un traitement ou une pathologie.</aside>
+                </section>
+            </main>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_form_supplier_score" model="ir.ui.view">
+        <field name="name">res.partner.form.smart.supplier.score</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="smart_supplier_score" string="Performance fournisseur"
+                      invisible="not is_company">
+                    <group>
+                        <field name="sr_punctuality_score" readonly="1"/>
+                        <field name="sr_quantity_score" readonly="1"/>
+                        <field name="sr_price_score" readonly="1"/>
+                        <field name="sr_supplier_score" readonly="1"/>
+                    </group>
+                    <p class="text-muted">Sans historique, chaque critère reçoit 50 %.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

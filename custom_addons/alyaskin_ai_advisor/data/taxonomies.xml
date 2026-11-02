@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="profile_dry" model="alyaskin.skin.profile"><field name="name">Sèche</field><field name="key">dry</field></record>
+    <record id="profile_oily" model="alyaskin.skin.profile"><field name="name">Grasse</field><field name="key">oily</field></record>
+    <record id="profile_combination" model="alyaskin.skin.profile"><field name="name">Mixte</field><field name="key">combination</field></record>
+    <record id="profile_normal" model="alyaskin.skin.profile"><field name="name">Normale</field><field name="key">normal</field></record>
+    <record id="profile_sensitive" model="alyaskin.skin.profile"><field name="name">Sensible</field><field name="key">sensitive</field></record>
+    <record id="profile_unsure" model="alyaskin.skin.profile"><field name="name">Incertaine</field><field name="key">unsure</field></record>
+
+    <record id="concern_blackheads" model="alyaskin.skin.concern"><field name="name">Points noirs</field><field name="key">blackheads</field></record>
+    <record id="concern_pores" model="alyaskin.skin.concern"><field name="name">Pores visibles</field><field name="key">pores</field></record>
+    <record id="concern_texture" model="alyaskin.skin.concern"><field name="name">Texture irrégulière</field><field name="key">texture</field></record>
+    <record id="concern_pigmentation" model="alyaskin.skin.concern"><field name="name">Marques pigmentaires</field><field name="key">pigmentation_marks</field></record>
+    <record id="concern_blemishes" model="alyaskin.skin.concern"><field name="name">Imperfections visibles</field><field name="key">blemishes</field></record>
+    <record id="concern_dehydration" model="alyaskin.skin.concern"><field name="name">Déshydratation apparente</field><field name="key">dehydration</field></record>
+    <record id="concern_redness" model="alyaskin.skin.concern"><field name="name">Rougeurs visibles</field><field name="key">redness</field></record>
+    <record id="concern_dullness" model="alyaskin.skin.concern"><field name="name">Teint terne</field><field name="key">dullness</field></record>
+
+    <record id="concern_shine" model="alyaskin.skin.concern"><field name="name">Brillance ou excès apparent de sébum</field><field name="key">shine</field></record>
+
+    <record id="active_retinol" model="alyaskin.skin.active"><field name="name">Rétinol (à vérifier sur INCI)</field><field name="key">retinol</field><field name="is_strong">1</field></record>
+    <record id="active_aha" model="alyaskin.skin.active"><field name="name">AHA</field><field name="key">aha</field><field name="is_strong">1</field></record>
+    <record id="active_bha" model="alyaskin.skin.active"><field name="name">BHA</field><field name="key">bha</field><field name="is_strong">1</field></record>
+    <record id="active_hyaluronic" model="alyaskin.skin.active"><field name="name">Acide hyaluronique (mention explicite)</field><field name="key">hyaluronic_acid</field></record>
+    <record id="active_snail" model="alyaskin.skin.active"><field name="name">Mucine d’escargot (mention explicite)</field><field name="key">snail_mucin</field></record>
+    <record id="active_centella" model="alyaskin.skin.active"><field name="name">Centella asiatica (mention explicite)</field><field name="key">centella</field></record>
+    <record id="active_urea" model="alyaskin.skin.active"><field name="name">Urée (mention explicite)</field><field name="key">urea</field></record>
+</odoo>

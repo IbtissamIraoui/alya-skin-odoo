@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_alya_ai" model="ir.ui.view">
+        <field name="name">res.config.settings.alya.ai.advisor</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Conseiller IA Alya" name="alyaskin_ai_advisor" groups="base.group_system">
+                    <block title="Analyse photo" name="alyaskin_ai_vision">
+                        <setting string="Fournisseur d’analyse" help="Le mode Mock local est activé par défaut et n’envoie aucune photo à un tiers.">
+                            <field name="alyaskin_ai_provider"/>
+                        </setting>
+                        <setting string="Clé API Anthropic" help="Utilisée uniquement si le fournisseur Anthropic est choisi et que la cliente a accepté l’envoi de la photo.">
+                            <field name="alyaskin_ai_api_key" password="True" placeholder="sk-ant-…"/>
+                        </setting>
+                        <setting string="Modèle Anthropic">
+                            <field name="alyaskin_ai_model" placeholder="claude-opus-5-5"/>
+                        </setting>
+                    </block>
+                    <block title="Recherche de dermatologues" name="alyaskin_ai_places">
+                        <setting string="Clé Google Places" help="Optionnelle. Les champs note et nombre d’avis peuvent être facturés par Google; sans clé, Alya ouvre une recherche Maps.">
+                            <field name="alyaskin_google_places_key" password="True" placeholder="AIza…"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

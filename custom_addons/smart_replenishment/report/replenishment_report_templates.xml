@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_replenishment_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="product">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Fiche de réapprovisionnement</h2>
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr><th>Référence</th><td><span t-field="product.default_code"/></td></tr>
+                                <tr><th>Produit</th><td><span t-field="product.name"/></td></tr>
+                                <tr><th>Niveau</th><td><span t-field="product.sr_alert_level"/></td></tr>
+                                <tr><th>Demande moyenne par jour</th><td><span t-field="product.sr_average_daily_demand"/></td></tr>
+                                <tr><th>Seuil d'alerte</th><td><span t-field="product.sr_alert_threshold"/></td></tr>
+                                <tr><th>Couverture (jours)</th><td><span t-field="product.sr_stock_coverage_days"/></td></tr>
+                                <tr><th>Quantité suggérée</th><td><span t-field="product.sr_suggested_qty"/></td></tr>
+                                <tr><th>Meilleur fournisseur</th><td><span t-field="product.sr_best_supplier_id"/></td></tr>
+                                <tr><th>Dernier recalcul</th><td><span t-field="product.sr_last_recomputed"/></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

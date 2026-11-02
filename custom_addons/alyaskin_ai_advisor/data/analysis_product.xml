@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="analysis_service_product" model="product.template">
+        <field name="name">Analyse de peau Alya Premium</field>
+        <field name="default_code">ALYA-ANALYSE-50</field>
+        <field name="type">service</field>
+        <field name="sale_ok">1</field>
+        <field name="purchase_ok">0</field>
+        <field name="is_published">1</field>
+        <field name="alya_analysis_service">1</field>
+        <field name="list_price">50</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="website_description" type="html">
+            <p>Analyse cosmétique de démonstration Alya, routine personnalisée et conseils de recherche dermatologique. Ce service ne fournit aucun diagnostic médical.</p>
+        </field>
+    </record>
+</odoo>

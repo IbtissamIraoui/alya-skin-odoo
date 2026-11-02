@@ -1,0 +1,21 @@
+﻿id,name,customer_type,city,email
+customer_pro_01,Pharmacie Al Amal,professionnel,Fès,client.pro01@example.invalid
+customer_pro_02,Parapharmacie Medina,professionnel,Fès,client.pro02@example.invalid
+customer_pro_03,Institut Zayna,professionnel,Fès,client.pro03@example.invalid
+customer_pro_04,Spa Atlas,professionnel,Fès,client.pro04@example.invalid
+customer_pro_05,Pharmacie Bab Boujloud,professionnel,Fès,client.pro05@example.invalid
+customer_pro_06,Parapharmacie Nour,professionnel,Meknès,client.pro06@example.invalid
+customer_pro_07,Institut Safa,professionnel,Rabat,client.pro07@example.invalid
+customer_pro_08,Spa Jnane,professionnel,Fès,client.pro08@example.invalid
+customer_pro_09,Pharmacie Anfa,professionnel,Casablanca,client.pro09@example.invalid
+customer_pro_10,Parapharmacie Yasmina,professionnel,Rabat,client.pro10@example.invalid
+customer_pro_11,Institut Bahia,professionnel,Marrakech,client.pro11@example.invalid
+customer_pro_12,Spa Menara,professionnel,Marrakech,client.pro12@example.invalid
+customer_pro_13,Pharmacie Al Qods,professionnel,Tanger,client.pro13@example.invalid
+customer_pro_14,Parapharmacie Rif,professionnel,Tétouan,client.pro14@example.invalid
+customer_pro_15,Hôtel Jardin de Fès,professionnel,Fès,client.pro15@example.invalid
+customer_b2c_01,Salma Benali,particulier,Fès,client.b2c01@example.invalid
+customer_b2c_02,Yasmine Idrissi,particulier,Rabat,client.b2c02@example.invalid
+customer_b2c_03,Meryem Alaoui,particulier,Casablanca,client.b2c03@example.invalid
+customer_b2c_04,Nadia El Fassi,particulier,Marrakech,client.b2c04@example.invalid
+customer_b2c_05,Imane Tazi,particulier,Meknès,client.b2c05@example.invalid
