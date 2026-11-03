@@ -118,7 +118,7 @@ class AlyaPremiumController(AlyaRoutineGuideController):
                         except Exception:
                             quality_error = "L’analyse n’a pas abouti. Votre analyse Alya reste disponible; vérifiez l’image ou réessayez plus tard."
             elif entitlement.state == "analyzed" and analysis:
-                answers = {
+                submitted = {
                     "skin_type": form.get("skin_type", ""),
                     "after_wash": form.get("after_wash", ""),
                     "main_concern": form.get("main_concern", ""),
@@ -132,13 +132,14 @@ class AlyaPremiumController(AlyaRoutineGuideController):
                     "city": form.get("city", ""),
                 }
                 try:
-                    routine = request.env["alyaskin.routine.engine"].sudo().build_routine(analysis, answers)
+                    routine = request.env["alyaskin.routine.engine"].sudo().build_routine(analysis, submitted)
                     entitlement.write({
-                        "answers_json": json.dumps(answers, ensure_ascii=False),
+                        "answers_json": json.dumps(submitted, ensure_ascii=False),
                         "routine_json": json.dumps(routine, ensure_ascii=False),
                     })
                     return request.redirect("/guide-routine-premium/analyse/%s" % token)
                 except ValidationError as exc:
+                    # Rejected answers never reach the summary, which expects allowed keys only.
                     error = str(exc)
             else:
                 error = "Cet accès ne dispose plus d’une analyse disponible."

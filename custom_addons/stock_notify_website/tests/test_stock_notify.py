@@ -1,5 +1,6 @@
+from lxml import html
 from odoo.exceptions import ValidationError
-from odoo.tests import TransactionCase
+from odoo.tests import HttpCase, TransactionCase, tagged
 
 
 class TestStockNotify(TransactionCase):
@@ -10,6 +11,11 @@ class TestStockNotify(TransactionCase):
             self.env["stock.quant"]._update_available_quantity(
                 product.product_variant_id, location, 5
             )
+
+    def _category(self, name):
+        # The guide matches categories by name; a fresh database has no demo catalogue.
+        Category = self.env["product.category"]
+        return Category.search([("name", "=", name)], limit=1) or Category.create({"name": name})
 
     def test_email_is_normalized(self):
         Request = self.env["stock.notify.request"]
@@ -53,8 +59,7 @@ class TestStockNotify(TransactionCase):
         self.assertEqual(request.state, "pending")
 
     def test_routine_guide_respects_category_and_budget(self):
-        category = self.env["product.category"].search([("name", "=", "Solaire")], limit=1)
-        self.assertTrue(category, "La catégorie de démonstration Solaire doit exister")
+        category = self._category("Solaire")
         Product = self.env["product.template"]
         low = Product.create({
             "name": "Solaire Alya accessible",
@@ -90,10 +95,7 @@ class TestStockNotify(TransactionCase):
         self.assertEqual(no_match["products"][0].default_code, "TEST-GUIDE-SUN-100")
 
     def test_routine_guide_combines_concerns(self):
-        categories = self.env["product.category"].search([("name", "in", [
-            "Hydratants et crèmes", "Solaire",
-        ])])
-        self.assertEqual(len(categories), 2)
+        categories = self._category("Hydratants et crèmes") | self._category("Solaire")
         products = self.env["product.template"]
         for category in categories:
             products |= products.create({
@@ -150,3 +152,26 @@ class TestStockNotify(TransactionCase):
         self.assertEqual(len(result["needs_text"]), 2)
         self.assertTrue(result["morning_steps"] and result["evening_steps"])
         self.assertTrue(any("nouveau produit à la fois" in tip for tip in result["tips"]))
+
+
+@tagged("post_install", "-at_install")
+class TestStockNotifyForm(HttpCase):
+
+    def test_duplicate_request_answers_like_a_new_one(self):
+        product = self.env["product.template"].create({
+            "name": "Produit test rupture formulaire",
+            "type": "consu",
+            "is_storable": True,
+            "is_published": True,
+            "website_published": True,
+        })
+        page = self.url_open(product.website_url)
+        csrf_token = html.fromstring(page.text).xpath('//input[@name="csrf_token"]/@value')[0]
+        data = {"csrf_token": csrf_token, "product_tmpl_id": product.id, "email": "Client@Example.invalid"}
+        first = self.url_open("/shop/stock-notify", data=data)
+        second = self.url_open("/shop/stock-notify", data=data)
+        self.assertIn("stock_notify=success", first.url)
+        self.assertIn("stock_notify=success", second.url)
+        self.assertEqual(self.env["stock.notify.request"].search_count([
+            ("product_tmpl_id", "=", product.id),
+        ]), 1)

@@ -201,9 +201,19 @@ class ProductTemplate(models.Model):
 
     def _sr_schedule_level_activity(self, level):
         self.ensure_one()
+        labels = dict(self._fields["sr_alert_level"].selection)
+        summaries = {key: _("Réapprovisionnement : %s", labels[key]) for key in ("attention", "critical")}
+        # An activity of the previous level no longer applies once the level has changed.
+        outdated = self.env["mail.activity"].search([
+            ("res_model", "=", self._name),
+            ("res_id", "=", self.id),
+            ("summary", "in", [text for key, text in summaries.items() if key != level]),
+        ])
+        if outdated:
+            outdated.action_feedback(feedback=_("Niveau de réapprovisionnement passé à : %s", labels[level]))
         if level == "normal":
             return
-        summary = _("Réapprovisionnement : %s", dict(self._fields["sr_alert_level"].selection).get(level))
+        summary = summaries[level]
         activity = self.env["mail.activity"].search([
             ("res_model", "=", self._name),
             ("res_id", "=", self.id),

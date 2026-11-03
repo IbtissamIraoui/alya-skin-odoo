@@ -193,3 +193,67 @@ class TestSmartReplenishment(TransactionCase):
             ("state", "in", ("draft", "sent", "to approve")),
         ])
         self.assertEqual(len(requests), 1)
+
+    def test_rfq_rounds_up_to_the_supplier_minimum(self):
+        product = self.ProductTemplate.create({
+            "name": "Produit test minimum fournisseur",
+            "type": "consu",
+            "is_storable": True,
+            "purchase_ok": True,
+            "sr_suggested_qty": 3,
+            "base_unit_count": 1,
+        })
+        vendor = self.env["res.partner"].create({
+            "name": "Fournisseur test minimum",
+            "company_type": "company",
+            "supplier_rank": 1,
+        })
+        self.env["product.supplierinfo"].create({
+            "partner_id": vendor.id,
+            "product_tmpl_id": product.id,
+            "price": 10.0,
+            "delay": 2,
+            "min_qty": 12,
+        })
+        wizard = self.env["smart.replenishment.rfq.wizard"].create({
+            "product_tmpl_ids": [(6, 0, product.ids)],
+        })
+        wizard.action_create_rfqs()
+        line = self.env["purchase.order.line"].search([("product_id.product_tmpl_id", "=", product.id)])
+        self.assertEqual(line.product_qty, 12)
+
+    def test_level_change_closes_the_previous_activity(self):
+        product = self.ProductTemplate.create({
+            "name": "Produit test changement de niveau",
+            "type": "consu",
+            "is_storable": True,
+            "base_unit_count": 1,
+        })
+        model_id = self.env["ir.model"]._get_id("product.template")
+
+        def open_summaries():
+            return self.env["mail.activity"].search([
+                ("res_model_id", "=", model_id), ("res_id", "=", product.id),
+            ]).mapped("summary")
+
+        product._sr_schedule_level_activity("critical")
+        product._sr_schedule_level_activity("attention")
+        self.assertEqual(open_summaries(), ["Réapprovisionnement : Attention"])
+        product._sr_schedule_level_activity("normal")
+        self.assertFalse(open_summaries())
+
+    def test_abc_ignores_services_and_delivery_fees(self):
+        service = self.ProductTemplate.create({
+            "name": "Service test hors ABC",
+            "type": "service",
+            "list_price": 1000,
+        })
+        order = self.env["sale.order"].create({
+            "partner_id": self.env["res.partner"].create({"name": "Client test ABC"}).id,
+            "order_line": [(0, 0, {"product_id": service.product_variant_id.id, "product_uom_qty": 1})],
+        })
+        order.action_confirm()
+        self.env["smart.replenishment.abc.line"].action_refresh()
+        self.assertFalse(self.env["smart.replenishment.abc.line"].search([
+            ("product_tmpl_id", "=", service.id),
+        ]))

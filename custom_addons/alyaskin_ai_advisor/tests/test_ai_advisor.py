@@ -245,12 +245,50 @@ class TestAlyaPremiumCheckout(HttpCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertIn("Analyse de peau Alya Premium", response.text)
-        self.assertIn("50,00", response.text.replace("&nbsp;", " "))
+        # The decimal separator follows the website language (fr_FR in the shop, en_US on a fresh base).
+        self.assertRegex(response.text.replace("&nbsp;", " "), r"50[,.]00")
 
     def test_conditions_page_is_public(self):
         page = self.url_open("/alya/conditions")
         self.assertEqual(page.status_code, 200)
         self.assertIn("ni un diagnostic", page.text)
+
+    def test_invalid_refine_answer_shows_an_error_instead_of_crashing(self):
+        partner = self.env["res.partner"].create({"name": "Cliente affinage", "email": "affinage@example.invalid"})
+        service = self.env.ref("alyaskin_ai_advisor.analysis_service_product")
+        order = self.env["sale.order"].create({
+            "partner_id": partner.id,
+            "website_id": self.env["website"].search([], limit=1).id,
+            "order_line": [(0, 0, {"product_id": service.product_variant_id.id})],
+        })
+        provider = self.env["payment.provider"].search([("code", "=", "demo")], limit=1)
+        tx = self.env["payment.transaction"].create({
+            "provider_id": provider.id,
+            "payment_method_id": (provider.payment_method_ids[:1] or self.env["payment.method"].search(
+                [("code", "=", "demo")], limit=1)).id,
+            "amount": order.amount_total,
+            "currency_id": order.currency_id.id,
+            "partner_id": partner.id,
+            "reference": "ALYA-REFINE-%s" % order.id,
+            "sale_order_ids": [(6, 0, order.ids)],
+        })
+        tx._set_done()
+        tx._post_process()
+        entitlement = self.env["alyaskin.skin.analysis"].search([("sale_order_id", "=", order.id)])
+        payload = self.env["alyaskin.ai.service"]._mock_payload()
+        entitlement.write({"state": "analyzed", "analyses_used": 1, "analysis_json": json.dumps(payload)})
+
+        url = "/guide-routine-premium/analyse/%s" % entitlement.access_token
+        page = self.url_open(url)
+        csrf_token = html.fromstring(page.text).xpath('//input[@name="csrf_token"]/@value')[0]
+        response = self.url_open(url, data={
+            "csrf_token": csrf_token, "skin_type": "combination", "after_wash": "comfortable",
+            "main_concern": "dehydration", "reactivity": "no", "budget": "250", "age_range": "999",
+            "makeup": "no", "current_routine": "basic", "avoid_text": "", "city": "",
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("ne figure pas dans les choix autorisés", response.text)
+        self.assertFalse(entitlement.answers_json)
 
 
 @tagged("post_install", "-at_install")

@@ -92,14 +92,14 @@ class StockNotifyRequest(models.Model):
             "error_message": _("L'envoi du courriel a échoué. Vérifier le serveur sortant et réessayer."),
         })
 
-        pending = self.search([("state", "=", "pending")], limit=500, order="id")
+        # Filter on stock before the batch limit: requests on products still out of stock must
+        # not fill the batch and starve the ones that can be sent.
+        pending = self.search([("state", "=", "pending")], order="id").filtered(
+            lambda notification: notification.product_tmpl_id.sudo().is_storable
+            and sum(notification.product_tmpl_id.sudo().product_variant_ids.mapped("free_qty")) > 0
+        )[:500]
         for notification in pending:
             product = notification.product_tmpl_id.sudo()
-            if not product.is_storable:
-                continue
-            available_qty = sum(product.product_variant_ids.mapped("free_qty"))
-            if available_qty <= 0:
-                continue
 
             try:
                 with self.env.cr.savepoint():

@@ -24,8 +24,8 @@
                         <p t-if="notify_status == 'success'" class="alert alert-success mt-3 mb-0" role="status">
                             Votre demande a été enregistrée.
                         </p>
-                        <p t-if="notify_status == 'duplicate'" class="alert alert-info mt-3 mb-0" role="status">
-                            Une demande existe déjà pour cette adresse et ce produit.
+                        <p t-if="notify_status == 'throttled'" class="alert alert-warning mt-3 mb-0" role="alert">
+                            Trop de demandes rapprochées. Réessayez dans quelques minutes.
                         </p>
                         <p t-if="notify_status == 'invalid'" class="alert alert-danger mt-3 mb-0" role="alert">
                             Veuillez saisir une adresse e-mail valide.

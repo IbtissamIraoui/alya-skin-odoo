@@ -22,9 +22,7 @@ class SmartReplenishmentRFQWizard(models.TransientModel):
             quantity = template.sr_suggested_qty
             if quantity <= 0:
                 continue
-            sellers = template.seller_ids.filtered(
-                lambda seller: seller.partner_id and seller.min_qty <= quantity
-            )
+            sellers = template.seller_ids.filtered(lambda seller: seller.partner_id)
             sellers = sellers.sorted(
                 key=lambda seller: (
                     -seller.partner_id.sr_supplier_score,
@@ -33,7 +31,10 @@ class SmartReplenishmentRFQWizard(models.TransientModel):
                 )
             )
             if sellers:
-                grouped[sellers[0].partner_id].append((template, sellers[0], quantity))
+                # A suggestion below the supplier minimum is rounded up instead of being dropped.
+                grouped[sellers[0].partner_id].append(
+                    (template, sellers[0], max(quantity, sellers[0].min_qty))
+                )
 
         if not grouped:
             raise UserError(_("Aucun produit sélectionné n'a de quantité positive et de fournisseur adapté."))

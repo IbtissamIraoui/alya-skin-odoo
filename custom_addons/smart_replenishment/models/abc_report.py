@@ -49,6 +49,8 @@ class SmartABCReportLine(models.Model):
                 ("order_id.state", "in", ("sale", "done")),
                 ("order_id.date_order", ">=", fields.Datetime.to_datetime(start)),
                 ("product_id", "!=", False),
+                # Services and delivery fees are not stock and would distort the A/B/C thresholds.
+                ("product_id.is_storable", "=", True),
                 ("display_type", "=", False),
             ],
             ["product_id"],
