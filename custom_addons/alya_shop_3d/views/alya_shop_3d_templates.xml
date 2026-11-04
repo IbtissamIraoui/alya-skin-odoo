@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Page de la visite 3D : la scène est construite par static/src/js/alya-main.js. -->
+    <template id="alya_shop_3d_page" name="Alya Skin - Boutique 3D">
+        <t t-call="website.layout">
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="additional_title">Visite 3D</t>
+            <main id="wrap" class="alya-shop3d"
+                  t-att-data-csrf="request.csrf_token()"
+                  t-att-data-force="'1' if force else None">
+                <div class="alya-shop3d__stage" data-alya3d-stage=""/>
+
+                <!-- Écran de chargement -->
+                <div class="alya-shop3d__loading" data-alya3d-loading="" role="status" aria-live="polite">
+                    <img class="alya-shop3d__leaf" src="/stock_notify_website/static/img/alyaskin-logo.svg" alt="" width="190" height="56"/>
+                    <p class="alya-shop3d__loading-text" data-alya3d-loading-text="">Préparation de la boutique…</p>
+                    <div class="alya-shop3d__progress" role="progressbar" aria-label="Chargement de la boutique"
+                         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-alya3d-progress="">
+                        <span/>
+                    </div>
+                    <a href="/shop" class="alya-text-link">Préférer la boutique classique</a>
+                </div>
+
+                <!-- Barre du haut -->
+                <div class="alya-shop3d__hud">
+                    <a href="/shop" class="alya-button alya-button--light alya-button--small">
+                        <span class="alya-icon alya-icon--storefront" aria-hidden="true"/> Boutique classique
+                    </a>
+                    <div class="alya-shop3d__hud-group">
+                        <label class="visually-hidden" for="alya3d-aisle">Aller au rayon</label>
+                        <select id="alya3d-aisle" class="form-select alya-shop3d__aisle-select" data-alya3d-aisle="">
+                            <option value="">Aller au rayon…</option>
+                            <option t-foreach="aisles" t-as="aisle" t-att-value="aisle['code']"
+                                    t-out="'%s · %s' % (aisle['code'], aisle['name'])"/>
+                            <option value="caisse">Caisse</option>
+                        </select>
+                        <button type="button" class="alya-button alya-button--light alya-button--small"
+                                data-alya3d-list-open="" aria-controls="alya3d-list">Liste<span class="alya-shop3d__long"> des produits</span></button>
+                        <button type="button" class="alya-round-button" data-alya3d-help-open=""
+                                aria-label="Afficher l’aide">?</button>
+                    </div>
+                    <a href="/shop/cart" class="alya-shop3d__cart" data-alya3d-cart="">
+                        <span class="alya-icon alya-icon--shopping_bag" aria-hidden="true"/>
+                        <span><strong data-alya3d-cart-count="">0</strong> article(s)</span>
+                        <span data-alya3d-cart-total="">0,00 DH</span>
+                    </a>
+                </div>
+
+                <!-- Mini-carte : position du visiteur, clic pour se téléporter -->
+                <details class="alya-shop3d__map" data-alya3d-map="" open="open">
+                    <summary>Plan</summary>
+                    <div data-alya3d-map-body=""/>
+                </details>
+
+                <!-- Viseur et étiquette de survol -->
+                <span class="alya-shop3d__crosshair" aria-hidden="true"/>
+                <div class="alya-shop3d__label" data-alya3d-label="" hidden="hidden" aria-hidden="true"/>
+
+                <!-- Joystick mobile -->
+                <div class="alya-shop3d__joystick" data-alya3d-joystick="" aria-hidden="true"><span/></div>
+
+                <!-- Notifications -->
+                <div class="alya-shop3d__toasts" data-alya3d-toasts="" aria-live="polite" role="status"/>
+
+                <!-- Aide -->
+                <dialog class="alya-shop3d__dialog alya-shop3d__help" data-alya3d-help="" aria-labelledby="alya3d-help-title">
+                    <h2 id="alya3d-help-title">Bienvenue dans la boutique Alya Skin</h2>
+                    <ul>
+                        <li><strong>Se déplacer :</strong> touches Z Q S D, W A S D ou flèches. Sur mobile, le joystick en bas à gauche.</li>
+                        <li><strong>Regarder :</strong> faites glisser la souris ou le doigt sur la scène.</li>
+                        <li><strong>Choisir un produit :</strong> cliquez ou touchez-le, ou utilisez « Liste des produits ».</li>
+                        <li><strong>Aller plus vite :</strong> le menu « Aller au rayon » ou le plan, en touchant un rayon.</li>
+                        <li><strong>Payer :</strong> la caisse au fond du magasin, ou le bouton panier en haut à droite.</li>
+                    </ul>
+                    <form method="dialog"><button class="alya-button" type="submit">Entrer dans la boutique</button></form>
+                </dialog>
+
+                <!-- Fiche produit -->
+                <dialog class="alya-shop3d__dialog alya-shop3d__sheet" data-alya3d-sheet="" aria-labelledby="alya3d-sheet-title">
+                    <button type="button" class="alya-shop3d__close" data-alya3d-sheet-close="" aria-label="Fermer la fiche">×</button>
+                    <div class="alya-shop3d__sheet-body">
+                        <img data-alya3d-sheet-image="" alt="" width="256" height="256"/>
+                        <div>
+                            <p class="alya-eyebrow" data-alya3d-sheet-category=""/>
+                            <h2 id="alya3d-sheet-title" data-alya3d-sheet-name=""/>
+                            <p class="alya-shop3d__price" data-alya3d-sheet-price=""/>
+                            <p data-alya3d-sheet-stock=""/>
+                            <p data-alya3d-sheet-description="" hidden="hidden"/>
+                            <div data-alya3d-sheet-skin="" hidden="hidden">
+                                <h3>Type de peau</h3>
+                                <ul class="alya-chips"/>
+                            </div>
+                            <div data-alya3d-sheet-concerns="" hidden="hidden">
+                                <h3>Préoccupations ciblées</h3>
+                                <ul class="alya-chips"/>
+                            </div>
+                            <!-- En stock -->
+                            <div class="alya-shop3d__buy" data-alya3d-sheet-buy="">
+                                <label for="alya3d-qty">Quantité</label>
+                                <input id="alya3d-qty" type="number" class="form-control" min="1" value="1" data-alya3d-sheet-qty=""/>
+                                <button type="button" class="alya-button" data-alya3d-sheet-add="">
+                                    <span class="alya-icon alya-icon--shopping_bag" aria-hidden="true"/> Ajouter au panier
+                                </button>
+                            </div>
+                            <!-- En rupture : flux d'alerte existant -->
+                            <form class="alya-shop3d__notify" data-alya3d-sheet-notify="" hidden="hidden">
+                                <label for="alya3d-email">Me prévenir du retour (adresse e-mail)</label>
+                                <div class="alya-notify__form">
+                                    <input id="alya3d-email" type="email" name="email" class="form-control" required="required"
+                                           maxlength="254" autocomplete="email" placeholder="nom@exemple.ma"/>
+                                    <button type="submit" class="alya-button">
+                                        <span class="alya-icon alya-icon--notifications" aria-hidden="true"/> Me prévenir
+                                    </button>
+                                </div>
+                            </form>
+                            <p class="mt-3 mb-0"><a class="alya-text-link" data-alya3d-sheet-link="" href="#">Voir la fiche complète</a></p>
+                        </div>
+                    </div>
+                </dialog>
+
+                <!-- Liste accessible des produits (alternative clavier et lecteur d'écran) -->
+                <dialog class="alya-shop3d__dialog alya-shop3d__list" id="alya3d-list" data-alya3d-list="" aria-labelledby="alya3d-list-title">
+                    <button type="button" class="alya-shop3d__close" data-alya3d-list-close="" aria-label="Fermer la liste">×</button>
+                    <h2 id="alya3d-list-title">Produits de la visite</h2>
+                    <div data-alya3d-list-body=""/>
+                </dialog>
+
+                <noscript>
+                    <div class="container py-5">
+                        <p>La visite 3D nécessite JavaScript.</p>
+                        <a href="/shop" class="alya-button">Ouvrir la boutique classique</a>
+                    </div>
+                </noscript>
+            </main>
+            <script type="importmap" t-out="import_map"/>
+            <script type="module" t-att-src="main_url"/>
+        </t>
+    </template>
+
+    <!-- Repli : message sur la boutique classique quand la 3D n'est pas disponible. -->
+    <template id="alya_shop_3d_fallback_notice" inherit_id="website_sale.products"
+              name="Alya Skin - Repli de la visite 3D" priority="45">
+        <xpath expr="//div[@id='wrap']" position="before">
+            <t t-set="alya3d_reason" t-value="request.httprequest.args.get('alya3d')"/>
+            <div t-if="alya3d_reason" class="container mt-3 alya-shop3d-fallback" role="status">
+                <div class="alert alert-info d-flex flex-wrap align-items-center justify-content-between gap-2 mb-0">
+                    <span t-if="alya3d_reason == 'webgl'">La visite 3D n’est pas prise en charge par ce navigateur. Voici la boutique classique.</span>
+                    <span t-elif="alya3d_reason == 'appareil'">Cet appareil risque d’être trop lent pour la visite 3D. Voici la boutique classique.</span>
+                    <span t-else="">La visite 3D n’a pas pu se charger. Voici la boutique classique.</span>
+                    <a href="/boutique-3d?forcer=1" class="alya-text-link">Réessayer la visite 3D</a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Lien « Visite 3D » sur la page d'accueil. -->
+    <template id="alya_shop_3d_home_link" inherit_id="stock_notify_website.alyaskin_homepage"
+              name="Alya Skin - Lien visite 3D" priority="45">
+        <xpath expr="//div[hasclass('alya-hero__actions')]" position="inside">
+            <a class="alya-button alya-button--soft" href="/boutique-3d">
+                <span class="alya-icon alya-icon--storefront" aria-hidden="true"/> Visite 3D
+            </a>
+        </xpath>
+    </template>
+</odoo>

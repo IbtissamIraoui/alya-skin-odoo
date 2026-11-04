@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Entrée « Visite 3D » du menu principal (dupliquée par Odoo pour chaque site). -->
+    <record id="menu_alya_shop_3d" model="website.menu">
+        <field name="name">Visite 3D</field>
+        <field name="url">/boutique-3d</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">25</field>
+    </record>
+</odoo>

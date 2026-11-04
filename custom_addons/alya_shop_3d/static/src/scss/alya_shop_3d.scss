@@ -1,0 +1,350 @@
+// Page de la visite 3D (HUD, fiche produit, chargement, joystick).
+// Jetons $alya-* fournis par stock_notify_website.
+
+.alya-shop3d {
+    position: relative;
+    overflow: hidden;
+    height: calc(100dvh - var(--alya3d-header, 4.5rem));
+    min-height: 26rem;
+    background: $alya-cream;
+    touch-action: none;
+    user-select: none;
+
+    &__stage {
+        position: absolute;
+        inset: 0;
+
+        canvas { display: block; width: 100%; height: 100%; outline: none; }
+    }
+
+    // Chargement : logo qui respire et barre de progression
+    &__loading {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 1.25rem;
+        background: radial-gradient(circle at 50% 40%, #fff 0%, $alya-cream 60%, $alya-surface 100%);
+        text-align: center;
+        transition: opacity .4s ease;
+
+        &.is-done { opacity: 0; pointer-events: none; }
+    }
+
+    &__leaf {
+        width: 12rem;
+        height: auto;
+        animation: alya3d-breathe 2.4s ease-in-out infinite;
+    }
+
+    &__loading-text { margin: 0; color: $alya-text-muted; }
+
+    &__progress {
+        width: 14rem;
+        height: .375rem;
+        overflow: hidden;
+        border-radius: $alya-radius-pill;
+        background: $alya-surface-high;
+
+        span {
+            display: block;
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: $alya-mauve;
+            transition: width .2s ease;
+        }
+    }
+
+    // Barre du haut
+    &__hud {
+        position: absolute;
+        top: .75rem;
+        right: .75rem;
+        left: .75rem;
+        z-index: 10;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        pointer-events: none;
+
+        > * { pointer-events: auto; }
+    }
+
+    &__hud-group {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+
+        .alya-button { white-space: nowrap; }
+
+        @include alya-mobile { order: 3; width: 100%; }
+    }
+
+    // Libellé long masqué sur mobile
+    &__long {
+        @include alya-mobile { display: none; }
+    }
+
+    &__aisle-select {
+        width: auto;
+        min-height: 2.5rem;
+        border-radius: $alya-radius-pill;
+
+        // Sur mobile, la liste ne s'élargit pas à son option la plus longue
+        @include alya-mobile { flex: 1 1 0; min-width: 0; }
+    }
+
+    &__cart {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        min-height: 2.5rem;
+        padding: .4rem 1rem;
+        border-radius: $alya-radius-pill;
+        background: $alya-mauve;
+        color: #fff;
+        font-size: .875rem;
+        text-decoration: none;
+        box-shadow: $alya-shadow-raised;
+
+        &:hover { background: $alya-plum; color: #fff; }
+
+        [data-alya3d-cart-total] { font-weight: 700; }
+    }
+
+    // Mini-carte : en haut à gauche, sous la barre ; repliée sur mobile
+    &__map {
+        position: absolute;
+        top: 4rem;
+        left: .75rem;
+        z-index: 9;
+        width: 7.5rem;
+        border-radius: $alya-radius;
+        background: rgba(#fff, .9);
+        box-shadow: $alya-shadow-raised;
+        color: $alya-plum;
+        font-size: .75rem;
+
+        // Sur mobile, sous les trois lignes de la barre
+        @include alya-mobile { top: 13.5rem; }
+
+        summary {
+            padding: .35rem .6rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        svg { display: block; width: 100%; height: auto; padding: 0 .35rem .35rem; }
+    }
+
+    &__map-floor { fill: $alya-surface; stroke: rgba($alya-mauve, .25); }
+
+    &__map-zone {
+        cursor: pointer;
+        outline: none;
+
+        rect { opacity: .85; }
+        text {
+            fill: $alya-plum;
+            font-size: 9px;
+            font-weight: 700;
+            text-anchor: middle;
+            pointer-events: none;
+        }
+        &:hover rect, &:focus-visible rect { opacity: 1; stroke: $alya-plum; stroke-width: 1.5; }
+    }
+
+    &__map-me path { fill: $alya-rose; stroke: #fff; stroke-width: 1; }
+
+    &__crosshair {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 5;
+        width: .5rem;
+        height: .5rem;
+        border: 2px solid rgba(#fff, .9);
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px rgba($alya-plum, .4);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+
+    // Étiquette flottante au survol d'un produit
+    &__label {
+        position: absolute;
+        z-index: 6;
+        max-width: 15rem;
+        padding: .4rem .75rem;
+        border-radius: $alya-radius;
+        background: rgba($alya-plum, .92);
+        color: #fff;
+        font-size: .8125rem;
+        line-height: 1.35;
+        transform: translate(-50%, calc(-100% - .75rem));
+        pointer-events: none;
+
+        strong { display: block; font-weight: 600; }
+        span { color: #F3D6DF; }
+    }
+
+    // Joystick virtuel (mobile)
+    &__joystick {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 1.5rem;
+        z-index: 8;
+        display: none;
+        width: 7rem;
+        height: 7rem;
+        border: 2px solid rgba(#fff, .8);
+        border-radius: 50%;
+        background: rgba($alya-plum, .18);
+        touch-action: none;
+
+        span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: rgba($alya-mauve, .85);
+            transform: translate(-50%, -50%);
+        }
+
+        .is-touch & { display: block; }
+    }
+
+    &__toasts {
+        position: absolute;
+        bottom: 1.25rem;
+        left: 50%;
+        z-index: 15;
+        display: grid;
+        gap: .5rem;
+        transform: translateX(-50%);
+        pointer-events: none;
+
+        p {
+            margin: 0;
+            padding: .6rem 1rem;
+            border-radius: $alya-radius-pill;
+            background: $alya-plum;
+            color: #fff;
+            font-size: .875rem;
+            box-shadow: $alya-shadow-raised;
+            white-space: nowrap;
+        }
+    }
+
+    // Fenêtres (aide, fiche, liste)
+    &__dialog {
+        width: calc(100vw - 2rem);
+        max-width: 36rem;
+        max-height: calc(100dvh - 2rem);
+        padding: 1.5rem;
+        border: 1px solid $alya-border;
+        border-radius: $alya-radius-xl;
+        background: #fff;
+        color: $alya-plum;
+        box-shadow: $alya-shadow-raised;
+
+        &::backdrop { background: rgba($alya-plum, .35); }
+
+        h2 { @include alya-heading(1.5rem); margin: 0 0 .75rem; }
+        h3 { margin: 1rem 0 .4rem; font-size: 1rem; }
+        ul:not(.alya-chips) { padding-left: 1.1rem; }
+    }
+
+    &__close {
+        position: absolute;
+        top: .75rem;
+        right: .75rem;
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 0;
+        border-radius: 50%;
+        background: $alya-surface;
+        color: $alya-plum;
+        font-size: 1.25rem;
+        line-height: 1;
+    }
+
+    &__sheet { max-width: 46rem; }
+
+    &__sheet-body {
+        display: grid;
+        gap: 1.25rem;
+
+        @include alya-desktop { grid-template-columns: 15rem 1fr; }
+
+        img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            border-radius: 6rem 6rem $alya-radius $alya-radius;
+            background: $alya-surface;
+            object-fit: cover;
+        }
+
+        &.is-out img { filter: grayscale(1); opacity: .6; }
+    }
+
+    &__price { font-family: $alya-font-heading; font-size: 1.4rem; margin: 0 0 .25rem; }
+
+    &__buy {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .5rem;
+        margin-top: 1rem;
+
+        label { width: 100%; font-weight: 500; }
+        input { width: 5rem; min-height: 3rem; border-radius: $alya-radius-pill; text-align: center; }
+    }
+
+    &__notify {
+        margin-top: 1rem;
+
+        label { display: block; margin-bottom: .5rem; font-weight: 500; }
+    }
+
+    &__list-aisle { margin-top: 1rem; }
+
+    &__list-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        width: 100%;
+        padding: .6rem .75rem;
+        border: 1px solid $alya-border;
+        border-radius: $alya-radius;
+        background: #fff;
+        color: $alya-plum;
+        text-align: left;
+
+        & + & { margin-top: .4rem; }
+        &:hover { border-color: $alya-mauve; }
+        small { color: $alya-text-muted; white-space: nowrap; }
+    }
+}
+
+// Pas de pied de page ni de barre d'onglets sur la visite
+body:has(.alya-shop3d) #wrapwrap { padding-bottom: 0; }
+
+@keyframes alya3d-breathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.04); opacity: .8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alya-shop3d__leaf { animation: none; }
+    .alya-shop3d__progress span { transition: none; }
+}
