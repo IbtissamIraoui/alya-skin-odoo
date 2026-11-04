@@ -1,0 +1,44 @@
+// En-tête : le fond crème vient de la palette (menu = o_cc1), ici le liseré et le logo.
+
+header#top {
+    .navbar {
+        border-bottom: 1px solid rgba($alya-border, .7);
+    }
+
+    .navbar-brand.logo img {
+        width: auto;
+        height: 2.5rem;
+        max-height: 2.5rem;
+
+        @include alya-desktop { height: 3rem; max-height: 3rem; }
+    }
+
+    .top_menu .nav-link {
+        color: $alya-plum;
+        font-size: .9375rem;
+        font-weight: 500;
+
+        &:hover,
+        &.active {
+            color: $alya-mauve;
+        }
+
+        &.active {
+            text-decoration: underline;
+            text-decoration-color: $alya-rose;
+            text-underline-offset: .45rem;
+            text-decoration-thickness: 2px;
+        }
+    }
+
+    // Bouton de connexion : pilule claire
+    .o_nav_link_btn,
+    .btn.btn-outline-secondary {
+        border-color: $alya-border-strong;
+        color: $alya-mauve;
+    }
+
+    .o_navbar_mobile {
+        background: $alya-cream;
+    }
+}

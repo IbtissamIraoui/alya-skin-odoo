@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Logo et titre au-dessus des formulaires de connexion du site. -->
+    <template id="alyaskin_login_layout" inherit_id="website.login_layout"
+              name="Alya Skin - Connexion" priority="40">
+        <xpath expr="//div[hasclass('oe_website_login_container')]" position="before">
+            <div class="container alya-login-brand pt-5">
+                <img src="/stock_notify_website/static/img/alyaskin-logo.svg" alt="Alya Skin" width="190" height="56"/>
+                <h1>Votre espace Alya Skin</h1>
+                <p>Retrouvez vos commandes et vos analyses.</p>
+            </div>
+        </xpath>
+    </template>
+</odoo>

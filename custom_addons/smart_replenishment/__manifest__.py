@@ -22,6 +22,11 @@
         "report/replenishment_report.xml",
         "report/replenishment_report_templates.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "smart_replenishment/static/src/scss/replenishment_backend.scss",
+        ],
+    },
     "installable": True,
     "application": True,
 }

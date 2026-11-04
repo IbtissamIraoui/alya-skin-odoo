@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="130" viewBox="0 0 440 130" role="img" aria-labelledby="title desc">
+  <title id="title">Alya Skin</title>
+  <desc id="desc">Logo Alya Skin, version blanche pour fond foncé.</desc>
+  <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 17c-28 17-39 39-31 59 7 18 26 24 43 12 18-13 19-40-12-71Z" fill="none"/>
+    <path d="M62 18c-2 27-1 49 10 70"/>
+    <path d="M63 49c-12-1-20-7-24-17M67 64c12-2 20-8 24-18"/>
+    <path d="M43 91c13 8 28 9 42 1" stroke="#F3D6DF"/>
+  </g>
+  <circle cx="61" cy="18" r="5" fill="#F3D6DF"/>
+  <text x="122" y="64" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="43" font-weight="600" letter-spacing="1.5">ALYA SKIN</text>
+  <text x="124" y="92" fill="#EAD5DC" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="4.2">BEAUTÉ · SOIN · BIEN-ÊTRE</text>
+</svg>

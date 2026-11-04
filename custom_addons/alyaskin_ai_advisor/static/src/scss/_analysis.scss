@@ -1,0 +1,176 @@
+// Analyse de peau premium (maquette « alya_skin_analyse_peau_ia »).
+// Les jetons $alya-* viennent de stock_notify_website (web._assets_frontend_helpers).
+
+// Étapes Régler / Photo / Bilan
+.alya-ai-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .5rem;
+    max-width: 44rem;
+    margin: 0 auto 1.5rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: alya-step;
+
+    &__item {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: .35rem;
+        color: $alya-text-muted;
+        font-size: .8125rem;
+        text-align: center;
+
+        // Trait de liaison entre deux étapes
+        &:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 1rem;
+            left: calc(50% + 1.25rem);
+            width: calc(100% - 2.5rem);
+            height: 2px;
+            background: $alya-border;
+        }
+
+        &.is-done::after { background: $alya-mauve; }
+        &.is-current { color: $alya-plum; font-weight: 600; }
+    }
+
+    &__dot {
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border: 1px solid $alya-border-strong;
+        border-radius: 50%;
+        background: #fff;
+        font-weight: 600;
+
+        .is-done & { border-color: $alya-mauve; background: $alya-mauve-tint; color: $alya-mauve; }
+        .is-current & { border-color: $alya-mauve; background: $alya-mauve; color: #fff; }
+    }
+}
+
+// Cadre de visage sur l'aperçu caméra
+.alya-camera-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: $alya-radius-lg;
+    background: $alya-plum;
+
+    &__oval {
+        position: absolute;
+        inset: 10% 24%;
+        border: 2px dashed rgba(#fff, .75);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+}
+
+.alya-ai-page {
+    .alya-camera-box { display: grid; justify-items: start; gap: .75rem; }
+    .alya-camera-live { width: 100%; max-width: 35rem; }
+
+    .alya-camera-live video {
+        display: block;
+        width: 100%;
+        max-height: 62vh;
+        object-fit: contain;
+    }
+
+    .alya-paid-photo {
+        width: 100%; max-width: 35rem;
+        max-height: 62vh;
+        border-radius: $alya-radius-lg;
+        object-fit: contain;
+    }
+
+    .alya-guide-form label { font-weight: 400; }
+}
+
+// Synthèse : type estimé + jauge de confiance (seule donnée chiffrée réelle)
+.alya-ai-summary {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    border-radius: $alya-radius-lg;
+    background: $alya-surface;
+
+    @include alya-desktop { grid-template-columns: 1fr 1fr; align-items: center; }
+}
+
+.alya-gauge {
+    &__label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: .4rem;
+        font-size: .875rem;
+
+        strong { color: $alya-mauve; }
+    }
+
+    &__track {
+        height: .5rem;
+        overflow: hidden;
+        border-radius: $alya-radius-pill;
+        background: $alya-surface-high;
+
+        span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, $alya-rose, $alya-mauve);
+        }
+    }
+}
+
+// Préoccupations en puces
+.alya-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: 0;
+    list-style: none;
+
+    .alya-badge { font-size: .75rem; letter-spacing: .02em; text-transform: none; }
+}
+
+// Routine et produits proposés
+.alya-ai-page {
+    .alya-routine-list { padding-left: 1.2rem; }
+    .alya-routine-list > li { margin-bottom: 1rem; }
+
+    .alya-routine-product {
+        display: flex;
+        gap: .9rem;
+        margin-top: .5rem;
+        padding: .75rem;
+        border: 1px solid $alya-border;
+        border-radius: $alya-radius-lg;
+        background: #fff;
+
+        img {
+            flex: none;
+            width: 5.5rem;
+            height: 5.5rem;
+            border-radius: $alya-radius;
+            background: $alya-surface;
+            object-fit: cover;
+        }
+
+        > div { min-width: 0; }
+    }
+
+    .alya-doctor-card {
+        margin: .75rem 0;
+        padding: 1rem 1.25rem;
+        border: 1px solid $alya-border;
+        border-radius: $alya-radius-lg;
+        background: #fff;
+
+        h3 { font-size: 1.1rem; }
+        p { margin: .25rem 0; }
+        a { color: $alya-violet-text; }
+    }
+}

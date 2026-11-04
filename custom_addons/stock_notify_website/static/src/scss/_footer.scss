@@ -1,0 +1,75 @@
+// Pied de page prune avec logo blanc.
+
+.alya-footer {
+    background: $alya-plum;
+    color: #EFE3E6;
+
+    a { color: #F3E3E8; text-decoration: none; }
+    a:hover { color: #fff; text-decoration: underline; }
+
+    &__main {
+        display: grid;
+        gap: 2rem;
+        padding-block: 2.75rem 2rem;
+
+        @include alya-desktop {
+            grid-template-columns: 1.4fr .8fr 1fr;
+            gap: 4rem;
+            padding-block: 4rem 3rem;
+        }
+    }
+
+    &__logo img {
+        width: auto;
+        height: 3rem;
+    }
+
+    &__brand p {
+        max-width: 22rem;
+        margin: 1rem 0 0;
+        color: #D9C8CF;
+        line-height: 1.7;
+    }
+
+    // #wrapwrap : passe devant la couleur prune des titres globaux
+    #wrapwrap & h2 {
+        margin: 0 0 .9rem;
+        color: #fff;
+        font-family: $alya-font-body;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    &__links {
+        display: grid;
+        align-content: start;
+        gap: .6rem;
+    }
+
+    &__contact {
+        display: grid;
+        align-content: start;
+        gap: .5rem;
+
+        p { margin: 0; color: #D9C8CF; }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: .75rem;
+        padding-block: 1.1rem;
+        border-top: 1px solid rgba(#fff, .14);
+        color: #D9C8CF;
+        font-size: .8125rem;
+    }
+}

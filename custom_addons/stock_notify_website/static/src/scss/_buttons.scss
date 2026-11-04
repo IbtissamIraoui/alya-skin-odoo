@@ -1,0 +1,91 @@
+// Boutons pilule de la maquette. Les boutons Bootstrap d'Odoo héritent
+// déjà du rayon pilule via la palette ; ici on ajoute les variantes Alya.
+
+.alya-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 3rem;
+    padding: .75rem 1.5rem;
+    border: 1px solid $alya-mauve;
+    border-radius: $alya-radius-pill;
+    background: $alya-mauve;
+    color: #fff;
+    font-family: $alya-font-body;
+    font-size: .9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: $alya-shadow;
+    transition: background-color .2s ease, transform .2s ease;
+
+    &:hover,
+    &:focus-visible {
+        background: $alya-plum;
+        border-color: $alya-plum;
+        color: #fff;
+    }
+
+    &:active { transform: scale(.98); }
+
+    // Variante claire (contour)
+    &--soft {
+        border-color: $alya-border-strong;
+        background: $alya-mauve-tint;
+        color: $alya-mauve;
+
+        &:hover,
+        &:focus-visible {
+            background: $alya-surface-high;
+            border-color: $alya-mauve;
+            color: $alya-plum;
+        }
+    }
+
+    // Variante blanche sur fond foncé
+    &--light {
+        border-color: #fff;
+        background: #fff;
+        color: $alya-mauve;
+
+        &:hover,
+        &:focus-visible {
+            background: $alya-cream;
+            border-color: $alya-cream;
+            color: $alya-plum;
+        }
+    }
+
+    &--block { width: 100%; }
+
+    &--small {
+        min-height: 2.5rem;
+        padding: .5rem 1rem;
+        font-size: .8125rem;
+    }
+}
+
+// Bouton rond icône seule
+.alya-round-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: $alya-mauve;
+    color: #fff;
+    text-decoration: none;
+
+    &:hover { background: $alya-plum; color: #fff; }
+}
+
+// Boutons Bootstrap principaux d'Odoo (panier, paiement…)
+#wrapwrap .btn-primary {
+    font-weight: 600;
+}
+
+#wrapwrap .btn-outline-primary,
+#wrapwrap .btn-secondary {
+    font-weight: 600;
+}

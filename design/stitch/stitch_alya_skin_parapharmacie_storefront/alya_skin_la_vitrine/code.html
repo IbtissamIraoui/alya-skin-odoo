@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#6B4560",
+          "primary-hover": "#A5687A",
+          "on-primary": "#FFFFFF",
+          "primary-container": "#F0E2E7",
+          "on-primary-container": "#2E2229",
+          "secondary": "#7F6A98",
+          "secondary-container": "#F4EBF0",
+          "on-secondary-container": "#2E2229",
+          "tertiary": "#A5687A",
+          "tertiary-container": "#F6E6EB",
+          "on-tertiary": "#FFFFFF",
+          "surface": "#FBF4F2",
+          "surface-container": "#F3ECEA",
+          "surface-container-low": "#F8EEEB",
+          "surface-container-lowest": "#FFFFFF",
+          "surface-container-high": "#EBDCD8",
+          "surface-container-highest": "#E8E1DF",
+          "outline": "#E6D5D3",
+          "outline-variant": "#D1C3CA",
+          "on-surface": "#2E2229",
+          "on-surface-variant": "#6A5C64",
+          "error": "#B5485D",
+          "error-container": "#FCECEF",
+          "background": "#FBF4F2"
+        },
+        borderRadius: {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        fontFamily: {
+          "display": ["Playfair Display", "serif"],
+          "headline": ["Playfair Display", "serif"],
+          "body": ["DM Sans", "sans-serif"],
+          "price": ["DM Sans", "sans-serif"]
+        }
+      }
+    }
+  };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl border-b border-outline/50 shadow-[0_1px_12px_rgba(46,34,41,0.03)]"><div class="h-16 px-4 flex items-center justify-between"><div class="flex items-center gap-2"><img alt="Alya Skin" class="h-9 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_HPFwj5bsk4u10OmWif9cFefTYFMAfvoEVHmk73tcU2RGUHbb2vuj3YrF8aLOdRwi1ag3iEBfbNvK9ZAaZtuIbxdQxPjpwbIU-0PNilbY9aJAqMg5eZ2VY0Da8qpFn-OpBkln3rNKRhGyO5eQaqBuBIRvHCnmTO4RoSo-Ow0QEU-sUS3VIJjTofmplZSu_sjqt3pOW7K8t7QDPujtHGUxgBnqLzXi8d3zg8KtU5f31DL-r_S3EjpYdA"/><div class="flex flex-col"><span class="font-headline text-base text-primary font-medium tracking-tight leading-none hidden">Alya Skin</span><span class="text-[0.625rem] text-tertiary uppercase tracking-widest font-semibold leading-none pl-1">Parapharmacie · El Jadida</span></div></div><div class="flex items-center gap-1"><a aria-label="Recherche" class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors rounded-full" data-path="recherche" href="#"><span class="material-symbols-outlined text-[22px]">search</span></a><a aria-label="Panier" class="w-10 h-10 relative flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors rounded-full" data-path="panier" href="#"><span class="material-symbols-outlined text-[22px]">local_mall</span><span class="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-primary text-on-primary text-[10px] font-medium flex items-center justify-center leading-none">2</span></a><div class="w-8 h-8 ml-1 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-xs"><span class="material-symbols-outlined text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Toast Notification -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-40 w-11/12 max-w-sm transition-all duration-500 ease-out transform translate-y-0 opacity-100" id="toast-notification">
+<div class="bg-surface-container-lowest/95 backdrop-blur-md rounded-2xl p-3 border border-outline shadow-lg flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary/15 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs text-on-surface font-semibold truncate">Rituel personnalisé</p>
+<p class="text-[11px] text-on-surface-variant truncate">Sérum Vitamine C ajouté à votre rituel Matin ✨</p>
+</div>
+<button class="text-on-surface-variant/80 p-1 hover:text-primary transition-colors" onclick="document.getElementById('toast-notification').classList.add('-translate-y-6','opacity-0','pointer-events-none')">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Aisle Header & Category Ribbon -->
+<section class="px-4 pt-4 pb-2">
+<div class="flex items-baseline justify-between mb-1">
+<div>
+<span class="text-[11px] text-tertiary uppercase tracking-widest block font-medium">Collection Officine</span>
+<h1 class="font-headline text-2xl text-on-surface font-medium">La Vitrine Botanique</h1>
+</div>
+<span class="text-[11px] text-primary bg-primary-container/70 border border-outline px-2.5 py-0.5 rounded-full font-medium">El Jadida</span>
+</div>
+<p class="text-xs text-on-surface-variant max-w-xs">Compositions végétales élaborées dans le respect des traditions galéniques marocaines.</p>
+<!-- Scrollable Numbered Aisle Tags -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-3 -mx-4 px-4">
+<button class="shrink-0 flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary font-medium text-xs shadow-xs transition-colors">
+<span class="text-[11px] opacity-80 font-semibold">01</span>
+<span>Nettoyants</span>
+</button>
+<button class="shrink-0 flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-outline bg-surface-container-lowest text-secondary hover:border-primary hover:text-primary transition-colors font-medium text-xs">
+<span class="text-[11px] font-semibold text-tertiary">02</span>
+<span>Sérums</span>
+</button>
+<button class="shrink-0 flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-outline bg-surface-container-lowest text-secondary hover:border-primary hover:text-primary transition-colors font-medium text-xs">
+<span class="text-[11px] font-semibold text-tertiary">03</span>
+<span>Crèmes</span>
+</button>
+<button class="shrink-0 flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-outline bg-surface-container-lowest text-secondary hover:border-primary hover:text-primary transition-colors font-medium text-xs">
+<span class="text-[11px] font-semibold text-tertiary">04</span>
+<span>Solaires</span>
+</button>
+</div>
+</section>
+<!-- Showcase Display Case: Glass Alcove Shelf -->
+<section class="px-4 mb-5">
+<div class="bg-surface-container-low border border-outline rounded-3xl p-4 shadow-sm relative overflow-hidden">
+<!-- Ambient Decorative Backdrop Arc -->
+<div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary-container/40 blur-2xl pointer-events-none"></div>
+<div class="absolute bottom-0 -left-12 w-48 h-48 rounded-full bg-tertiary-container/40 blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">shelves</span>
+<span class="text-xs text-on-surface uppercase tracking-wider font-semibold">Étagère de Maître Apothicaire</span>
+</div>
+<span class="text-xs text-tertiary font-medium">6 formules actives</span>
+</div>
+<!-- Vitrine Display Grid -->
+<div class="grid grid-cols-2 gap-3.5">
+<!-- Product 1: Huile Botanique Purifiante -->
+<div class="group relative flex flex-col bg-surface-container-lowest rounded-2xl p-3 border border-outline shadow-sm transition-all hover:shadow-md hover:border-primary/40">
+<div class="relative w-full h-36 rounded-xl bg-surface-container-low overflow-hidden mb-2 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Amber glass apothecary dropper bottle with botanical cleansing oil, placed on an organic white plaster pedestal with subtle dried Moroccan argan leaves around it, soft studio lighting, muted sage and terracotta background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCECbTUAEKyMxjXaIzE3R4uEhb7q9-5gwve0UEqCNx9sKBhuG4EiZnVKQiiiuyk12zyFltjo1TywPdFuVJRQdfHebjlv5MrTjABrQSYc4VqrISoK09oXu0ZePD5jH02kx8d1X5Z3ODttEbEAezmd_upnHz2b7RpFvAebCN4xZ1z43LofKOlgW82Vbw2KgSldehMiAyPgz22xrAXPQJFCcFpdRbHvKdLHbPMDOW8-T3A"/>
+<span class="absolute top-2 left-2 bg-surface-container-lowest/95 backdrop-blur-sm text-primary border border-outline font-semibold text-[10px] px-2 py-0.5 rounded-full shadow-xs uppercase tracking-wide">Purifiant</span>
+<div class="absolute bottom-1 right-1 bg-surface-container-highest/90 text-on-surface px-1.5 py-0.5 rounded text-[10px] font-medium">
+              50 ml
+            </div>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="font-headline text-[15px] leading-tight text-on-surface font-semibold line-clamp-1">Huile Botanique Purifiante</h3>
+<p class="text-[11px] text-on-surface-variant line-clamp-1 mt-0.5">Nigelle &amp; Laurier Noble</p>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-price text-sm font-semibold text-on-surface">160 DH</span>
+</div>
+<button class="mt-2 w-full py-2 px-2 rounded-full bg-surface-container hover:bg-primary hover:text-on-primary text-primary border border-outline/70 font-medium text-xs transition-all flex items-center justify-center gap-1 active:scale-95" onclick="addToRoutine('Huile Botanique', 160)">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Au rituel</span>
+</button>
+</div>
+</div>
+<!-- Product 2: Sérum Vitamine C & Rose (Active Item) -->
+<div class="group relative flex flex-col bg-surface-container-lowest rounded-2xl p-3 border border-primary/50 shadow-sm transition-all hover:shadow-md">
+<div class="relative w-full h-36 rounded-xl bg-surface-container-low overflow-hidden mb-2 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Frosted glass pipette serum bottle containing glowing pale golden vitamin C oil, standing on a sculpted white plaster alcove shelf with rose petals, luxury organic cosmetics photography with soft morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzuj5ToGNuaRk6GsSc6eQ5jTc79EVxKTZxGEdAdWU84wDNlgkgqktAvhRinYMbf7SeXXVl1VQt3uSy_OnHkogq9VvVcaw6eugs-nw1sDuMrrCkRc1lY2GVvAxApxQBZSRSwS_aUfwgw5kbnfelrpHjPtZEZ9yh8aWLlvsrmNy18RkhFeN0Z309bWykJDqq--rNn3T2i3Xfu4wwMj2maIB7Sy6bWgBd6pM1Qo6XqtXQ"/>
+<span class="absolute top-2 left-2 bg-primary text-on-primary font-medium text-[10px] px-2 py-0.5 rounded-full shadow-xs uppercase tracking-wide flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+              Dans rituel
+            </span>
+<div class="absolute bottom-1 right-1 bg-surface-container-highest/90 text-on-surface px-1.5 py-0.5 rounded text-[10px] font-medium">
+              30 ml
+            </div>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="font-headline text-[15px] leading-tight text-on-surface font-semibold line-clamp-1">Sérum Vitamine C &amp; Rose</h3>
+<p class="text-[11px] text-on-surface-variant line-clamp-1 mt-0.5">Éclat &amp; Rose de Kelâat</p>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-price text-sm font-semibold text-on-surface">210 DH</span>
+</div>
+<button class="mt-2 w-full py-2 px-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-medium text-xs transition-all flex items-center justify-center gap-1 shadow-xs active:scale-95" onclick="addToRoutine('Sérum Vit C', 210)">
+<span class="material-symbols-outlined text-[14px]">done</span>
+<span>Sélectionné</span>
+</button>
+</div>
+</div>
+<!-- Product 3: Crème Cica-Réparatrice -->
+<div class="group relative flex flex-col bg-surface-container-lowest rounded-2xl p-3 border border-outline shadow-sm transition-all hover:shadow-md hover:border-primary/40">
+<div class="relative w-full h-36 rounded-xl bg-surface-container-low overflow-hidden mb-2 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Minimalist ceramic jar of soothing restorative face balm, smooth whipped texture on white travertine stone base, warm minimalist apothecary setup, soft warm illumination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhZexRXMj2FluxkJ1qe96Ye3H8p9L8ORnnlxPfygA7tMu0Pz43ujcP4KqmpY3HwFa46K1RmSHVchVgRoCtxUWqVhlcUyqpMj01Vm5BYSKqNun31XrKo7zso8stA7N4qBcenVdVjyQvLpejYMMmFuSTDs0n9N__XDaiW4LXHB5HuC7OS-DJKd55_4Sq-3MYjlVsjDxfmSxnWuS9JJqqWdwTEM09_ta8WKolKCE1qS14"/>
+<span class="absolute top-2 left-2 bg-surface-container-lowest/95 backdrop-blur-sm text-secondary border border-outline font-semibold text-[10px] px-2 py-0.5 rounded-full shadow-xs uppercase tracking-wide">Barrière</span>
+<div class="absolute bottom-1 right-1 bg-surface-container-highest/90 text-on-surface px-1.5 py-0.5 rounded text-[10px] font-medium">
+              50 ml
+            </div>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="font-headline text-[15px] leading-tight text-on-surface font-semibold line-clamp-1">Crème Cica-Réparatrice</h3>
+<p class="text-[11px] text-on-surface-variant line-clamp-1 mt-0.5">Centaurea &amp; Céramides</p>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-price text-sm font-semibold text-on-surface">190 DH</span>
+</div>
+<button class="mt-2 w-full py-2 px-2 rounded-full bg-surface-container hover:bg-primary hover:text-on-primary text-primary border border-outline/70 font-medium text-xs transition-all flex items-center justify-center gap-1 active:scale-95" onclick="addToRoutine('Crème Cica', 190)">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Au rituel</span>
+</button>
+</div>
+</div>
+<!-- Product 4: Fluide Solaire Minéral SPF50+ -->
+<div class="group relative flex flex-col bg-surface-container-lowest rounded-2xl p-3 border border-outline shadow-sm transition-all hover:shadow-md hover:border-primary/40">
+<div class="relative w-full h-36 rounded-xl bg-surface-container-low overflow-hidden mb-2 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Matte sand beige bottle of mineral sunscreen on beach sand, architectural light shadows, delicate glass reflections, high SPF protection skincare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHmg4Gk1F8Cn7GwyNgAoYppbLLMefh2L20mXO0OiZkTlRWqxnaj6sdcX1mkfkMUYM5IVHtoOfrSo5OBWuMngEdYaz73ReK0JoEC8FiXOwURUethJDUfgZcIL8heLGPMSVamEJUqHnChgVWyj2U7UKX1xV2KJfesiReBgaVRWEkAowoVolceWy-UiNKEzkkVyuHitNx661q1RXHRrrc4LgC6QqQMkAuxc6C_CdWHxky"/>
+<span class="absolute top-2 left-2 bg-primary-container text-primary font-semibold text-[10px] px-2 py-0.5 rounded-full shadow-xs uppercase tracking-wide border border-outline">SPF 50+</span>
+<div class="absolute bottom-1 right-1 bg-surface-container-highest/90 text-on-surface px-1.5 py-0.5 rounded text-[10px] font-medium">
+              40 ml
+            </div>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="font-headline text-[15px] leading-tight text-on-surface font-semibold line-clamp-1">Fluide Solaire Minéral</h3>
+<p class="text-[11px] text-on-surface-variant line-clamp-1 mt-0.5">Zinc Invisible &amp; Figue</p>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-price text-sm font-semibold text-on-surface">175 DH</span>
+</div>
+<button class="mt-2 w-full py-2 px-2 rounded-full bg-surface-container hover:bg-primary hover:text-on-primary text-primary border border-outline/70 font-medium text-xs transition-all flex items-center justify-center gap-1 active:scale-95" onclick="addToRoutine('Fluide Solaire', 175)">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Au rituel</span>
+</button>
+</div>
+</div>
+<!-- Product 5: Émulsion Apaisante Calendula (Out of stock with soft error alert pill) -->
+<div class="group relative flex flex-col bg-surface-container-lowest/80 rounded-2xl p-3 border border-outline shadow-xs">
+<div class="relative w-full h-36 rounded-xl bg-surface-container-high/60 overflow-hidden mb-2 flex items-center justify-center opacity-70">
+<img class="w-full h-full object-cover grayscale-[30%]" data-alt="Frosted apothecary pump dispenser with marigold calendula infusion on a muted stone plinth, subdued and soft lighting, parapharmacie display shelf." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdaXDu54MDQPHzua_mfc6sCfy7EfJZPOpEW099x7LlQUpeQfdIARNcAoBPXeBOC0Qj_4v4j-vAd8aBKxmB03SuNFPgIsjopNNjQrKIkYxcbxFO3K58VP2GVP2K_T4RWhz6WP618hegSe4i71zQHUTHNzX2D_EagbNG8LmeV5mfD3lpKN1IK4-cT90Vuk3EMeeXTCrPve3YZDjkKU82CQ-D4hv_TasvFNM0vJB8ZlX7"/>
+<span class="absolute inset-0 bg-surface-container-highest/50 flex items-center justify-center px-2">
+<span class="bg-error-container text-error border border-error/30 font-semibold text-[9px] px-2.5 py-1 rounded-full uppercase tracking-wider text-center shadow-xs">Rupture temporaire</span>
+</span>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="font-headline text-[15px] leading-tight text-on-surface/75 font-semibold line-clamp-1">Émulsion Apaisante</h3>
+<p class="text-[11px] text-on-surface-variant/80 line-clamp-1 mt-0.5">Calendula d'Atlas</p>
+<!-- Quick Notify Input Form -->
+<div class="mt-2 pt-1">
+<div class="flex items-center gap-1 bg-surface-container-low border border-outline rounded-full p-1 pl-2.5">
+<input class="w-full bg-transparent text-[11px] text-on-surface outline-none placeholder:text-on-surface-variant/60" placeholder="Votre email..." type="email"/>
+<button class="p-1 rounded-full bg-primary text-on-primary shrink-0 flex items-center justify-center hover:bg-primary-hover transition-colors" onclick="alert('Notification activée')">
+<span class="material-symbols-outlined text-[13px]">notifications</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Product 6: Brume Hydratante Fleur d'Oranger -->
+<div class="group relative flex flex-col bg-surface-container-lowest rounded-2xl p-3 border border-outline shadow-sm transition-all hover:shadow-md hover:border-primary/40">
+<div class="relative w-full h-36 rounded-xl bg-surface-container-low overflow-hidden mb-2 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Refined glass spray bottle with golden floral orange blossom water, mist droplets suspended in the air, morning sunshine, coastal Moroccan botanical apothecary presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5gBsoxDoWmqNEm-9qoKDxUFc-EPHKABIHwxgADPAzzilAiv0pATC7ASz7pVDxS0sWgV-i4Li48G_gSxK9Mqql0GpZGNJsRfFnidhe6J8Wi9QM_XZlr0-TmrRjBYQQX8nxPDolMvaw0sakv4R7gLcOHBIVwcfQJQXljhF1gaqMjhARxXQhTLBpL9wTUi2rQAqBJNmn2onsvJA3AYkk3VFJ0cDCP-hDTsdv1n16ckwl"/>
+<span class="absolute top-2 left-2 bg-secondary-container text-secondary border border-outline font-semibold text-[10px] px-2 py-0.5 rounded-full shadow-xs uppercase tracking-wide">Hydrosol</span>
+<div class="absolute bottom-1 right-1 bg-surface-container-highest/90 text-on-surface px-1.5 py-0.5 rounded text-[10px] font-medium">
+              100 ml
+            </div>
+</div>
+<div class="flex-1 flex flex-col">
+<h3 class="font-headline text-[15px] leading-tight text-on-surface font-semibold line-clamp-1">Brume Fleur d'Oranger</h3>
+<p class="text-[11px] text-on-surface-variant line-clamp-1 mt-0.5">Distillation Artisanale</p>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-price text-sm font-semibold text-on-surface">130 DH</span>
+</div>
+<button class="mt-2 w-full py-2 px-2 rounded-full bg-surface-container hover:bg-primary hover:text-on-primary text-primary border border-outline/70 font-medium text-xs transition-all flex items-center justify-center gap-1 active:scale-95" onclick="addToRoutine('Brume Oranger', 130)">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Au rituel</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Daily Routine Tray (Drop Zone & Live Assembler) -->
+<section class="px-4 mb-5">
+<div class="bg-surface-container-low border border-outline rounded-3xl p-4 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[17px]">dresser</span>
+</div>
+<div>
+<h2 class="font-headline text-[17px] font-semibold leading-none text-on-surface">Plateau de Soins</h2>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-wider block mt-0.5">Rituel assemblé sur-mesure</span>
+</div>
+</div>
+<!-- Matin / Soir Segmented Toggle -->
+<div class="flex bg-surface-container border border-outline rounded-full p-0.5 text-xs font-medium">
+<button class="px-3.5 py-1 rounded-full bg-primary text-on-primary shadow-xs transition-all" id="toggle-matin" onclick="switchRoutineTime('matin')">Matin</button>
+<button class="px-3.5 py-1 rounded-full text-secondary hover:text-on-surface transition-all" id="toggle-soir" onclick="switchRoutineTime('soir')">Soir</button>
+</div>
+</div>
+<!-- Drag & Drop / Selected Routine Drop Zone -->
+<div class="bg-surface-container-lowest rounded-2xl p-3 border border-outline shadow-inner" id="drop-zone">
+<div class="flex items-center justify-between text-xs text-on-surface-variant mb-2.5 px-1">
+<span class="uppercase tracking-wider text-[10px] text-tertiary font-semibold">Éléments du rituel actif</span>
+<span class="font-price text-[11px] font-medium text-primary" id="routine-count">2 formules prescrites</span>
+</div>
+<div class="grid grid-cols-3 gap-2" id="routine-slots">
+<!-- Item 1 in ritual -->
+<div class="flex flex-col items-center bg-surface-container-low rounded-xl p-2.5 text-center relative group border border-outline/60">
+<span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary font-semibold text-[11px] flex items-center justify-center mb-1 shadow-xs">1</span>
+<p class="text-[11px] text-on-surface font-medium truncate w-full">Huile Botanique</p>
+<span class="font-price text-[10px] text-on-surface font-semibold mt-0.5">160 DH</span>
+<button class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center opacity-80 hover:opacity-100 border border-outline">
+<span class="material-symbols-outlined text-[10px]">close</span>
+</button>
+</div>
+<!-- Item 2 in ritual -->
+<div class="flex flex-col items-center bg-surface-container-low rounded-xl p-2.5 text-center relative group border border-outline/60">
+<span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary font-semibold text-[11px] flex items-center justify-center mb-1 shadow-xs">2</span>
+<p class="text-[11px] text-on-surface font-medium truncate w-full">Sérum Vitamine C</p>
+<span class="font-price text-[10px] text-on-surface font-semibold mt-0.5">210 DH</span>
+<button class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center opacity-80 hover:opacity-100 border border-outline">
+<span class="material-symbols-outlined text-[10px]">close</span>
+</button>
+</div>
+<!-- Empty Slot (Visual Invitation) -->
+<div class="flex flex-col items-center justify-center bg-surface-container/60 rounded-xl p-2.5 text-center border border-dashed border-outline">
+<div class="w-6 h-6 rounded-full bg-surface-container-lowest border border-outline flex items-center justify-center text-secondary mb-1">
+<span class="material-symbols-outlined text-[13px]">add</span>
+</div>
+<p class="text-[10px] text-on-surface-variant truncate w-full">Protection SPF</p>
+<span class="text-[9px] text-tertiary mt-0.5 font-medium">À compléter</span>
+</div>
+</div>
+</div>
+<!-- Live Counter & Quick Checkout -->
+<div class="mt-3 bg-tertiary-container/30 border border-outline rounded-2xl p-3 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] text-tertiary uppercase tracking-wider font-semibold">Total sélection rituelle</span>
+<div class="flex items-baseline gap-1">
+<span class="font-headline text-2xl text-on-surface font-bold" id="ritual-total-display">370</span>
+<span class="font-price text-sm text-on-surface font-semibold">DH</span>
+</div>
+</div>
+<button class="px-5 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-medium text-xs shadow-md flex items-center gap-1.5 transition-all active:scale-95">
+<span>Valider mon rituel</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Editorial Companion Drawer Card -->
+<section class="px-4 mb-4">
+<div class="bg-surface-container-lowest border border-outline rounded-3xl p-4 shadow-sm relative overflow-hidden flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="w-11 h-11 rounded-2xl bg-tertiary-container text-tertiary shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">shield_with_heart</span>
+</div>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] text-tertiary uppercase tracking-widest block font-semibold">Conseil d'officine</span>
+<h4 class="font-headline text-[15px] text-on-surface font-semibold leading-snug">Pour préserver votre barrière cutanée face aux embruns d'El Jadida...</h4>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+        L'air iodé amplifie l'évaporation transépidermique. Associez toujours votre Sérum Antioxydant à notre <strong class="text-on-surface font-semibold">Crème Cica-Réparatrice</strong> pour sceller l'hydratation cellulaire.
+      </p>
+<div class="pt-1 flex items-center justify-between border-t border-outline/50">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-[11px] text-on-surface font-medium">Testé sous contrôle dermatologique</span>
+</div>
+<button class="text-primary hover:text-primary-hover font-semibold text-xs flex items-center gap-0.5 transition-colors">
+<span>Découvrir l'étude</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Micro-interactions Script -->
+<script>
+    let currentTotal = 370;
+    
+    function switchRoutineTime(time) {
+      const btnMatin = document.getElementById('toggle-matin');
+      const btnSoir = document.getElementById('toggle-soir');
+      
+      if (time === 'matin') {
+        btnMatin.className = 'px-3.5 py-1 rounded-full bg-primary text-on-primary shadow-xs transition-all';
+        btnSoir.className = 'px-3.5 py-1 rounded-full text-secondary hover:text-on-surface transition-all';
+      } else {
+        btnSoir.className = 'px-3.5 py-1 rounded-full bg-primary text-on-primary shadow-xs transition-all';
+        btnMatin.className = 'px-3.5 py-1 rounded-full text-secondary hover:text-on-surface transition-all';
+      }
+    }
+
+    function addToRoutine(productName, price) {
+      const toast = document.getElementById('toast-notification');
+      toast.classList.remove('-translate-y-6', 'opacity-0', 'pointer-events-none');
+      toast.querySelector('p.text-\\[11px\\]').textContent = productName + " ajouté à votre sélection ✨";
+      
+      currentTotal += price;
+      document.getElementById('ritual-total-display').textContent = currentTotal;
+
+      setTimeout(() => {
+        toast.classList.add('-translate-y-6', 'opacity-0', 'pointer-events-none');
+      }, 3500);
+    }
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl border-t border-outline/60 shadow-[0_-4px_20px_rgba(46,34,41,0.04)]" data-active-classes="text-primary font-medium"><div class="flex justify-around items-center h-20 px-2 max-w-md mx-auto"><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-primary transition-colors group" data-path="accueil" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">spa</span><span class="text-xs">Accueil</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-1 w-16 h-14 transition-colors group text-primary font-medium" data-path="vitrine" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">storefront</span><span class="text-xs font-semibold">Vitrine</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-primary transition-colors group" data-path="diagnostic" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">psychology_alt</span><span class="text-xs">Diagnostic</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-primary transition-colors group" data-path="panier" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">shopping_bag</span><span class="text-xs">Panier</span></a></div></nav></body></html>

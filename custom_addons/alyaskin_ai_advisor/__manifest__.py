@@ -25,7 +25,7 @@
     ],
     "assets": {
         "web.assets_frontend": [
-            "alyaskin_ai_advisor/static/src/css/alyaskin_ai.css",
+            "alyaskin_ai_advisor/static/src/scss/_analysis.scss",
             "alyaskin_ai_advisor/static/src/js/alyaskin_ai.js",
         ],
     },

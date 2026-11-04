@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container": "#f3ecea", "on-surface-variant": "#64555d", "surface": "#FBF4F2", "on-primary-fixed-variant": "#603b55", "on-error": "#ffffff", "surface-container-low": "#F8EEEB", "on-secondary-fixed": "#24123b", "surface-variant": "#e8e1df", "secondary-fixed-dim": "#d5bdf0", "primary-fixed": "#ffd7f0", "tertiary-container": "#F6E6EB", "inverse-surface": "#33302f", "background": "#FBF4F2", "secondary-container": "#F4E5EB", "surface-bright": "#FFFFFF", "secondary": "#A5687A", "surface-container-lowest": "#ffffff", "secondary-fixed": "#eedbff", "on-tertiary-fixed-variant": "#6b3647", "primary": "#6B4560", "on-tertiary": "#ffffff", "on-secondary-fixed-variant": "#513e69", "primary-fixed-dim": "#e9b8d8", "primary-container": "#F0E2E7", "on-surface": "#2E2229", "inverse-primary": "#e9b8d8", "tertiary-fixed": "#ffd9e2", "on-error-container": "#93000a", "surface-container-highest": "#e8e1df", "surface-container-high": "#EBDCD8", "outline-variant": "#d1c3ca", "error-container": "#ffdad6", "on-tertiary-fixed": "#360c1c", "outline": "#E6D5D3", "on-primary-container": "#2E2229", "on-secondary": "#ffffff", "on-tertiary-container": "#f9b1c5", "surface-tint": "#79526e", "error": "#B5485D", "tertiary-fixed-dim": "#fab3c7", "surface-dim": "#F0E5E2", "on-secondary-container": "#2E2229", "on-primary-fixed": "#2f1028", "inverse-on-surface": "#f6efed", "on-background": "#2E2229", "tertiary": "#7F6A98", "on-primary": "#ffffff" }, borderRadius: { "DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "full": "9999px" }, spacing: { "gutter-lg": "2rem", "gutter-sm": "1rem", "space-xs": "0.25rem", "gutter": "1.5rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xl": "2.5rem", "margin-md": "3rem", "space-lg": "1.5rem", "margin": "1.5rem", "margin-lg": "5rem" }, fontFamily: { "display-mobile": ["Playfair Display"], "price": ["DM Sans"], "headline-lg-mobile": ["Playfair Display"], "body-md": ["DM Sans"], "headline-lg": ["Playfair Display"], "display": ["Playfair Display"], "body-lg": ["DM Sans"], "label-md": ["DM Sans"], "label-sm": ["DM Sans"], "headline-sm": ["Playfair Display"], "headline-md": ["Playfair Display"], "body-sm": ["DM Sans"] }, fontSize: { "display-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.01em", "fontWeight": "400" }], "price": ["1rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "0", "fontWeight": "400" }], "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "headline-lg": ["2.5rem", { "lineHeight": "3rem", "letterSpacing": "0", "fontWeight": "400" }], "display": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.01em", "fontWeight": "400" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "label-md": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-sm": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.08em", "fontWeight": "600" }], "headline-sm": ["1.375rem", { "lineHeight": "1.875rem", "fontWeight": "500" }], "headline-md": ["1.875rem", { "lineHeight": "2.375rem", "fontWeight": "500" }], "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-[#FBF4F2]/90 backdrop-blur-xl border-b border-[#E6D5D3]/60 shadow-[0_1px_8px_rgba(110,69,96,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Alya Skin Logo" class="h-9 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_HPFwj5bsk4u10OmWif9cFefTYFMAfvoEVHmk73tcU2RGUHbb2vuj3YrF8aLOdRwi1ag3iEBfbNvK9ZAaZtuIbxdQxPjpwbIU-0PNilbY9aJAqMg5eZ2VY0Da8qpFn-OpBkln3rNKRhGyO5eQaqBuBIRvHCnmTO4RoSo-Ow0QEU-sUS3VIJjTofmplZSu_sjqt3pOW7K8t7QDPujtHGUxgBnqLzXi8d3zg8KtU5f31DL-r_S3EjpYdA"/><div class="hidden sm:flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">Alya Skin</span><span class="font-label-sm text-[0.625rem] text-secondary uppercase tracking-widest leading-none mt-0.5">Parapharmacie · El Jadida</span></div></div><div class="flex items-center gap-1"><a aria-label="Recherche" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" data-path="recherche" href="#"><span class="material-symbols-outlined text-[22px]">search</span></a><a aria-label="Panier" class="w-11 h-11 relative flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" data-path="panier" href="#"><span class="material-symbols-outlined text-[22px]">local_mall</span><span class="absolute top-2 right-2 min-w-[16px] h-4 px-1 rounded-full bg-secondary text-on-secondary text-[10px] font-label-sm flex items-center justify-center leading-none">2</span></a><div class="w-8 h-8 ml-1 rounded-full bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-gutter pb-margin-md gap-space-lg">
+<!-- Header Banner & Consultation Guarantee Badge -->
+<section class="flex flex-col gap-space-xs mt-space-sm">
+<div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#A5687A]/15 to-[#7F6A98]/15 text-primary border border-[#E6D5D3] shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Consultation Digitale Avancée · 50 DH</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low border border-outline text-on-surface-variant flex items-center gap-space-sm shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0">redeem</span>
+<p class="font-body-sm text-body-sm leading-snug">
+<strong class="font-medium text-on-surface">Offert avec vos soins :</strong> Vos 50 DH sont immédiatement crédités en bon d'achat déductible dès 300 DH de commande.
+      </p>
+</div>
+</section>
+<!-- 3-Step Ritual Explainer Navigation -->
+<section class="flex flex-col gap-space-xs">
+<div class="grid grid-cols-3 gap-2">
+<div class="flex flex-col items-center text-center p-2.5 rounded-xl bg-surface-container-low border border-outline/60">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-primary mb-1 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<span class="font-label-sm text-[11px] leading-tight text-on-surface font-semibold">1. Régler 50 DH</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Remboursable</span>
+</div>
+<div class="flex flex-col items-center text-center p-2.5 rounded-xl bg-gradient-to-br from-[#6B4560] to-[#7F6A98] text-white shadow-sm">
+<div class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white mb-1">
+<span class="material-symbols-outlined text-[18px]">center_focus_strong</span>
+</div>
+<span class="font-label-sm text-[11px] leading-tight font-semibold">2. Selfie guidé</span>
+<span class="font-body-sm text-[10px] text-white/90">Lumière du jour</span>
+</div>
+<div class="flex flex-col items-center text-center p-2.5 rounded-xl bg-surface-container-low border border-outline/60">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-primary mb-1 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+<span class="font-label-sm text-[11px] leading-tight text-on-surface font-semibold">3. Bilan instantané</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Ordonnance IA</span>
+</div>
+</div>
+</section>
+<!-- Camera Guidance Viewfinder & Verification Overlay -->
+<section class="flex flex-col gap-space-sm">
+<div class="relative w-full rounded-3xl overflow-hidden bg-surface-container-low border border-outline shadow-md aspect-[4/5] flex items-center justify-center">
+<!-- High-fidelity aesthetic portrait mockup -->
+<img class="absolute inset-0 w-full h-full object-cover object-center filter saturate-[0.95]" data-alt="Close up serene natural beauty portrait of a woman looking softly toward the camera in warm daylight, unretouched glowing natural skin, clean minimalist background inspired by El Jadida light and warm tones, botanical elegance, parapharmacy cosmetic photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeZxjT5hIk6WiWiJPgAVpM6oLGGmgRnYHud6v0cjCd2YwjGKwUwPLPP2JTW5faPsZqiXsKeOfVvU8okWUi0I3nuZxgdDme0Y1clAhncWA-4Px0FvE-DIJ-Ngt1LTqpV3Vijq5_C-wu2QjZWi_y_Z4dxdRIgSw2mgmPpfjstBdmcSnPR2q2guoMWLx729F8TsoI00c78NNnVYtiEgtOyC-MZOCYv8vSENi3zb5DpzdB"/>
+<!-- Frosted vignette overlay with subtle plum tint -->
+<div class="absolute inset-0 bg-gradient-to-t from-[#2E2229]/80 via-transparent to-[#2E2229]/30 pointer-events-none"></div>
+<!-- Moorish Arched Oval Frame Guide with AI Soft Violet/Rose Glow -->
+<div class="relative z-10 w-[78%] h-[82%] rounded-[130px] border-2 border-dashed border-gradient-to-b border-[#ffd7f0]/85 shadow-[0_0_24px_rgba(165,104,122,0.45)] flex flex-col items-center justify-between p-4 pointer-events-none">
+<div class="px-3.5 py-1 rounded-full bg-[#2E2229]/80 backdrop-blur-md text-[#FBF4F2] text-[11px] font-label-sm tracking-wide uppercase border border-white/20">
+          Alignez votre visage ici
+        </div>
+<!-- Crosshair alignment points -->
+<div class="w-full flex justify-between items-center px-4 opacity-80">
+<div class="w-3 h-0.5 bg-[#ffd7f0]"></div>
+<div class="w-3 h-0.5 bg-[#ffd7f0]"></div>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#A5687A] to-[#7F6A98] backdrop-blur-md text-white text-[11px] font-label-sm shadow-md">
+<span class="material-symbols-outlined text-[14px]">auto_fix_high</span>
+<span>Détection faciale optimale</span>
+</div>
+</div>
+<!-- Top Scanner status badge with AI gradient -->
+<div class="absolute top-4 left-4 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-primary font-label-sm text-[11px] shadow-sm border border-outline">
+<span class="w-2 h-2 rounded-full bg-[#A5687A] animate-pulse"></span>
+<span class="font-medium">Analyse optique active</span>
+</div>
+<!-- Camera Trigger Simulation Bar -->
+<div class="absolute bottom-4 inset-x-4 z-20 flex items-center justify-between px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md shadow-md border border-outline">
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] text-on-surface font-semibold">Selfie capturé</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Précision spectrale 98.4%</span>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low text-primary border border-outline font-label-sm text-label-sm hover:bg-[#F0E2E7] transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span>Reprendre</span>
+</button>
+</div>
+</div>
+<!-- Lighting & Prep Conditions Checklist -->
+<div class="grid grid-cols-3 gap-2 px-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-[#6F8F72] text-[16px]">check_circle</span>
+<span>Lumière naturelle</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-error text-[16px]">cancel</span>
+<span>Pas de filtre</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-[#6F8F72] text-[16px]">check_circle</span>
+<span>Peau démaquillée</span>
+</div>
+</div>
+</section>
+<!-- Clear Medical Disclaimer Badge (encadré poudré rose pâle avec accent #A5687A) -->
+<section class="p-space-md rounded-2xl bg-[#F8EEEB] border-l-4 border-[#A5687A] border-y border-r border-[#E6D5D3] text-on-surface flex items-start gap-space-sm shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">health_and_safety</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm font-semibold tracking-wide uppercase text-secondary">Avertissement Déontologique</span>
+<p class="font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+        Cette analyse cosmétique de surface est un guide bien-être parapharmaceutique. Elle ne remplace en aucun cas un diagnostic médical, une consultation dermatologique ou une prescription clinique.
+      </p>
+</div>
+</section>
+<!-- Interactive Cosmetic Analysis Gauges -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Bilan Cutané Instantané</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Analysé sous étalon parapharmaceutique d'El Jadida</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-gradient-to-r from-[#A5687A] to-[#7F6A98] text-white font-label-sm text-[11px] font-semibold tracking-wide shadow-sm">INDICE 74/100</span>
+</div>
+<!-- Gauge 1: Brillance / Sébum (mauve #6B4560 & vieux rose #A5687A) -->
+<div class="p-space-md rounded-2xl bg-surface-container-low border border-outline shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">water_drop</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Brillance &amp; Équilibre Sébum</span>
+</div>
+<span class="font-price text-price text-primary">42%</span>
+</div>
+<!-- Linear progress bar -->
+<div class="w-full h-2.5 rounded-full bg-white border border-outline/70 overflow-hidden">
+<div class="h-full rounded-full bg-[#6B4560] transition-all duration-700" style="width: 42%;"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-[11px] text-on-surface-variant">
+<span>Mat</span>
+<span class="font-semibold text-primary">Zone T équilibrée (Idéal)</span>
+<span>Hyper-séborrhée</span>
+</div>
+</div>
+<!-- Gauge 2: Hydratation de Surface (vieux rose #A5687A) -->
+<div class="p-space-md rounded-2xl bg-surface-container-low border border-outline shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">opacity</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Hydratation de Surface</span>
+</div>
+<span class="font-price text-price text-secondary">31%</span>
+</div>
+<!-- Linear progress bar with blush hue -->
+<div class="w-full h-2.5 rounded-full bg-white border border-outline/70 overflow-hidden">
+<div class="h-full rounded-full bg-[#A5687A] transition-all duration-700" style="width: 31%;"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-[11px] text-on-surface-variant">
+<span>Critique</span>
+<span class="font-semibold text-secondary">Déshydratation modérée constatée</span>
+<span>Repulpée</span>
+</div>
+</div>
+<!-- Gauge 3: Texture & Pores (dégradé mauve/rose doux) -->
+<div class="p-space-md rounded-2xl bg-surface-container-low border border-outline shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">grain</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Texture &amp; Resserrement des Pores</span>
+</div>
+<span class="font-price text-price text-tertiary">68%</span>
+</div>
+<!-- Linear progress bar -->
+<div class="w-full h-2.5 rounded-full bg-white border border-outline/70 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-[#A5687A] to-[#6B4560] transition-all duration-700" style="width: 68%;"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-[11px] text-on-surface-variant">
+<span>Irrégulier</span>
+<span class="font-semibold text-on-surface">Grain régulier &amp; affiné</span>
+<span>Lisse</span>
+</div>
+</div>
+</section>
+<!-- Botanical Prescribed Skincare Prescription -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">medication</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Routine Officinale Alya Skin</h2>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">3 Soins ciblés</span>
+</div>
+<!-- Prescription card container -->
+<div class="flex flex-col gap-3 p-space-md rounded-2xl bg-surface-container-low border border-outline shadow-sm">
+<!-- Item 1 -->
+<div class="flex items-center gap-space-sm pb-3 border-b border-outline/50">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-white shrink-0 shadow-sm border border-outline/50">
+<img class="w-full h-full object-cover" data-alt="Elegant amber glass parapharmacy dropper bottle containing botanical hydrating essence, soft natural coastal lighting, minimalist luxury packaging, clean aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOFzrT_yYlM_U7YYWypW36tzhd9PUpYJ8cTsgiBXlzBA33bWPqi_EQ7M67bojY7BF76LeYR6Vg9WuF6uEQfWQLzCO7FuE_-wnJ-mVIT4Vc37EahJUNOL9IKVPIuJZl1yqS11BrGiT9tFpiV7sNVx-Fhvj_FoefBqZ8mRGhiYuY-1Eltscuui5e7F0Np03UQLvu86MDP-cJ4jbNJIfM5-ewK7OSZzsiqqx2Toaz5DEf"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-label-sm text-[10px] text-secondary uppercase tracking-wider font-semibold">Étape 1 · Matin &amp; Soir</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Élixir Hydratant à l'Acide Hyaluronique Pur</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Rétablit l'hydratation de surface (+48%)</span>
+</div>
+<span class="font-price text-price text-primary shrink-0">190 DH</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-space-sm py-1 border-b border-outline/50">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-white shrink-0 shadow-sm border border-outline/50">
+<img class="w-full h-full object-cover" data-alt="Delicate ceramic cosmetic jar of lightweight hydrating gel cream infused with Moroccan botanical extracts, calm earthen tones, soft natural sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4UVCuEKvFpEhNToEMf3LJH1pbobT3qwL3wdbJem2_rAByuPNu8rZdhpQGvNNchrv7P7YJ7zbuYyF6VwWP1QcUb19zkJWYT8u9Xji9CSRApimqtJ498-jZXg45_TOlnjWGMU1PuG1MgIbRxVb-zqgqeFAyUbkhlIRG9EKvC9V9T8dswrvuv9jFD4J-WwpnJyWAV67ML19tHzkotzbaY8aVJiRPcOFqHZjO0yu-hfjO"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-label-sm text-[10px] text-secondary uppercase tracking-wider font-semibold">Étape 2 · Protection</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Fluide Émollient Cera-Marine El Jadida</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Bouclier lipidique anti-évaporation</span>
+</div>
+<span class="font-price text-price text-primary shrink-0">160 DH</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-space-sm pt-2">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-white shrink-0 shadow-sm border border-outline/50">
+<img class="w-full h-full object-cover" data-alt="Minimalist tube of mineral sunscreen fluid SPF50+, gentle organic pharmaceutical design, warm ivory aesthetic, botanical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8QfNWF6FFizI0hbIhd9OBR3HEb3vw963LUt-Yi_edUUgv1FjFJjB-qtTds3A-2DiqKo1IfGE624Qj3VZzHjxpi0o4nVDGmZCHThdNQomhMUXj5NTp_utkT4zghafwLI5aaIHC7uuIQIkB9QLw7LwkXgtsGujs3I5YQ4bk7whzHikAZRDosUQRByUQcJz2tqjSFSjLm0iVyz-8sNQl4IVJzNP8-rlPdBr3Tks4vFpN"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-label-sm text-[10px] text-secondary uppercase tracking-wider font-semibold">Étape 3 · Bouclier UV</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Voile Minéral Invisible SPF 50+</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Préserve la barrière cutanée océanique</span>
+</div>
+<span class="font-price text-price text-primary shrink-0">140 DH</span>
+</div>
+<!-- Total & Bonus credit notice -->
+<div class="mt-2 pt-3 p-3 rounded-xl bg-white border border-outline/70 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-body-sm text-[11px] text-on-surface-variant">Total routine complète :</span>
+<span class="font-label-sm text-[11px] text-primary font-semibold">Votre bon de 50 DH s'appliquera</span>
+</div>
+<div class="text-right">
+<span class="line-through font-body-sm text-xs text-on-surface-variant">490 DH</span>
+<span class="font-price text-price text-primary ml-1.5 font-bold text-base">440 DH</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Action CTAs -->
+<section class="flex flex-col gap-space-sm pt-2">
+<!-- Primary Cart Addition (couleur prune #6B4560, hover #A5687A, forme pilule rounded-full) -->
+<button class="w-full py-3.5 px-space-lg rounded-full bg-[#6B4560] text-white font-label-md text-label-md font-semibold tracking-wide shadow-md flex items-center justify-center gap-2 hover:bg-[#A5687A] transition-all active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span>Ajouter la routine recommandée au panier</span>
+</button>
+<!-- Secondary PDF Download (bouton secondaire mauve borduré ou teinté doux) -->
+<button class="w-full py-3 px-space-lg rounded-full bg-[#F8EEEB] border border-[#A5687A]/40 text-[#6B4560] font-label-md text-label-md font-medium shadow-sm flex items-center justify-center gap-2 hover:bg-[#F0E2E7] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px] text-[#A5687A]">picture_as_pdf</span>
+<span>Télécharger le bilan complet en PDF</span>
+</button>
+</section>
+<!-- Collapsible Dermatologist Locator (El Jadida) -->
+<section class="flex flex-col rounded-2xl bg-surface-container-low border border-outline shadow-sm overflow-hidden">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-white/60 transition-colors" id="dermatologist-toggle" type="button">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-[#6B4560]/10 border border-[#6B4560]/20 flex items-center justify-center text-[#6B4560]">
+<span class="material-symbols-outlined text-[20px]">local_hospital</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Trouver un dermatologue à El Jadida</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Pour un diagnostic clinique en cabinet</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-300" id="dermatologist-chevron">expand_more</span>
+</button>
+<!-- Collapsible content -->
+<div class="hidden flex-col p-space-md pt-0 gap-space-md" id="dermatologist-panel">
+<!-- Static Location Map -->
+<div class="w-full h-40 bg-cover bg-center rounded-xl shadow-inner relative flex items-end p-2.5 border border-outline" data-location="El Jadida, Morocco" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDsqdPDVv8pP71BirRqSNT0ebEjN_xwarbLH7dd3B5DYCoXY6W07YpluR8sgBOkmZ9Q5hF63NVXCWHhXHurliobpNt8PV-66NGQ4_L8b2cpNZr0svpbGHwX_MVjVL0o2GiLsmbeVV4rs6IHyItmEkH_8NUbzLoe4fgkH6ZQWtKp7QuBHwnCSkyAyF8QoIZvoqoPl9he1lIOd1O1O9X4jcjBhSZRZQefBR8Fk27DDNfA')">
+<div class="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm border border-outline">
+<span class="material-symbols-outlined text-primary text-[16px]">pin_drop</span>
+<span class="font-label-sm text-[11px] text-on-surface font-medium">3 cabinets répertoriés à proximité</span>
+</div>
+</div>
+<!-- Verified Clinics List -->
+<div class="flex flex-col gap-2.5">
+<div class="p-3 rounded-xl bg-white border border-outline/70 flex items-start justify-between shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-[12px] font-semibold text-on-surface">Cabinet Dr. Bensouda Fatima-Zahra</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Avenue Mohammed VI, Résidence Al Manar · El Jadida</span>
+<span class="font-body-sm text-[10px] text-primary mt-1 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> Ouvert du lundi au vendredi
+            </span>
+</div>
+<a aria-label="Appeler" class="p-2 rounded-full bg-surface-container-low border border-outline text-primary hover:bg-[#F0E2E7] transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</a>
+</div>
+<div class="p-3 rounded-xl bg-white border border-outline/70 flex items-start justify-between shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-[12px] font-semibold text-on-surface">Centre de Dermatologie de la Côte</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Boulevard Ibn Khaldoun, Plateau · El Jadida</span>
+<span class="font-body-sm text-[10px] text-primary mt-1 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> Consultations sur rendez-vous
+            </span>
+</div>
+<a aria-label="Appeler" class="p-2 rounded-full bg-surface-container-low border border-outline text-primary hover:bg-[#F0E2E7] transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Privacy & Instant Photo Purge Option -->
+<section class="flex flex-col items-center gap-1.5 pt-2">
+<button class="flex items-center gap-1.5 text-on-surface-variant text-body-sm text-[11px] hover:text-error transition-colors px-3 py-1.5 rounded-full" id="purge-data-btn" type="button">
+<span class="material-symbols-outlined text-[15px]">lock_reset</span>
+<span>Supprimer mes données photographiques immédiatement</span>
+</button>
+<div class="hidden text-center font-label-sm text-[11px] text-primary py-1 px-3.5 rounded-full bg-primary-container border border-[#E6D5D3]" id="purge-confirmation">
+      ✓ Données photographiques détruites de la mémoire locale
+    </div>
+<p class="font-body-sm text-[10px] text-on-surface-variant text-opacity-70 text-center max-w-xs leading-relaxed">
+      Alya Skin respecte strictement les normes CNDP marocaines de protection de la vie privée. Vos clichés ne sont jamais partagés.
+    </p>
+</section>
+</div>
+<script>
+  (function() {
+    // Collapsible dermatologist panel toggle
+    const toggleBtn = document.getElementById('dermatologist-toggle');
+    const panel = document.getElementById('dermatologist-panel');
+    const chevron = document.getElementById('dermatologist-chevron');
+
+    if (toggleBtn && panel && chevron) {
+      toggleBtn.addEventListener('click', function() {
+        const isHidden = panel.classList.contains('hidden');
+        if (isHidden) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex');
+          chevron.style.transform = 'rotate(180deg)';
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+          chevron.style.transform = 'rotate(0deg)';
+        }
+      });
+    }
+
+    // Photo Purge Confirmation Micro-interaction
+    const purgeBtn = document.getElementById('purge-data-btn');
+    const confirmNotice = document.getElementById('purge-confirmation');
+
+    if (purgeBtn && confirmNotice) {
+      purgeBtn.addEventListener('click', function() {
+        purgeBtn.classList.add('opacity-50', 'pointer-events-none');
+        confirmNotice.classList.remove('hidden');
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-[#FBF4F2]/90 backdrop-blur-xl border-t border-[#E6D5D3]/70 shadow-[0_-4px_20px_rgba(46,34,41,0.05)]" data-active-classes="text-primary font-medium"><div class="flex justify-around items-center h-20 px-gutter-sm max-w-md mx-auto"><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-primary transition-colors group" data-path="accueil" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">spa</span><span class="font-label-sm text-label-sm">Accueil</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-primary transition-colors group" data-path="vitrine" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">storefront</span><span class="font-label-sm text-label-sm">Vitrine</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-1 w-16 h-14 transition-colors group text-primary font-medium" data-path="diagnostic" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">psychology_alt</span><span class="font-label-sm text-label-sm">Diagnostic</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-primary transition-colors group" data-path="panier" href="#"><span class="material-symbols-outlined text-[22px] group-hover:scale-105 transition-transform">shopping_bag</span><span class="font-label-sm text-label-sm">Panier</span></a></div></nav></body></html>

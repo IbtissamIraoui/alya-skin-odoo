@@ -26,7 +26,7 @@ def build_analysis_pdf(analysis, answers, routine, doctors=None, labels=None, ba
         title="Rapport Alya Skin", author="Alya Skin",
     )
     styles = getSampleStyleSheet()
-    styles.add(ParagraphStyle(name="AlyaTitle", parent=styles["Title"], textColor=colors.HexColor("#6d558f"), alignment=TA_CENTER))
+    styles.add(ParagraphStyle(name="AlyaTitle", parent=styles["Title"], textColor=colors.HexColor("#6B4560"), alignment=TA_CENTER))
     story = [Paragraph("Alya Skin — votre rapport personnalisé", styles["AlyaTitle"]), Spacer(1, 5 * mm)]
     story.append(Paragraph("Estimation visuelle indicative, sans diagnostic médical. Vérifiez les compositions sur les emballages.", styles["BodyText"]))
     _bullets(story, "Vos informations", labels.get("summary", []), styles)
@@ -58,9 +58,9 @@ def build_analysis_pdf(analysis, answers, routine, doctors=None, labels=None, ba
         story.append(Paragraph(heading, styles["Heading2"]))
         table = Table(rows, colWidths=[52 * mm, 95 * mm, 25 * mm], repeatRows=1)
         table.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#6d558f")),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#6B4560")),
             ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-            ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#ddd5e7")),
+            ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#E6D5D3")),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("PADDING", (0, 0), (-1, -1), 5),
         ]))

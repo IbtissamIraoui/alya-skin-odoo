@@ -1,0 +1,92 @@
+// Jetons de la charte Alya Skin (maquette Stitch + palette de marque).
+// Chargé dans web._assets_frontend_helpers : disponible pour tous les fichiers du site.
+
+// Couleurs de marque
+$alya-plum: #2E2229;
+$alya-mauve: #6B4560;
+$alya-rose: #A5687A;
+$alya-violet: #7F6A98;
+$alya-cream: #FBF4F2;
+$alya-surface: #F8EEEB;
+$alya-border: #E6D5D3;
+$alya-success: #6F8F72;
+$alya-warning: #C98B4B;
+$alya-error: #B5485D;
+
+// Teintes de fond ajoutées par Stitch
+$alya-mauve-tint: #F0E2E7;
+$alya-rose-tint: #F6E6EB;
+$alya-violet-tint: #ECE5F4;
+$alya-error-tint: #FDE8EB;
+$alya-surface-high: #EBDCD8;
+$alya-border-strong: #D8C3C1;
+$alya-text-muted: #6B5A63;
+
+// Variantes foncées pour le petit texte (contraste AA >= 4.5:1 sur crème)
+$alya-rose-text: #8C5266;
+$alya-violet-text: #6A5683;
+$alya-success-text: #4F6B52;
+$alya-warning-text: #8A5A26;
+
+// Typographie
+$alya-font-heading: 'Playfair Display', 'Libre Baskerville', Georgia, serif;
+$alya-font-body: 'DM Sans', 'Inter', system-ui, sans-serif;
+
+// Rayons (valeurs du HTML Stitch, plus cohérentes que DESIGN.md)
+$alya-radius-sm: .5rem;
+$alya-radius: 1rem;
+$alya-radius-lg: 1.5rem;
+$alya-radius-xl: 2rem;
+$alya-radius-pill: 9999px;
+
+// Espacements
+$alya-gutter: 1.5rem;
+$alya-gutter-mobile: 1rem;
+$alya-space-xl: 2.5rem;
+$alya-section: 4.5rem;
+$alya-section-mobile: 3rem;
+
+// Ombres très douces
+$alya-shadow: 0 1px 12px rgba(46, 34, 41, .03);
+$alya-shadow-raised: 0 12px 32px rgba(46, 34, 41, .08);
+$alya-shadow-bar: 0 -4px 20px rgba(46, 34, 41, .04);
+
+// Hauteur de la barre d'onglets mobile
+$alya-tabbar-height: 4.25rem;
+
+// Point de rupture mobile / bureau
+$alya-desktop: 992px;
+
+@mixin alya-desktop {
+    @media (min-width: $alya-desktop) { @content; }
+}
+
+@mixin alya-mobile {
+    @media (max-width: $alya-desktop - .02px) { @content; }
+}
+
+// Titre de section en Playfair
+@mixin alya-heading($size: 1.75rem) {
+    font-family: $alya-font-heading;
+    font-size: $size;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    color: $alya-plum;
+}
+
+// Petit sur-titre en capitales
+@mixin alya-eyebrow {
+    font-family: $alya-font-body;
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: $alya-rose-text;
+}
+
+// Icône SVG locale teintée par currentColor
+@mixin alya-icon($name) {
+    -webkit-mask: url('/stock_notify_website/static/src/icons/#{$name}.svg') center / contain no-repeat;
+    mask: url('/stock_notify_website/static/src/icons/#{$name}.svg') center / contain no-repeat;
+}

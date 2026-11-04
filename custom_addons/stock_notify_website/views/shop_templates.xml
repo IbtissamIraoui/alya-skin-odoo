@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vitrine : bouton « Au rituel » ou lien d'alerte sous chaque tuile produit. -->
+    <template id="alyaskin_product_tile" inherit_id="website_sale.products_item"
+              name="Alya Skin - Actions de la vitrine" priority="40">
+        <xpath expr="//div[hasclass('o_wsale_product_sub')]" position="after">
+            <t t-set="alya_variant" t-value="(variant or product.product_variant_id).sudo()"/>
+            <div class="alya-tile-actions">
+                <a t-if="alya_variant.is_storable and alya_variant.free_qty &lt;= 0"
+                   t-att-href="'%s#alyaskin_stock_notify' % product_href"
+                   class="alya-badge alya-badge--rose alya-tile-actions__out">
+                    <span class="alya-icon alya-icon--notifications" aria-hidden="true"/> Rupture · me prévenir
+                </a>
+                <button t-elif="product.product_variant_count == 1 and product._website_show_quick_add()"
+                        type="button" class="alya-button alya-button--soft alya-button--small alya-ritual-toggle"
+                        aria-pressed="false"
+                        t-att-data-alya-ritual="json.dumps({
+                            'tmpl': product.id,
+                            'variant': alya_variant.id,
+                            'name': product.name,
+                            'price': get_product_prices(product)['price_reduce'],
+                        })">
+                    <span class="alya-ritual-toggle__off"><span class="alya-icon alya-icon--add" aria-hidden="true"/> Au rituel</span>
+                    <span class="alya-ritual-toggle__on"><span class="alya-icon alya-icon--check" aria-hidden="true"/> Sélectionné</span>
+                </button>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Plateau de soins : rempli par vitrine.js, invisible tant qu'il est vide. -->
+    <template id="alyaskin_shop_tray" inherit_id="website_sale.products"
+              name="Alya Skin - Plateau de soins" priority="40">
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <aside class="alya-tray" hidden="hidden" aria-labelledby="alya-tray-title"
+                   t-att-data-currency="website.currency_id.symbol"
+                   t-att-data-currency-position="website.currency_id.position">
+                <div class="alya-tray__head">
+                    <h2 id="alya-tray-title">Plateau de soins</h2>
+                    <span class="alya-badge alya-badge--violet" data-alya-tray-count="">0 soin</span>
+                </div>
+                <ul class="alya-tray__items" data-alya-tray-items=""/>
+                <div class="alya-tray__foot">
+                    <p class="alya-tray__total mb-0">
+                        <small>Total sélection</small>
+                        <strong data-alya-tray-total="">0</strong>
+                    </p>
+                    <button type="button" class="alya-button" data-alya-tray-submit="">
+                        Ajouter au panier <span class="alya-icon alya-icon--arrow_forward" aria-hidden="true"/>
+                    </button>
+                </div>
+                <p class="alya-tray__status d-none" role="alert" data-alya-tray-status=""/>
+            </aside>
+        </xpath>
+    </template>
+</odoo>

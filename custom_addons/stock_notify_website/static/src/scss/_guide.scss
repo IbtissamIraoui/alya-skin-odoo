@@ -1,0 +1,341 @@
+// Guide de routine gratuit (maquette « alya_skin_guide_routine_gratuite »).
+
+.alya-guide {
+    background: $alya-cream;
+
+    &__hero {
+        padding-block: 2.5rem 1.5rem;
+        text-align: center;
+
+        @include alya-desktop { padding-block: 4rem 2rem; }
+
+        h1 {
+            max-width: 46rem;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            font-weight: 400;
+            line-height: 1.2;
+
+            @include alya-desktop { font-size: 3rem; }
+        }
+
+        p { max-width: 40rem; margin: 0 auto 1rem; color: $alya-text-muted; line-height: 1.65; }
+    }
+
+    &__content {
+        max-width: 60rem;
+        padding-bottom: $alya-section-mobile;
+
+        @include alya-desktop { padding-bottom: $alya-section; }
+    }
+}
+
+.alya-guide-form-card {
+    max-width: 44rem;
+    margin: 0 auto;
+}
+
+.alya-guide-form {
+    display: grid;
+    gap: 2rem;
+}
+
+// En-tête du pas-à-pas (affiché seulement quand le JS est actif)
+.alya-stepper {
+    display: none;
+
+    .is-stepper & { display: block; }
+
+    &__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: .6rem;
+        font-size: .875rem;
+
+        strong { font-weight: 600; }
+    }
+
+    &__bar {
+        height: .375rem;
+        overflow: hidden;
+        border-radius: $alya-radius-pill;
+        background: $alya-surface-high;
+
+        span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: $alya-mauve;
+            transition: width .3s ease;
+        }
+    }
+}
+
+// Une question
+.alya-guide-step {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    .is-stepper &:not(.is-current) { display: none; }
+
+    &__number { @include alya-eyebrow; display: block; margin-bottom: .4rem; }
+
+    legend,
+    &__title {
+        @include alya-heading(1.5rem);
+        float: none;
+        width: 100%;
+        margin-bottom: .5rem;
+
+        @include alya-desktop { font-size: 2rem; }
+    }
+
+    &__hint { margin: 0 0 1.25rem; color: $alya-text-muted; }
+}
+
+// Choix en cartes cochables
+.alya-choices {
+    display: grid;
+    gap: .75rem;
+
+    @include alya-desktop { grid-template-columns: repeat(2, 1fr); }
+}
+
+.alya-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 3.75rem;
+    padding: .9rem 3.25rem .9rem 1rem;
+    border: 1px solid $alya-border;
+    border-radius: $alya-radius-lg;
+    background: #fff;
+    color: $alya-plum;
+    cursor: pointer;
+    transition: border-color .2s ease, background-color .2s ease;
+
+    &:hover { border-color: $alya-border-strong; }
+
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__label {
+        font-family: $alya-font-heading;
+        font-size: 1.0625rem;
+        line-height: 1.3;
+    }
+
+    // Pastille de coche à droite
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 1rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        background: $alya-surface-high;
+        transform: translateY(-50%);
+    }
+
+    &:has(input:checked) {
+        border: 2px solid $alya-mauve;
+        background: $alya-mauve-tint;
+
+        &::after {
+            background: $alya-mauve url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z'/%3E%3C/svg%3E") center / 1rem no-repeat;
+        }
+    }
+
+    &:has(input:focus-visible) {
+        outline: 2px solid $alya-mauve;
+        outline-offset: 2px;
+    }
+}
+
+// Boutons Précédent / Continuer
+.alya-guide-nav {
+    display: flex;
+    gap: .75rem;
+
+    .alya-guide-nav__back {
+        flex: none;
+        width: 3rem;
+        padding: 0;
+    }
+
+    .alya-button:not(.alya-guide-nav__back) { flex: 1; }
+
+    @include alya-desktop { .alya-button:not(.alya-guide-nav__back) { flex: 0 1 auto; } }
+}
+
+.alya-guide-privacy {
+    margin: 0;
+    color: $alya-text-muted;
+    font-size: .8125rem;
+    line-height: 1.6;
+}
+
+// Résultat : routine matin et soir
+.alya-guide-results {
+    scroll-margin-top: 6rem;
+    margin-top: 3rem;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid $alya-border;
+    border-radius: $alya-radius-xl;
+    background: $alya-surface;
+
+    @include alya-desktop { padding: 2.5rem; }
+
+    h2 { @include alya-heading(1.6rem); margin: 0 0 1rem; }
+    h3 { font-size: 1.15rem; margin: 1.5rem 0 .75rem; }
+
+    &__summary {
+        display: flex;
+        gap: .75rem;
+        align-items: flex-start;
+        padding: 1rem;
+        border-radius: $alya-radius-lg;
+        background: #fff;
+
+        .alya-icon { color: $alya-violet-text; }
+    }
+}
+
+.alya-routine-columns {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    @include alya-desktop { grid-template-columns: 1fr 1fr; }
+
+    > div {
+        padding: 1.25rem;
+        border: 1px solid $alya-border;
+        border-radius: $alya-radius-lg;
+        background: #fff;
+    }
+
+    h3 { margin-top: 0; }
+
+    ol { margin: 0; padding-left: 1.2rem; }
+    li { margin-bottom: .4rem; }
+}
+
+.alya-guide-results__cart {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.alya-guide-disclaimer {
+    margin: 2rem auto 0;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid $alya-rose;
+    border-radius: 0 $alya-radius $alya-radius 0;
+    background: #fff;
+    color: $alya-text-muted;
+    font-size: .875rem;
+    line-height: 1.65;
+}
+
+// Caméra (guide premium hérité, réglages)
+.alya-camera-box { display: grid; justify-items: start; gap: .75rem; }
+.alya-camera-preview { width: 100%; max-width: 32rem; }
+.alya-camera-preview video,
+.alya-camera-photo {
+    max-height: 62vh;
+    border-radius: $alya-radius-lg;
+    background: $alya-plum;
+    object-fit: contain;
+}
+.alya-camera-photo { width: 100%; max-width: 32rem; }
+
+.alya-guide-selected-goals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: .3rem .75rem;
+        border-radius: $alya-radius-pill;
+        background: $alya-mauve-tint;
+        color: $alya-mauve;
+        font-size: .8125rem;
+    }
+}
+
+// Classes historiques encore utilisées par les pages d'analyse premium
+.alyaskin-guide { background: $alya-cream; }
+
+.alya-guide-hero {
+    @extend .alya-guide__hero;
+
+    .container { max-width: 56rem; }
+}
+
+.alya-guide-content { @extend .alya-guide__content; }
+
+.alya-guide-form-card {
+    padding: 1.5rem 1.25rem;
+    border: 1px solid $alya-border;
+    border-radius: $alya-radius-xl;
+    background: #fff;
+    box-shadow: $alya-shadow;
+
+    @include alya-desktop { padding: 2.5rem; }
+
+    & + & { margin-top: 1.5rem; }
+}
+
+.alya-guide-step label:not(.alya-choice):not(.alya-guide-concern) {
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 600;
+}
+
+.alya-guide-concerns__grid {
+    display: grid;
+    gap: .65rem;
+
+    @include alya-desktop { grid-template-columns: repeat(2, 1fr); }
+}
+
+.alya-guide-concern {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .85rem 1rem;
+    border: 1px solid $alya-border;
+    border-radius: $alya-radius;
+    background: #fff;
+    cursor: pointer;
+
+    &:has(input:checked) { border-color: $alya-mauve; background: $alya-mauve-tint; }
+    input { margin-top: .25rem; accent-color: $alya-mauve; }
+}
+
+.alya-guide-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .35rem .9rem;
+    border: 1px solid $alya-border;
+    border-radius: $alya-radius-pill;
+    background: #fff;
+    color: $alya-mauve;
+    font-size: .8125rem;
+}
+
+.alya-product-kicker { @include alya-eyebrow; margin: 0 0 .25rem; }

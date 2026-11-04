@@ -1,0 +1,25 @@
+// Valeurs par défaut du site (chargé AVANT website/primary_variables.scss,
+// dont $o-website-values-palettes est en !default).
+// L'éditeur de site peut toujours les surcharger ensuite.
+$o-website-values-palettes: (
+    (
+        'color-palettes-name': 'alya',
+        'default-headings-font': 'Playfair Display',
+        'headings-font': 'Playfair Display',
+        'navbar-font': 'DM Sans',
+        'buttons-font': 'DM Sans',
+        'font': 'DM Sans',
+
+        'btn-padding-y': .75rem,
+        'btn-padding-x': 1.5rem,
+        'btn-padding-x-sm': .875rem,
+        'btn-padding-y-lg': .9rem,
+        'btn-padding-x-lg': 2rem,
+        'btn-border-radius': 50rem,
+        'btn-border-radius-sm': 50rem,
+        'btn-border-radius-lg': 50rem,
+        'input-border-radius': .75rem,
+        'input-border-radius-sm': .75rem,
+        'input-border-radius-lg': 1rem,
+    ),
+);

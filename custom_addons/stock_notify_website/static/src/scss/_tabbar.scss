@@ -1,0 +1,58 @@
+// Barre d'onglets fixe en bas de l'écran, mobile uniquement.
+
+.alya-tabbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1030;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: $alya-tabbar-height;
+    padding: .4rem .5rem calc(.4rem + env(safe-area-inset-bottom));
+    border-top: 1px solid $alya-border;
+    background: rgba($alya-cream, .96);
+    box-shadow: $alya-shadow-bar;
+    backdrop-filter: blur(10px);
+
+    @include alya-desktop { display: none; }
+
+    &__item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .2rem;
+        border-radius: $alya-radius;
+        color: $alya-text-muted;
+        font-size: .6875rem;
+        font-weight: 500;
+        text-decoration: none;
+
+        .alya-icon { width: 1.5rem; height: 1.5rem; }
+
+        &:hover { color: $alya-mauve; }
+
+        &.is-active {
+            background: $alya-mauve-tint;
+            color: $alya-mauve;
+            font-weight: 600;
+        }
+    }
+
+    // Pastille du nombre d'articles
+    &__count {
+        position: absolute;
+        top: .2rem;
+        left: calc(50% + .35rem);
+        min-width: 1.1rem;
+        padding: 0 .3rem;
+        border-radius: $alya-radius-pill;
+        background: $alya-mauve;
+        color: #fff;
+        font-size: .625rem;
+        line-height: 1.1rem;
+        text-align: center;
+    }
+}

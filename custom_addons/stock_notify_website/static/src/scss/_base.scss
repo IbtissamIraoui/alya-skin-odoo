@@ -1,0 +1,130 @@
+// Base commune : variables CSS, typographie, liens, focus, icônes.
+
+:root {
+    --alya-plum: #{$alya-plum};
+    --alya-mauve: #{$alya-mauve};
+    --alya-rose: #{$alya-rose};
+    --alya-violet: #{$alya-violet};
+    --alya-cream: #{$alya-cream};
+    --alya-surface: #{$alya-surface};
+    --alya-border: #{$alya-border};
+    --alya-success: #{$alya-success};
+    --alya-warning: #{$alya-warning};
+    --alya-error: #{$alya-error};
+}
+
+#wrapwrap {
+    color: $alya-plum;
+    font-family: $alya-font-body;
+}
+
+// Titres en Playfair, graisse fine comme la maquette
+#wrapwrap :is(h1, h2, h3, .h1, .h2, .h3) {
+    font-family: $alya-font-heading;
+    font-weight: 500;
+    color: $alya-plum;
+}
+
+#wrapwrap em.alya-accent,
+.alya-accent {
+    font-family: $alya-font-heading;
+    font-style: italic;
+    color: $alya-mauve;
+}
+
+.alya-eyebrow {
+    @include alya-eyebrow;
+    margin: 0 0 .5rem;
+}
+
+.alya-muted {
+    color: $alya-text-muted;
+}
+
+// Focus visible pour la navigation au clavier
+#wrapwrap :is(a, button, input, select, textarea, .btn):focus-visible {
+    outline: 2px solid $alya-mauve;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+// Champs de formulaire
+#wrapwrap :is(.form-control, .form-select) {
+    border-color: $alya-border-strong;
+    background-color: #fff;
+    color: $alya-plum;
+
+    &:focus {
+        border-color: $alya-mauve;
+        box-shadow: 0 0 0 .2rem rgba($alya-mauve, .15);
+    }
+}
+
+#wrapwrap .form-check-input:checked {
+    border-color: $alya-mauve;
+    background-color: $alya-mauve;
+}
+
+// Alertes aux couleurs de la marque
+#wrapwrap .alert {
+    border: 0;
+    border-radius: $alya-radius;
+
+    &.alert-success { background: rgba($alya-success, .14); color: $alya-success-text; }
+    &.alert-warning { background: rgba($alya-warning, .16); color: $alya-warning-text; }
+    &.alert-danger { background: $alya-error-tint; color: darken($alya-error, 12%); }
+    &.alert-info { background: $alya-violet-tint; color: $alya-violet-text; }
+}
+
+// Icônes locales Material Symbols (masque SVG)
+.alya-icon {
+    display: inline-block;
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    background-color: currentColor;
+    vertical-align: -.25em;
+
+    @each $name in (spa, storefront, psychology_alt, shopping_bag, inventory_2, call, mail,
+                    location_on, add, check, notifications, arrow_forward, search, person) {
+        &--#{$name} { @include alya-icon($name); }
+    }
+}
+
+// Lien texte avec flèche
+.alya-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    color: $alya-mauve;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover { color: $alya-plum; text-decoration: underline; }
+}
+
+// Section générique
+.alya-section {
+    padding-block: $alya-section-mobile;
+
+    @include alya-desktop { padding-block: $alya-section; }
+}
+
+.alya-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    h2 { @include alya-heading(1.6rem); margin: 0; }
+
+    @include alya-desktop { h2 { font-size: 2.25rem; } }
+}
+
+// Réserve la place de la barre d'onglets en bas sur mobile
+@include alya-mobile {
+    body:has(.alya-tabbar) #wrapwrap { padding-bottom: $alya-tabbar-height; }
+}

@@ -1,0 +1,190 @@
+// Boutique / vitrine (maquette « alya_skin_la_vitrine ») : tuiles natives restylées.
+
+#wrapwrap .o_wsale_products_page {
+    background: $alya-cream;
+
+    h1, .h1 { font-weight: 400; }
+}
+
+// Filtres de catégories en pilules
+#wrapwrap :is(#o_wsale_offcanvas_categories, .o_wsale_categories_list, .o_wsale_filmstip) {
+    .nav-link,
+    .o_categories_recursive_button,
+    a.badge,
+    .btn {
+        border-radius: $alya-radius-pill;
+    }
+}
+
+// Tuile produit
+#wrapwrap .oe_product_cart {
+    flex-direction: column;
+    padding: .65rem;
+    border: 1px solid $alya-border;
+    border-radius: $alya-radius-lg;
+    background: #fff;
+    box-shadow: $alya-shadow;
+    transition: box-shadow .25s ease;
+
+    &:hover { box-shadow: $alya-shadow-raised; }
+
+    .oe_product_image {
+        overflow: hidden;
+        border-radius: 5rem 5rem $alya-radius $alya-radius;
+        background: $alya-surface;
+
+        img { mix-blend-mode: multiply; }
+    }
+
+    .o_ribbons {
+        border-radius: $alya-radius-pill;
+        font-size: .6875rem;
+        font-weight: 600;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+    }
+
+    .o_wsale_products_item_title {
+        font-family: $alya-font-heading;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.3;
+
+        a { color: $alya-plum; }
+    }
+
+    .product_price {
+        color: $alya-plum;
+        font-size: 1rem;
+    }
+
+    .o_wsale_product_btn .btn-primary {
+        border-radius: $alya-radius-pill;
+    }
+
+    // Tuile en rupture : image atténuée
+    &:has(.alya-tile-actions__out) .oe_product_image img { opacity: .55; }
+}
+
+// Actions Alya ajoutées sous chaque tuile
+.alya-tile-actions {
+    order: 99; // sous le titre et le prix (la tuile Odoo ordonne ses blocs en flex)
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    margin-top: .6rem;
+
+    &__out {
+        align-self: flex-start;
+    }
+}
+
+// Bouton « Au rituel » (bascule)
+.alya-ritual-toggle {
+    width: 100%;
+
+    .alya-ritual-toggle__on { display: none; }
+
+    &[aria-pressed="true"] {
+        border-color: $alya-mauve;
+        background: $alya-mauve;
+        color: #fff;
+
+        .alya-ritual-toggle__on { display: inline; }
+        .alya-ritual-toggle__off { display: none; }
+    }
+}
+
+// Plateau de soins (sélection flottante)
+.alya-tray {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1029;
+    padding: .75rem $alya-gutter-mobile;
+    border-top: 1px solid $alya-border;
+    border-radius: $alya-radius-lg $alya-radius-lg 0 0;
+    background: #fff;
+    box-shadow: $alya-shadow-bar;
+
+    // Au-dessus de la barre d'onglets mobile
+    @include alya-mobile { bottom: $alya-tabbar-height; }
+
+    @include alya-desktop {
+        right: 1.5rem;
+        bottom: 1.5rem;
+        left: auto;
+        width: 24rem;
+        padding: 1.25rem;
+        border: 1px solid $alya-border;
+        border-radius: $alya-radius-lg;
+    }
+
+    &[hidden] { display: none; }
+
+    &__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+
+        h2 { @include alya-heading(1.15rem); margin: 0; }
+    }
+
+    &__items {
+        display: flex;
+        gap: .5rem;
+        margin: .65rem 0;
+        padding: 0;
+        overflow-x: auto;
+        list-style: none;
+
+        li {
+            display: flex;
+            flex: none;
+            align-items: center;
+            gap: .35rem;
+            max-width: 11rem;
+            padding: .3rem .4rem .3rem .75rem;
+            border-radius: $alya-radius-pill;
+            background: $alya-surface;
+            font-size: .8125rem;
+
+            span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        }
+
+        button {
+            flex: none;
+            width: 1.6rem;
+            height: 1.6rem;
+            border: 0;
+            border-radius: 50%;
+            background: #fff;
+            color: $alya-mauve;
+            line-height: 1;
+        }
+    }
+
+    &__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    &__total {
+        display: grid;
+
+        small { @include alya-eyebrow; }
+        strong { font-family: $alya-font-heading; font-size: 1.4rem; font-weight: 500; }
+    }
+
+    &__status { margin: .5rem 0 0; color: $alya-error; font-size: .8125rem; }
+}
+
+// Pagination arrondie
+#wrapwrap .pagination .page-link {
+    border-radius: $alya-radius-pill;
+    color: $alya-mauve;
+}

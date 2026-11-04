@@ -1,0 +1,50 @@
+// Panier et tunnel de commande : uniquement l'apparence des pages natives.
+
+#wrapwrap :is(.oe_cart, .o_wsale_checkout, #shop_checkout, .o_website_sale_checkout) {
+    .card,
+    .o_total_card,
+    #o_cart_summary,
+    .o_cart_product {
+        border-color: $alya-border;
+        border-radius: $alya-radius-lg;
+    }
+
+    .o_cart_product img,
+    .td-img img {
+        border-radius: $alya-radius;
+        background: $alya-surface;
+    }
+
+    h3, h4, .h3, .h4 { font-family: $alya-font-heading; font-weight: 500; }
+}
+
+// Étapes du tunnel (Panier > Livraison > Paiement)
+#wrapwrap .o_wizard,
+#wrapwrap .o_wsale_wizard {
+    .o_wizard_step_active,
+    .o_wizard_circle_active,
+    .active .o_wizard_circle {
+        border-color: $alya-mauve;
+        background-color: $alya-mauve;
+        color: #fff;
+    }
+}
+
+// Cartes adresse et moyens de paiement
+#wrapwrap :is(.o_payment_option_card, .o_wsale_address_fill .card, .all_billing .card, .all_delivery .card) {
+    border-color: $alya-border;
+    border-radius: $alya-radius;
+
+    &.border-primary,
+    &:has(input:checked) {
+        border-color: $alya-mauve;
+        background: $alya-mauve-tint;
+    }
+}
+
+// Quantité dans le panier
+#wrapwrap .oe_cart .css_quantity {
+    overflow: hidden;
+    border: 1px solid $alya-border-strong;
+    border-radius: $alya-radius-pill;
+}

@@ -3,95 +3,98 @@
     <template id="alyaskin_homepage" inherit_id="website.homepage"
               name="Alya Skin - Accueil boutique" priority="40">
         <xpath expr="//div[@id='wrap']" position="inside">
-            <t t-set="alya_featured_products"
-               t-value="request.env['product.template'].sudo().search([('website_published', '=', True)], order='website_sequence asc, id asc', limit=4)"/>
+            <t t-set="alya_products"
+               t-value="request.env['product.template'].sudo().search([('website_published', '=', True)], order='website_sequence asc, id asc')"/>
+            <t t-set="alya_featured_products" t-value="alya_products[:8]"/>
             <t t-set="alya_hero_product"
-               t-value="request.env['product.template'].sudo().search([('default_code', '=', 'ALY-007'), ('website_published', '=', True)], limit=1)"/>
+               t-value="alya_products.filtered_domain([('default_code', '=', 'ALY-007')])[:1] or alya_products[:1]"/>
+            <t t-set="alya_public_categories"
+               t-value="request.env['product.public.category'].sudo().search([('product_tmpl_ids', '!=', False)], limit=3)"/>
+            <t t-set="alya_preferred" t-value="['Hydratants et crèmes', 'Sérums et essences', 'Solaire']"/>
+            <t t-set="alya_categories"
+               t-value="alya_products.mapped('categ_id').filtered_domain([('name', 'in', alya_preferred)]) or alya_products.mapped('categ_id')[:3]"/>
+            <t t-set="alya_company" t-value="website.company_id.partner_id.sudo()"/>
 
-            <div class="alyaskin-homepage">
+            <div class="alya-home">
+                <!-- Hero en arche -->
                 <section class="alya-hero">
-                    <div class="container alya-hero__inner">
-                        <div class="alya-hero__copy">
-                            <p class="alya-eyebrow">ALYA SKIN <span aria-hidden="true">·</span> EL JADIDA, MAROC</p>
-                            <h1>Votre peau mérite une routine qui lui ressemble.</h1>
-                            <p class="alya-hero__lead">
-                                Des soins visage, de l’hydratation et des essentiels beauté
-                                pour composer votre rituel au quotidien.
-                            </p>
-                            <a class="btn alya-button alya-button--light" href="/shop">
-                                Découvrir la boutique <span aria-hidden="true">→</span>
-                            </a>
-                            <a class="alya-hero__guide-link" href="/guide-routine">
-                                Besoin d’aide pour choisir ? <span>Trouver ma routine →</span>
-                            </a>
-                            <a class="alya-hero__guide-link" href="/guide-routine-premium">
-                                Une routine beauté adaptée à vos réponses ? <span>Découvrir le conseiller Alya →</span>
-                            </a>
-                            <div class="alya-hero__note">
-                                <span class="fa fa-leaf" aria-hidden="true"/>
-                                Une sélection à découvrir, un soin à la fois.
-                            </div>
-                        </div>
-                        <div class="alya-hero__visual" aria-label="Produit sélectionné">
-                            <div class="alya-hero__halo"/>
-                            <div t-if="alya_hero_product" class="alya-hero-product">
-                                <a t-att-href="alya_hero_product.website_url" class="alya-hero-product__image">
-                                    <img t-att-src="'/web/image/product.template/%s/image_1024' % alya_hero_product.id"
-                                         t-att-alt="alya_hero_product.name" loading="eager"/>
-                                </a>
-                                <div class="alya-hero-product__caption">
-                                    <span class="alya-product-kicker">À DÉCOUVRIR</span>
-                                    <a t-att-href="alya_hero_product.website_url" t-field="alya_hero_product.name"/>
-                                    <span t-field="alya_hero_product.list_price"
-                                          t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                    <div class="container">
+                        <div class="alya-hero__arch">
+                            <div class="alya-hero__copy">
+                                <p class="alya-eyebrow alya-hero__pill">Parapharmacie · El Jadida</p>
+                                <h1>Votre peau mérite une routine qui lui <em class="alya-accent">ressemble</em></h1>
+                                <p class="alya-hero__lead">
+                                    Soins visage, hydratation et essentiels beauté, sélectionnés
+                                    pour composer votre rituel au quotidien.
+                                </p>
+                                <div class="alya-hero__actions">
+                                    <a class="alya-button" href="/shop">
+                                        Découvrir la boutique <span class="alya-icon alya-icon--arrow_forward" aria-hidden="true"/>
+                                    </a>
+                                    <a class="alya-button alya-button--soft" href="/guide-routine">
+                                        <span class="alya-icon alya-icon--spa" aria-hidden="true"/> Trouver ma routine
+                                    </a>
                                 </div>
                             </div>
-                            <div t-else="" class="alya-hero__orb" aria-hidden="true">
-                                <span class="fa fa-leaf"/>
+                            <div t-if="alya_hero_product" class="alya-hero__visual">
+                                <img t-att-src="'/web/image/product.template/%s/image_1024' % alya_hero_product.id"
+                                     t-att-alt="alya_hero_product.name" loading="eager" fetchpriority="high"/>
+                                <a class="alya-hero__caption" t-att-href="alya_hero_product.website_url">
+                                    <strong t-field="alya_hero_product.name"/>
+                                    <span t-field="alya_hero_product.list_price"
+                                          t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                </a>
                             </div>
-                            <span class="alya-hero__spark alya-hero__spark--one" aria-hidden="true">✦</span>
-                            <span class="alya-hero__spark alya-hero__spark--two" aria-hidden="true">✧</span>
                         </div>
                     </div>
                 </section>
 
-                <section class="alya-benefits" aria-label="Nos essentiels">
-                    <div class="container alya-benefits__grid">
-                        <div><span class="fa fa-heart-o" aria-hidden="true"/><span>Des soins pour votre routine</span></div>
-                        <div><span class="fa fa-sun-o" aria-hidden="true"/><span>Hydratation et protection</span></div>
-                        <div><span class="fa fa-leaf" aria-hidden="true"/><span>Beauté et bien-être</span></div>
+                <!-- Barre de confiance -->
+                <section class="container" aria-label="Nos engagements">
+                    <div class="alya-trust">
+                        <div class="alya-trust__item">
+                            <span class="alya-trust__icon"><span class="alya-icon alya-icon--storefront" aria-hidden="true"/></span>
+                            <strong>El Jadida</strong><small>Parapharmacie locale</small>
+                        </div>
+                        <div class="alya-trust__item">
+                            <span class="alya-trust__icon"><span class="alya-icon alya-icon--inventory_2" aria-hidden="true"/></span>
+                            <strong>Stock en direct</strong><small>Disponibilité affichée</small>
+                        </div>
+                        <div class="alya-trust__item">
+                            <span class="alya-trust__icon"><span class="alya-icon alya-icon--spa" aria-hidden="true"/></span>
+                            <strong>Guide gratuit</strong><small>Routine en 2 minutes</small>
+                        </div>
                     </div>
                 </section>
 
-                <section class="alya-featured container">
+                <!-- Sélection de produits -->
+                <section class="alya-section container">
                     <div class="alya-section-heading">
                         <div>
-                            <p class="alya-eyebrow">LA SÉLECTION ALYA SKIN</p>
+                            <p class="alya-eyebrow">La sélection Alya Skin</p>
                             <h2>Vos prochains essentiels</h2>
                         </div>
-                        <a href="/shop" class="alya-text-link">Voir toute la boutique <span aria-hidden="true">→</span></a>
+                        <a href="/shop" class="alya-text-link">Tout voir <span class="alya-icon alya-icon--arrow_forward" aria-hidden="true"/></a>
                     </div>
-                    <div t-if="alya_featured_products" class="row g-4">
-                        <t t-foreach="alya_featured_products" t-as="product">
-                            <div class="col-6 col-lg-3">
-                                <article class="alya-product-card h-100">
-                                    <a t-att-href="product.website_url" class="alya-product-card__image">
-                                        <img t-att-src="'/web/image/product.template/%s/image_512' % product.id"
-                                             t-att-alt="product.name" loading="lazy"/>
+                    <div t-if="alya_featured_products" class="alya-carousel">
+                        <article t-foreach="alya_featured_products" t-as="product" class="alya-product-card">
+                            <a t-att-href="product.website_url" class="alya-product-card__image" tabindex="-1">
+                                <img t-att-src="'/web/image/product.template/%s/image_512' % product.id"
+                                     t-att-alt="product.name" loading="lazy"/>
+                                <span class="alya-badge" t-out="product.categ_id.name"/>
+                            </a>
+                            <div class="alya-product-card__body">
+                                <h3><a t-att-href="product.website_url" t-field="product.name"/></h3>
+                                <div class="alya-product-card__bottom">
+                                    <span t-field="product.list_price"
+                                          t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                    <a t-att-href="product.website_url" class="alya-round-button"
+                                       t-att-aria-label="'Voir ' + product.name">
+                                        <span class="alya-icon alya-icon--arrow_forward" aria-hidden="true"/>
                                     </a>
-                                    <div class="alya-product-card__body">
-                                        <p class="alya-product-kicker">SÉLECTION ALYA</p>
-                                        <h3><a t-att-href="product.website_url" t-field="product.name"/></h3>
-                                        <div class="alya-product-card__bottom">
-                                            <span t-field="product.list_price"
-                                                  t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
-                                            <a t-att-href="product.website_url" class="alya-product-card__arrow"
-                                               t-att-aria-label="'Découvrir ' + product.name">→</a>
-                                        </div>
-                                    </div>
-                                </article>
+                                </div>
                             </div>
-                        </t>
+                        </article>
                     </div>
                     <div t-else="" class="alya-empty-state">
                         <p>La sélection arrive bientôt.</p>
@@ -99,11 +102,81 @@
                     </div>
                 </section>
 
-                <section class="alya-story">
-                    <div class="container alya-story__inner">
-                        <span class="fa fa-star-o" aria-hidden="true"/>
-                        <p>Le bon soin est celui qui trouve sa place dans votre quotidien.</p>
-                        <a href="/shop">Trouver vos essentiels <span aria-hidden="true">→</span></a>
+                <!-- Univers : catégories du site si elles existent, sinon catégories internes -->
+                <section t-if="alya_public_categories or alya_categories" class="container pb-5">
+                    <div class="alya-section-heading">
+                        <div>
+                            <p class="alya-eyebrow">Rituels par besoin</p>
+                            <h2>Explorer par univers</h2>
+                        </div>
+                    </div>
+                    <div class="alya-universes">
+                        <t t-if="alya_public_categories">
+                            <a t-foreach="alya_public_categories" t-as="category" class="alya-universes__item"
+                               t-att-href="'/shop/category/%s' % request.env['ir.http']._slug(category)">
+                                <span class="alya-universes__image">
+                                    <img t-if="category.image_128"
+                                         t-att-src="'/web/image/product.public.category/%s/image_512' % category.id"
+                                         alt="" loading="lazy"/>
+                                    <span t-else="" class="alya-icon alya-icon--spa" aria-hidden="true"/>
+                                </span>
+                                <strong t-out="category.name"/>
+                            </a>
+                        </t>
+                        <t t-else="">
+                            <t t-foreach="alya_categories" t-as="category">
+                                <t t-set="alya_in_category" t-value="alya_products.filtered_domain([('categ_id', '=', category.id)])"/>
+                                <a class="alya-universes__item" href="/shop">
+                                    <span class="alya-universes__image">
+                                        <img t-att-src="'/web/image/product.template/%s/image_512' % alya_in_category[:1].id"
+                                             alt="" loading="lazy"/>
+                                    </span>
+                                    <strong t-out="category.name"/>
+                                    <small><t t-out="len(alya_in_category)"/> produits</small>
+                                </a>
+                            </t>
+                        </t>
+                    </div>
+                </section>
+
+                <!-- Guide gratuit -->
+                <section class="container pb-5">
+                    <div class="alya-guide-banner">
+                        <div>
+                            <p class="alya-eyebrow"><span class="alya-icon alya-icon--psychology_alt" aria-hidden="true"/> Guide gratuit</p>
+                            <h2>Votre routine sur-mesure en 2 minutes</h2>
+                            <p>Répondez à 6 questions simples pour obtenir une routine matin et soir avec des produits disponibles en boutique.</p>
+                        </div>
+                        <div class="alya-guide-banner__actions">
+                            <a href="/guide-routine" class="alya-button alya-button--light">
+                                Commencer le guide <span class="alya-icon alya-icon--arrow_forward" aria-hidden="true"/>
+                            </a>
+                            <a href="/guide-routine-premium" class="alya-guide-banner__premium">Analyse photo premium à 50 DH</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Boutique -->
+                <section class="container pb-5">
+                    <div class="alya-card alya-store">
+                        <div>
+                            <p class="alya-eyebrow">Notre parapharmacie</p>
+                            <h2>Alya Skin El Jadida</h2>
+                            <p t-if="alya_company.street or alya_company.city" class="alya-store__line">
+                                <span class="alya-icon alya-icon--location_on" aria-hidden="true"/>
+                                <span><t t-if="alya_company.street"><t t-out="alya_company.street"/>, </t><t t-out="alya_company.city"/>, Maroc</span>
+                            </p>
+                        </div>
+                        <div class="alya-store__actions">
+                            <a t-if="alya_company.phone" class="alya-button alya-button--soft"
+                               t-att-href="'tel:' + alya_company.phone.replace(' ', '')">
+                                <span class="alya-icon alya-icon--call" aria-hidden="true"/> Appeler
+                            </a>
+                            <a t-if="alya_company.email" class="alya-button"
+                               t-att-href="'mailto:' + alya_company.email">
+                                <span class="alya-icon alya-icon--mail" aria-hidden="true"/> Nous écrire
+                            </a>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -113,38 +186,64 @@
     <template id="alyaskin_footer" inherit_id="website.layout"
               name="Alya Skin - Pied de page" priority="99">
         <xpath expr="//div[@id='footer']" position="replace">
-            <footer id="footer" class="alyaskin-footer" t-if="not no_footer">
+            <footer id="footer" class="alya-footer" t-if="not no_footer">
                 <t t-set="alya_company_contact" t-value="website.company_id.partner_id.sudo()"/>
-                <div class="container alyaskin-footer__main">
-                    <div class="alyaskin-footer__brand">
-                        <a href="/" class="alyaskin-footer__logo">Alya Skin<span>·</span></a>
+                <div class="container alya-footer__main">
+                    <div class="alya-footer__brand">
+                        <a href="/" class="alya-footer__logo">
+                            <img src="/stock_notify_website/static/img/alyaskin-logo-white.svg"
+                                 alt="Alya Skin, retour à l’accueil" width="162" height="48"/>
+                        </a>
                         <p>La beauté et le soin, choisis pour votre quotidien.</p>
                     </div>
-                    <div class="alyaskin-footer__links">
+                    <nav class="alya-footer__links" aria-label="Pied de page">
                         <h2>Explorer</h2>
                         <a href="/">Accueil</a>
                         <a href="/shop">Boutique</a>
-                        <a href="/guide-routine">Guide de choix</a>
+                        <a href="/guide-routine">Guide de routine</a>
+                        <a href="/guide-routine-premium">Analyse premium</a>
                         <a href="/contactus">Contactez-nous</a>
-                    </div>
-                    <div class="alyaskin-footer__contact">
+                    </nav>
+                    <div class="alya-footer__contact">
                         <h2>Une question ?</h2>
                         <p>Notre équipe est à votre écoute.</p>
-                        <p t-if="alya_company_contact.city" t-field="alya_company_contact.city"/>
+                        <p t-if="alya_company_contact.city"><t t-out="alya_company_contact.city"/>, Maroc</p>
                         <a t-if="alya_company_contact.phone"
-                           t-att-href="'tel:' + alya_company_contact.phone.replace(' ', '')"
-                           t-field="alya_company_contact.phone"/>
+                           t-att-href="'tel:' + alya_company_contact.phone.replace(' ', '')">
+                            <span class="alya-icon alya-icon--call" aria-hidden="true"/><span t-out="alya_company_contact.phone"/>
+                        </a>
                         <a t-if="alya_company_contact.email"
-                           t-att-href="'mailto:' + alya_company_contact.email"
-                           t-field="alya_company_contact.email"/>
-                        <a href="/contactus" class="alya-footer-link">Nous contacter <span aria-hidden="true">→</span></a>
+                           t-att-href="'mailto:' + alya_company_contact.email">
+                            <span class="alya-icon alya-icon--mail" aria-hidden="true"/><span t-out="alya_company_contact.email"/>
+                        </a>
                     </div>
                 </div>
-                <div class="container alyaskin-footer__bottom">
+                <div class="container alya-footer__bottom">
                     <span>© 2026 Alya Skin · El Jadida, Maroc</span>
                     <a href="/shop">Découvrir la boutique</a>
                 </div>
             </footer>
+            <!-- Barre d'onglets mobile -->
+            <t t-set="alya_path" t-value="request.httprequest.path"/>
+            <t t-set="alya_cart_qty" t-value="request.session.get('website_sale_cart_quantity', 0) or 0"/>
+            <t t-set="alya_in_cart" t-value="alya_path.startswith(('/shop/cart', '/shop/checkout', '/shop/payment', '/shop/address', '/shop/confirm'))"/>
+            <nav t-if="not no_footer" class="alya-tabbar" aria-label="Navigation mobile">
+                <a href="/" t-attf-class="alya-tabbar__item #{'is-active' if alya_path == '/' else ''}"
+                   t-att-aria-current="'page' if alya_path == '/' else None">
+                    <span class="alya-icon alya-icon--spa" aria-hidden="true"/>Accueil
+                </a>
+                <a href="/shop" t-attf-class="alya-tabbar__item #{'is-active' if alya_path.startswith('/shop') and not alya_in_cart else ''}">
+                    <span class="alya-icon alya-icon--storefront" aria-hidden="true"/>Vitrine
+                </a>
+                <a href="/guide-routine" t-attf-class="alya-tabbar__item #{'is-active' if alya_path.startswith('/guide-routine') else ''}">
+                    <span class="alya-icon alya-icon--psychology_alt" aria-hidden="true"/>Diagnostic
+                </a>
+                <a href="/shop/cart" t-attf-class="alya-tabbar__item #{'is-active' if alya_in_cart else ''}">
+                    <span class="alya-icon alya-icon--shopping_bag" aria-hidden="true"/>Panier
+                    <span t-attf-class="my_cart_quantity alya-tabbar__count #{'' if alya_cart_qty else 'd-none'}"
+                          t-out="alya_cart_qty"/>
+                </a>
+            </nav>
         </xpath>
         <xpath expr="//div[hasclass('o_footer_copyright')]" position="replace"/>
     </template>

@@ -4,21 +4,23 @@
               inherit_id="website_sale.product"
               name="Alya Skin - Prévenir du retour en stock">
         <xpath expr="//div[@id='o_wsale_product_details_content']" position="after">
-            <section class="container my-3"
+            <section class="container my-4"
                      id="alyaskin_stock_notify"
                      t-if="product_variant and product_variant.sudo().is_storable and product_variant.sudo().free_qty &lt;= 0">
-                <div class="card border-secondary">
-                    <div class="card-body">
-                        <h5 class="card-title">Prévenez-moi du retour en stock</h5>
-                        <p class="card-text">Laissez votre adresse e-mail pour recevoir un message lorsque ce produit sera disponible.</p>
-                        <form action="/shop/stock-notify" method="post" class="d-flex gap-2 flex-wrap">
+                <div class="alya-notify">
+                    <div>
+                        <h2>Prévenez-moi du retour en stock</h2>
+                        <p>Laissez votre adresse e-mail pour recevoir un message lorsque ce produit sera disponible.</p>
+                        <form action="/shop/stock-notify" method="post" class="alya-notify__form">
                             <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                             <input type="hidden" name="product_tmpl_id" t-att-value="product.id"/>
                             <label class="visually-hidden" for="alyaskin_stock_notify_email">Adresse e-mail</label>
                             <input id="alyaskin_stock_notify_email" type="email" name="email"
                                    class="form-control" required="required" maxlength="254"
-                                   placeholder="nom@exemple.ma"/>
-                            <button type="submit" class="btn btn-primary">Me prévenir</button>
+                                   autocomplete="email" placeholder="nom@exemple.ma"/>
+                            <button type="submit" class="alya-button">
+                                <span class="alya-icon alya-icon--notifications" aria-hidden="true"/> Me prévenir
+                            </button>
                         </form>
                         <t t-set="notify_status" t-value="request.httprequest.args.get('stock_notify')"/>
                         <p t-if="notify_status == 'success'" class="alert alert-success mt-3 mb-0" role="status">

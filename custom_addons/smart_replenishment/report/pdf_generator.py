@@ -22,10 +22,10 @@ def build_replenishment_pdf(product):
     styles = getSampleStyleSheet()
     styles.add(ParagraphStyle(
         name="AlyaTitle", parent=styles["Title"], alignment=TA_CENTER,
-        textColor=colors.HexColor("#755b96"), spaceAfter=5 * mm,
+        textColor=colors.HexColor("#6B4560"), spaceAfter=5 * mm,
     ))
     styles.add(ParagraphStyle(
-        name="AlyaNote", parent=styles["BodyText"], textColor=colors.HexColor("#555555"),
+        name="AlyaNote", parent=styles["BodyText"], textColor=colors.HexColor("#6B5A63"),
         fontSize=8, leading=11,
     ))
     company = product.company_id or product.env.company
@@ -53,9 +53,9 @@ def build_replenishment_pdf(product):
         colWidths=[54 * mm, 112 * mm], hAlign="LEFT",
     )
     table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#f1edf6")),
-        ("TEXTCOLOR", (0, 0), (0, -1), colors.HexColor("#332744")),
-        ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#d8d2df")),
+        ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#F8EEEB")),
+        ("TEXTCOLOR", (0, 0), (0, -1), colors.HexColor("#2E2229")),
+        ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#E6D5D3")),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 8),
         ("RIGHTPADDING", (0, 0), (-1, -1), 8),
@@ -75,7 +75,7 @@ def build_replenishment_pdf(product):
     def footer(canvas, doc):
         canvas.saveState()
         canvas.setFont("Helvetica", 8)
-        canvas.setFillColor(colors.HexColor("#777777"))
+        canvas.setFillColor(colors.HexColor("#6B5A63"))
         canvas.drawString(20 * mm, 12 * mm, f"{company.name} - {product.default_code or product.id}")
         canvas.drawRightString(190 * mm, 12 * mm, f"Page {doc.page}")
         canvas.restoreState()

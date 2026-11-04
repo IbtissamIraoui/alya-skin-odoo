@@ -1,0 +1,17 @@
+// Badges Normal / Attention / Critique aux couleurs Alya Skin.
+// Interface native conservée : seule la pastille du niveau est restylée.
+
+$-alya-success: #6F8F72;
+$-alya-warning: #C98B4B;
+$-alya-error: #B5485D;
+
+:is(.o_field_widget[name="sr_alert_level"], td[name="sr_alert_level"]) .badge {
+    padding: .3em .8em;
+    font-weight: 600;
+    letter-spacing: .02em;
+
+    // Fond clair + texte foncé : contraste AA
+    &.text-bg-success { background-color: rgba($-alya-success, .16); color: #4F6B52; }
+    &.text-bg-warning { background-color: rgba($-alya-warning, .2); color: #8A5A26; }
+    &.text-bg-danger { background-color: $-alya-error; color: #fff; }
+}

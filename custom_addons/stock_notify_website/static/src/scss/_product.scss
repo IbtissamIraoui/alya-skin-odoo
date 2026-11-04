@@ -1,0 +1,61 @@
+// Fiche produit (pas de maquette : tokens et composants appliqués à la page native).
+
+#wrapwrap #product_detail {
+    h1 {
+        font-size: 2rem;
+        font-weight: 500;
+
+        @include alya-desktop { font-size: 2.6rem; }
+    }
+
+    .product_price .oe_price,
+    .product_price .oe_currency_value {
+        color: $alya-plum;
+        font-weight: 700;
+    }
+
+    #o-carousel-product,
+    .o_wsale_product_images {
+        overflow: hidden;
+        border-radius: $alya-radius-xl;
+        background: $alya-surface;
+    }
+
+    #add_to_cart,
+    .o_we_buy_now {
+        min-height: 3rem;
+        padding-inline: 1.75rem;
+    }
+
+    .css_quantity {
+        overflow: hidden;
+        border: 1px solid $alya-border-strong;
+        border-radius: $alya-radius-pill;
+    }
+}
+
+// Encart « Prévenez-moi du retour en stock »
+.alya-notify {
+    padding: 1.25rem;
+    border: 1px solid $alya-border;
+    border-radius: $alya-radius-lg;
+    background: $alya-rose-tint;
+
+    @include alya-desktop { padding: 1.75rem 2rem; }
+
+    h2 { @include alya-heading(1.3rem); margin: 0 0 .35rem; }
+
+    p { color: $alya-text-muted; }
+
+    &__form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+
+        .form-control {
+            flex: 1 1 14rem;
+            min-height: 3rem;
+            border-radius: $alya-radius-pill;
+        }
+    }
+}

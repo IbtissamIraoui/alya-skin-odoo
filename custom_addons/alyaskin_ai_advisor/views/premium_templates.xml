@@ -6,6 +6,18 @@
         </xpath>
     </template>
 
+    <!-- Étapes du parcours premium : alya_step = 1, 2 ou 3 -->
+    <template id="alya_ai_steps" name="Alya — étapes de l’analyse">
+        <ol class="alya-ai-steps" aria-label="Étapes de l’analyse">
+            <li t-foreach="[(1, 'Régler 50 DH'), (2, 'Photo'), (3, 'Bilan')]" t-as="step"
+                t-attf-class="alya-ai-steps__item #{'is-done' if step[0] &lt; alya_step else ''} #{'is-current' if step[0] == alya_step else ''}"
+                t-att-aria-current="'step' if step[0] == alya_step else None">
+                <span class="alya-ai-steps__dot" t-out="step[0]"/>
+                <span t-out="step[1]"/>
+            </li>
+        </ol>
+    </template>
+
     <template id="purchase_page" name="Alya — service d’analyse premium">
         <t t-call="website.layout">
             <main id="wrap" class="alyaskin-guide alya-ai-page">
@@ -16,6 +28,7 @@
                     <span class="alya-guide-badge">50 DH · accès valable 7 jours · une analyse</span>
                 </div></section>
                 <section class="container alya-guide-content">
+                    <t t-call="alyaskin_ai_advisor.alya_ai_steps"><t t-set="alya_step" t-value="1"/></t>
                     <div class="alya-guide-form-card">
                         <h2>Votre achat inclut</h2>
                         <ul>
@@ -47,6 +60,7 @@
                     <p>Accès lié à une commande payée. Il expire le <span t-field="entitlement.expires_at"/>.</p>
                 </div></section>
                 <section class="container alya-guide-content">
+                    <t t-call="alyaskin_ai_advisor.alya_ai_steps"><t t-set="alya_step" t-value="3 if analysis else 2"/></t>
                     <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
                     <div t-if="quality_error" class="alert alert-warning" role="alert"><span t-out="quality_error"/> Votre analyse payée reste disponible : reprenez la photo.</div>
                     <div t-if="not analysis" class="alya-guide-form-card">
@@ -55,7 +69,10 @@
                         <div class="alya-camera-box" data-alya-paid-camera="true">
                             <button type="button" class="btn alya-button" data-alya-camera-open="true">Ouvrir la caméra</button>
                             <div class="alya-camera-live d-none" data-alya-camera-live="true">
-                                <video data-alya-video="true" autoplay="autoplay" muted="muted" playsinline="playsinline" aria-label="Aperçu de la caméra"/>
+                                <div class="alya-camera-frame">
+                                    <video data-alya-video="true" autoplay="autoplay" muted="muted" playsinline="playsinline" aria-label="Aperçu de la caméra"/>
+                                    <span class="alya-camera-frame__oval" aria-hidden="true"/>
+                                </div>
                                 <div class="d-flex gap-2 mt-2">
                                     <button type="button" class="btn alya-button" data-alya-capture="true">Prendre la photo</button>
                                 </div>
@@ -77,12 +94,25 @@
                         <div class="alya-guide-form-card">
                             <p class="alya-eyebrow">OBSERVATIONS COSMÉTIQUES · À CONFIRMER</p>
                             <p t-if="request.env['ir.config_parameter'].sudo().get_param('alyaskin_ai.provider', 'mock') == 'mock'" class="alert alert-warning">Résultat Mock de démonstration : aucune IA de vision n’a analysé cette photo.</p>
-                            <p>Type de peau estimé : <strong t-out="labels['profiles'].get(analysis['skin_type_estimate'], analysis['skin_type_estimate'])"/> · confiance indicative <span t-out="int(analysis['confidence'] * 100)"/> %.</p>
+                            <t t-set="alya_confidence" t-value="int(analysis['confidence'] * 100)"/>
+                            <div class="alya-ai-summary">
+                                <p class="mb-0">Type de peau estimé : <strong t-out="labels['profiles'].get(analysis['skin_type_estimate'], analysis['skin_type_estimate'])"/></p>
+                                <div class="alya-gauge">
+                                    <div class="alya-gauge__label">
+                                        <span>Confiance indicative</span>
+                                        <strong><t t-out="alya_confidence"/> %</strong>
+                                    </div>
+                                    <div class="alya-gauge__track" role="meter" aria-label="Confiance indicative"
+                                         aria-valuemin="0" aria-valuemax="100" t-att-aria-valuenow="alya_confidence">
+                                        <span t-attf-style="width: #{alya_confidence}%"/>
+                                    </div>
+                                </div>
+                            </div>
                             <h2>Observations visuelles</h2>
                             <ul><li t-foreach="analysis['observations']" t-as="observation"><strong t-out="zone_labels.get(observation['zone'], observation['zone'])"/> — <span t-out="observation['description']"/></li></ul>
                             <p t-if="not analysis['observations']">Aucune observation ne peut être formulée à partir de cette photo.</p>
                             <h3>Préoccupations visuelles estimées</h3>
-                            <ul><li t-foreach="analysis['concerns']" t-as="concern" t-out="labels['concerns'].get(concern, concern)"/></ul>
+                            <ul class="alya-chips"><li t-foreach="analysis['concerns']" t-as="concern" class="alya-badge alya-badge--rose" t-out="labels['concerns'].get(concern, concern)"/></ul>
                             <div t-if="analysis['red_flags']" class="alert alert-warning" role="alert">
                                 <strong>Consultez un dermatologue.</strong>
                                 <ul><li t-foreach="analysis['red_flags']" t-as="flag" t-out="safe_red_flags[flag]"/></ul>

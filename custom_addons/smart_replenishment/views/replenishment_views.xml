@@ -22,7 +22,7 @@
                             <field name="sr_alert_threshold"/>
                             <field name="sr_stock_coverage_days"/>
                             <field name="sr_suggested_qty"/>
-                            <field name="sr_alert_level" widget="badge"/>
+                            <field name="sr_alert_level" widget="badge" decoration-success="sr_alert_level == 'normal'" decoration-warning="sr_alert_level == 'attention'" decoration-danger="sr_alert_level == 'critical'"/>
                             <field name="sr_last_recomputed"/>
                         </group>
                     </group>
@@ -49,7 +49,7 @@
                 <field name="sr_stock_coverage_days"/>
                 <field name="sr_suggested_qty"/>
                 <field name="sr_best_supplier_id"/>
-                <field name="sr_alert_level" widget="badge"/>
+                <field name="sr_alert_level" widget="badge" decoration-success="sr_alert_level == 'normal'" decoration-warning="sr_alert_level == 'attention'" decoration-danger="sr_alert_level == 'critical'"/>
                 <field name="sr_last_recomputed" optional="hide"/>
             </list>
         </field>

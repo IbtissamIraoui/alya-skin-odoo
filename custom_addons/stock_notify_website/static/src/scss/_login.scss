@@ -1,0 +1,33 @@
+// Connexion, inscription, mot de passe oublié.
+
+.oe_website_login_container {
+    padding-block: 2.5rem $alya-section-mobile;
+
+    @include alya-desktop { padding-block: 4rem $alya-section; }
+
+    :is(.oe_login_form, .oe_signup_form, .oe_reset_password_form) {
+        max-width: 26rem;
+        padding: 1.75rem 1.5rem;
+        border: 1px solid $alya-border;
+        border-radius: $alya-radius-xl;
+        background: #fff;
+        box-shadow: $alya-shadow;
+
+        @include alya-desktop { padding: 2.5rem; }
+
+        .form-control { min-height: 3rem; }
+        .btn-primary { width: 100%; min-height: 3rem; }
+        label { font-weight: 500; }
+    }
+}
+
+.alya-login-brand {
+    margin: 0 auto 1.5rem;
+    text-align: center;
+
+    img { width: auto; height: 3.5rem; margin-bottom: 1rem; }
+
+    h1 { @include alya-heading(1.75rem); margin: 0 0 .35rem; }
+
+    p { margin: 0; color: $alya-text-muted; }
+}
