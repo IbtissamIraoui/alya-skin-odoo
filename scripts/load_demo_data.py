@@ -5,11 +5,13 @@ Run only with Odoo shell connected to alya_skin_dev. It never touches tp_odoo.
 
 import csv
 import base64
+import os
 from pathlib import Path
 
 from odoo import _
 
-ROOT = Path("/Users/safaaouard/Desktop/alya-skin-odoo")
+# Racine du projet : ALYA_PROJECT_ROOT, sinon le dossier courant (lancer depuis la racine du dépôt).
+ROOT = Path(os.environ.get("ALYA_PROJECT_ROOT") or Path.cwd())
 DATA = ROOT / "data" / "demo"
 XMLID_MODULE = "alyaskin_demo"
 

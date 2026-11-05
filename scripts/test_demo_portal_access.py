@@ -2,10 +2,12 @@
 
 import json
 from http.cookiejar import CookieJar
+import os
 from pathlib import Path
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 
-ROOT = Path("/Users/safaaouard/Desktop/alya-skin-odoo")
+# Racine du projet : ALYA_PROJECT_ROOT, sinon le dossier courant (lancer depuis la racine du dépôt).
+ROOT = Path(os.environ.get("ALYA_PROJECT_ROOT") or Path.cwd())
 credentials = json.loads((ROOT / "data/demo/DEMO_CREDENTIALS.txt").read_text())
 login = "checkout.web@example.invalid"
 opener = build_opener(HTTPCookieProcessor(CookieJar()))

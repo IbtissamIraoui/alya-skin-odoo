@@ -1,0 +1,16 @@
+; Configuration Odoo d'exemple pour Alya Skin.
+; Copiez ce fichier en C:\odoo19\odoo-alya.conf, puis adaptez les chemins et le mot de passe.
+; Le vrai fichier .conf n'est jamais versionné (.gitignore) : il contient un mot de passe.
+[options]
+addons_path = C:\odoo19\odoo\odoo\addons,C:\Users\VOTRE_NOM\Desktop\alya-skin-odoo\custom_addons
+data_dir = C:\Users\VOTRE_NOM\Desktop\alya-skin-odoo\data\odoo-runtime
+db_host = 127.0.0.1
+db_port = 5432
+db_user = odoo
+db_password = MOT_DE_PASSE_DU_ROLE_ODOO
+db_name = alya_skin_dev
+dbfilter = ^alya_skin_dev$
+http_interface = 127.0.0.1
+http_port = 8075
+workers = 0
+max_cron_threads = 0

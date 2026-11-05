@@ -97,7 +97,8 @@ for reference, customer_xmlid, product_code, qty in demo_lines:
 abc_reference = "DEMO-ALYA-ABC"
 if not env["sale.order"].search([("client_order_ref", "=", abc_reference)], limit=1):
     customer = env.ref("alyaskin_demo.customer_b2c_03")
-    low_stock_codes = set(fallbacks)
+    # Les stocks d'alerte sont les produits à seuil manuel (replenishment_settings.csv).
+    low_stock_codes = set(products.filtered(lambda p: p.sr_manual_threshold > 0).mapped("default_code"))
     abc_products = products.filtered(lambda p: p.default_code not in low_stock_codes)
     order = env["sale.order"].create({
         "partner_id": customer.id,

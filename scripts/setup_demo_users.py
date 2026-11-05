@@ -2,11 +2,13 @@
 
 import json
 import secrets
+import os
 from pathlib import Path
 
 from odoo import Command
 
-ROOT = Path("/Users/safaaouard/Desktop/alya-skin-odoo")
+# Racine du projet : ALYA_PROJECT_ROOT, sinon le dossier courant (lancer depuis la racine du dépôt).
+ROOT = Path(os.environ.get("ALYA_PROJECT_ROOT") or Path.cwd())
 CREDENTIALS = ROOT / "data" / "demo" / "DEMO_CREDENTIALS.txt"
 if env.company.name != "Alya Skin":
     raise RuntimeError("Refus de créer les comptes hors de la base Alya Skin.")
