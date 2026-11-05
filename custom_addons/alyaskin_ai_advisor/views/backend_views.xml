@@ -19,6 +19,11 @@
         <field name="model">alyaskin.skin.analysis</field>
         <field name="arch" type="xml">
             <form create="false" edit="false">
+                <header>
+                    <button name="action_reset_attempts" type="object" string="Rouvrir les essais d’analyse"
+                            invisible="state != 'paid' or attempt_count == 0" groups="sales_team.group_sale_manager"
+                            help="À utiliser quand une cliente a épuisé ses essais à cause d’une panne : elle repart avec 3 essais, sans nouveau paiement."/>
+                </header>
                 <sheet>
                     <group>
                         <field name="name"/>
@@ -26,6 +31,8 @@
                         <field name="partner_id"/>
                         <field name="state"/>
                         <field name="analyses_used"/>
+                        <field name="attempt_count" string="Appels au fournisseur IA"/>
+                        <field name="last_attempt_at" string="Dernier appel"/>
                         <field name="expires_at"/>
                     </group>
                 </sheet>

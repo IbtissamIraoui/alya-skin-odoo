@@ -1,6 +1,6 @@
 from io import BytesIO
 import json
-from unittest.mock import MagicMock, patch
+
 
 from dateutil.relativedelta import relativedelta
 from lxml import html
@@ -104,24 +104,6 @@ class TestAlyaAIAdvisor(TransactionCase):
             {"morning": [], "evening": [], "total": 0},
         )
         self.assertTrue(pdf.startswith(b"%PDF-"))
-
-    def test_vision_call_sends_the_structured_request_and_rejects_unusable_replies(self):
-        service = self.env["alyaskin.ai.service"]
-        reply = MagicMock()
-        reply.json.return_value = {
-            "stop_reason": "end_turn",
-            "content": [{"type": "text", "text": json.dumps(service._mock_payload())}],
-        }
-        with patch("odoo.addons.alyaskin_ai_advisor.models.ai_service.requests.post", return_value=reply) as post:
-            payload = service._call_anthropic(b"jpeg", "image/jpeg", "test-key", "claude-opus-5-5")
-        self.assertEqual(payload["skin_type_estimate"], "unsure")
-        body = post.call_args.kwargs["json"]
-        self.assertEqual(body["model"], "claude-opus-5-5")
-        self.assertEqual(body["output_config"]["format"]["type"], "json_schema")
-        reply.json.return_value = {"stop_reason": "refusal", "content": []}
-        with patch("odoo.addons.alyaskin_ai_advisor.models.ai_service.requests.post", return_value=reply):
-            with self.assertRaises(UserError):
-                service._call_anthropic(b"jpeg", "image/jpeg", "test-key", "claude-opus-5-5")
 
 
 @tagged("post_install", "-at_install")

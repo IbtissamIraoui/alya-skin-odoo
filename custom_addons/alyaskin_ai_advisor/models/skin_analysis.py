@@ -82,6 +82,10 @@ class AlyaSkinAnalysis(models.Model):
             return self.state == "paid" and self.analyses_used < self.analyses_allowed
         return self.state in ("paid", "analyzed")
 
+    def action_reset_attempts(self):
+        # Après une panne du fournisseur : la cliente retrouve ses essais, l'analyse payée reste due.
+        self.filtered(lambda analysis: analysis.state == "paid").sudo().write({"attempt_count": 0})
+
     def _erase_personal_data(self):
         self.sudo().write({
             "state": "deleted",

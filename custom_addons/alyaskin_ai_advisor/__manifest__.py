@@ -1,7 +1,7 @@
 {
     "name": "Alya — Analyse premium et conseiller de peau",
     "summary": "Analyse photo consentie, achat à 50 DH, routine catalogue et recherche de dermatologues",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Website/eCommerce",
     "author": "Alya Skin — projet universitaire",
     "license": "LGPL-3",

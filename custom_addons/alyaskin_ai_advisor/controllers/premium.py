@@ -4,6 +4,7 @@ import time
 from odoo import fields, http
 from odoo.exceptions import UserError, ValidationError
 from odoo.http import request
+from odoo.tools import format_amount
 
 from odoo.addons.stock_notify_website.controllers.routine_guide import AlyaRoutineGuideController
 from odoo.addons.website_sale.controllers.main import WebsiteSale
@@ -11,6 +12,9 @@ from odoo.addons.alyaskin_ai_advisor.models.ai_service import (
     AGE_RANGES, CURRENT_ROUTINES, REFINE_QUESTIONS, SAFE_RED_FLAGS, ZONE_LABELS,
 )
 from odoo.addons.alyaskin_ai_advisor.models.dermatologist_service import MOROCCO_REGIONS
+
+# Appels au fournisseur IA autorisés par commande (les refus locaux de photo ne comptent pas).
+MAX_PROVIDER_CALLS = 3
 
 
 class AlyaPremiumController(AlyaRoutineGuideController):
@@ -23,6 +27,7 @@ class AlyaPremiumController(AlyaRoutineGuideController):
             "error": error,
             "service": request.env.ref("alyaskin_ai_advisor.analysis_service_product").sudo(),
             "provider": request.env["ir.config_parameter"].sudo().get_param("alyaskin_ai.provider", "mock"),
+            "ai": request.env["alyaskin.ai.service"].sudo().ai_status(),
         })
 
     def _pending_entitlement(self):
@@ -37,7 +42,9 @@ class AlyaPremiumController(AlyaRoutineGuideController):
 
     @http.route("/alya/conditions", type="http", auth="public", website=True, sitemap=True)
     def conditions(self, **kwargs):
-        return request.render("alyaskin_ai_advisor.conditions_page", {})
+        return request.render("alyaskin_ai_advisor.conditions_page", {
+            "ai": request.env["alyaskin.ai.service"].sudo().ai_status(),
+        })
 
     @http.route(
         "/alya/skin-analysis/checkout", type="http", auth="public", website=True,
@@ -51,6 +58,9 @@ class AlyaPremiumController(AlyaRoutineGuideController):
         pending = self._pending_entitlement()
         if pending:
             return request.redirect("/guide-routine-premium/analyse/%s" % pending.access_token)
+        status = request.env["alyaskin.ai.service"].sudo().ai_status()
+        if not status["sellable"]:
+            return self._render_purchase_page(status["reason"])
         service = request.env.ref("alyaskin_ai_advisor.analysis_service_product").sudo()
         order = request.cart or request.website._create_cart()
         variant = service.product_variant_id
@@ -96,10 +106,25 @@ class AlyaPremiumController(AlyaRoutineGuideController):
                     if not photo or not photo.filename:
                         error = "Prenez une photo ou importez un fichier JPEG, PNG ou WebP."
                     else:
+                        ai_service = request.env["alyaskin.ai.service"].sudo()
                         try:
                             raw = photo.read(4 * 1024 * 1024 + 1)
-                            image_bytes, mimetype = request.env["alyaskin.ai.service"].sudo().prepare_photo(raw)
-                            payload = request.env["alyaskin.ai.service"].sudo().analyze_photo(image_bytes, mimetype)
+                            image_bytes, mimetype = ai_service.prepare_photo(raw)
+                            ai_service.ensure_provider_ready(entitlement.sale_order_id.name)
+                            if entitlement.attempt_count >= MAX_PROVIDER_CALLS:
+                                raise UserError(
+                                    "Les %s essais d’analyse de cette commande sont utilisés. Écrivez à alyaskin@gmail.com "
+                                    "avec le numéro %s : l’équipe rouvrira votre accès."
+                                    % (MAX_PROVIDER_CALLS, entitlement.sale_order_id.name)
+                                )
+                            if not ai_service.check_hourly_cap(self._caller_keys()):
+                                raise UserError("Trop d’analyses ont été demandées depuis cette connexion. Réessayez dans une heure.")
+                            # Chaque appel au fournisseur compte, qu'il réussisse ou non.
+                            entitlement.write({
+                                "attempt_count": entitlement.attempt_count + 1,
+                                "last_attempt_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+                            })
+                            payload = ai_service.analyze_photo(image_bytes, mimetype, reference=entitlement.sale_order_id.name)
                             if not payload["photo_quality"]["ok"]:
                                 quality_error = self._quality_message(payload["photo_quality"]["issues"])
                             else:
@@ -109,8 +134,6 @@ class AlyaPremiumController(AlyaRoutineGuideController):
                                     "state": "analyzed",
                                     "analyses_used": 1,
                                     "analysis_json": json.dumps(payload, ensure_ascii=False),
-                                    "last_attempt_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-                                    "attempt_count": entitlement.attempt_count + 1,
                                 })
                                 return request.redirect("/guide-routine-premium/analyse/%s" % token)
                         except (UserError, ValidationError) as exc:
@@ -195,6 +218,8 @@ class AlyaPremiumController(AlyaRoutineGuideController):
             "summary": self._summary(answers, labels),
             "skin_type": labels["profiles"].get(analysis["skin_type_estimate"]),
             "zones": ZONE_LABELS,
+            "money": self._money,
+            "meta": self._analysis_meta(analysis),
         }
         content = build_analysis_pdf(
             analysis, answers, routine,
@@ -262,7 +287,27 @@ class AlyaPremiumController(AlyaRoutineGuideController):
             "csrf_token": request.csrf_token(),
             "refine": entitlement.state == "analyzed" and not routine,
             "provider": request.env["ir.config_parameter"].sudo().get_param("alyaskin_ai.provider", "mock"),
+            "ai": request.env["alyaskin.ai.service"].sudo().ai_status(),
+            "analysis_meta": self._analysis_meta(analysis) if analysis else {},
+            "money": self._money,
         })
+
+    @staticmethod
+    def _analysis_meta(analysis):
+        """Fournisseur réellement utilisé ; les bilans antérieurs sans « _meta » viennent du mode Mock."""
+        return analysis.get("_meta") or {"provider": "mock", "label": "Démo locale", "mode": "mock", "model": "", "date": ""}
+
+    @staticmethod
+    def _money(amount):
+        # Format monétaire Odoo de la devise du site, par exemple « 89,00 DH ».
+        return format_amount(request.env, amount or 0.0, request.website.currency_id)
+
+    @staticmethod
+    def _caller_keys():
+        keys = ["ip:%s" % request.httprequest.remote_addr]
+        if not request.env.user._is_public():
+            keys.append("user:%s" % request.env.user.id)
+        return keys
 
     @staticmethod
     def _labels():

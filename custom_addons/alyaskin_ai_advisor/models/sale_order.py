@@ -27,3 +27,7 @@ class SaleOrder(models.Model):
             raise ValidationError(_(
                 "Acceptez les conditions depuis la page du guide premium avant de payer l’analyse Alya."
             ))
+        if service_lines:
+            status = self.env["alyaskin.ai.service"].sudo().ai_status()
+            if not status["sellable"]:
+                raise ValidationError(status["reason"])

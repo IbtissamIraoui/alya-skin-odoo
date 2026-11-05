@@ -11,5 +11,5 @@ def post_init_hook(env):
     env.ref("sale.send_pending_emails_cron").sudo().active = True
     if not params.get_param("alyaskin_ai.provider"):
         params.set_param("alyaskin_ai.provider", "mock")
-    if not params.get_param("alyaskin_ai.model"):
-        params.set_param("alyaskin_ai.model", "claude-opus-5-5")
+    if not params.get_param("alyaskin_ai.tier"):
+        params.set_param("alyaskin_ai.tier", "free")

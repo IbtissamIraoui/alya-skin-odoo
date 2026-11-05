@@ -18,6 +18,12 @@
         </ol>
     </template>
 
+    <!-- Bandeau de transparence : alya_mode = mock | free | paid -->
+    <template id="alya_ai_banner" name="Alya — bandeau du mode d’analyse">
+        <p t-if="alya_mode == 'mock'" class="alert alert-warning alya-ai-banner" role="note"><strong>Démo : résultat fictif, aucune IA n’analyse votre photo.</strong></p>
+        <p t-elif="alya_mode == 'free'" class="alert alert-warning alya-ai-banner" role="note"><strong>Démo : analyse par un service d’IA gratuit, n’envoyez pas de vraies photos de clientes.</strong></p>
+    </template>
+
     <template id="purchase_page" name="Alya — service d’analyse premium">
         <t t-call="website.layout">
             <main id="wrap" class="alyaskin-guide alya-ai-page">
@@ -37,13 +43,14 @@
                             <li>Un rapport consultable en ligne et en PDF, avec l’ajout de la routine au panier</li>
                             <li>Une recherche de dermatologues par ville ou géolocalisation</li>
                         </ul>
-                        <p t-if="provider == 'mock'" class="alert alert-info">Mode <strong>Mock</strong> : résultat de démonstration local. Pour activer l’analyse par image, l’administrateur doit configurer Anthropic dans Paramètres → Conseiller IA Alya.</p>
+                        <t t-call="alyaskin_ai_advisor.alya_ai_banner"><t t-set="alya_mode" t-value="ai['mode']"/></t>
+                        <p t-if="not ai['sellable'] and not error" class="alert alert-info" role="status" t-out="ai['reason']"/>
                         <p class="alert alert-warning">L’analyse est indicative : elle ne constitue pas un diagnostic médical et ne remplace pas un dermatologue.</p>
                         <p t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
                         <form action="/alya/skin-analysis/checkout" method="post">
                             <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                             <label class="d-flex align-items-start gap-2 mb-3"><input type="checkbox" name="accept_terms" value="1" required="required"/><span>J’accepte les <a href="/alya/conditions" target="_blank">conditions d’utilisation et la politique de confidentialité</a>.</span></label>
-                            <button class="btn alya-button" type="submit">Obtenir mon analyse (50 DH) →</button>
+                            <button class="btn alya-button" type="submit" t-att-disabled="None if ai['sellable'] else 'disabled'">Obtenir mon analyse (50 DH) →</button>
                         </form>
                     </div>
                 </section>
@@ -62,10 +69,11 @@
                 <section class="container alya-guide-content">
                     <t t-call="alyaskin_ai_advisor.alya_ai_steps"><t t-set="alya_step" t-value="3 if analysis else 2"/></t>
                     <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
-                    <div t-if="quality_error" class="alert alert-warning" role="alert"><span t-out="quality_error"/> Votre analyse payée reste disponible : reprenez la photo.</div>
+                    <div t-if="quality_error" class="alert alert-warning" role="alert"><span t-out="quality_error"/> Votre analyse payée reste valable 7 jours, sans nouveau paiement.</div>
                     <div t-if="not analysis" class="alya-guide-form-card">
                         <h2>Étape 1 — prenez ou importez une photo</h2>
-                        <p>Placez le visage de face, sans filtre, dans une lumière douce. La photo est envoyée au service configuré après votre consentement et n’est pas conservée par Alya. Le résultat est une estimation cosmétique, pas un diagnostic médical.</p>
+                        <t t-call="alyaskin_ai_advisor.alya_ai_banner"><t t-set="alya_mode" t-value="ai['mode']"/></t>
+                        <p>Placez le visage de face, sans filtre, dans une lumière douce. Le résultat est une estimation cosmétique, pas un diagnostic médical.</p>
                         <div class="alya-camera-box" data-alya-paid-camera="true">
                             <button type="button" class="btn alya-button" data-alya-camera-open="true">Ouvrir la caméra</button>
                             <div class="alya-camera-live d-none" data-alya-camera-live="true">
@@ -86,14 +94,18 @@
                             <label for="alya_analysis_photo">Ou importer JPEG, PNG ou WebP (4 Mo max.)</label>
                             <input id="alya_analysis_photo" name="photo" type="file" class="form-control" accept="image/jpeg,image/png,image/webp" required="required" data-alya-photo-file="true"/>
                             <label class="d-flex align-items-start gap-2"><input type="checkbox" name="face_visible" value="1" required="required"/>Mon visage est entièrement visible, de face, net et sans filtre.</label>
-                            <label class="d-flex align-items-start gap-2"><input type="checkbox" name="photo_consent" value="1" required="required"/>J’accepte que ma photo soit envoyée au fournisseur IA indiqué par Alya pour cette analyse. Elle est traitée en mémoire et n’est pas enregistrée dans Odoo.</label>
+                            <label class="d-flex align-items-start gap-2"><input type="checkbox" name="photo_consent" value="1" required="required"/>
+                                <span t-if="ai['code'] == 'mock'">J’accepte que ma photo soit vérifiée pour cette analyse de démonstration. Elle n’est envoyée à aucun prestataire et n’est pas enregistrée.</span>
+                                <span t-else="">J’accepte que ma photo soit envoyée à <strong t-out="ai['third_party']"/>, prestataire d’intelligence artificielle tiers, uniquement pour réaliser cette analyse. Alya Skin ne l’enregistre pas ; je peux supprimer le résultat à tout moment depuis mon rapport (« Supprimer mes données »).</span>
+                            </label>
                             <button class="btn alya-button" type="submit">Analyser ma photo avec Alya →</button>
                         </form>
                     </div>
                     <section t-if="analysis" class="alya-guide-results" aria-live="polite">
                         <div class="alya-guide-form-card">
                             <p class="alya-eyebrow">OBSERVATIONS COSMÉTIQUES · À CONFIRMER</p>
-                            <p t-if="request.env['ir.config_parameter'].sudo().get_param('alyaskin_ai.provider', 'mock') == 'mock'" class="alert alert-warning">Résultat Mock de démonstration : aucune IA de vision n’a analysé cette photo.</p>
+                            <t t-call="alyaskin_ai_advisor.alya_ai_banner"><t t-set="alya_mode" t-value="analysis_meta['mode']"/></t>
+                            <p t-if="analysis_meta['mode'] != 'mock'" class="form-text">Analyse réalisée par <t t-out="analysis_meta['label']"/><t t-if="analysis_meta.get('date')"> le <t t-out="analysis_meta['date']"/></t>.</p>
                             <t t-set="alya_confidence" t-value="int(analysis['confidence'] * 100)"/>
                             <div class="alya-ai-summary">
                                 <p class="mb-0">Type de peau estimé : <strong t-out="labels['profiles'].get(analysis['skin_type_estimate'], analysis['skin_type_estimate'])"/></p>
@@ -178,7 +190,7 @@
                                                 <div>
                                                     <a t-att-href="item['url']" t-out="item['name']"/>
                                                     <p class="form-text mb-1" t-out="item['description']"/>
-                                                    <p class="mb-1"><strong><t t-out="'%.2f' % item['price']"/> DH</strong> · <span t-if="item['available_qty'] > 0">En stock</span><span t-else="">Rupture de stock</span></p>
+                                                    <p class="mb-1"><strong t-out="money(item['price'])"/> · <span t-if="item['available_qty'] > 0">En stock</span><span t-else="">Rupture de stock</span></p>
                                                     <p class="form-text mb-1"><t t-out="item['inci']"/></p>
                                                     <form t-if="item['available_qty'] > 0" method="post" t-att-action="'/guide-routine-premium/analyse/%s/panier' % token">
                                                         <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
@@ -193,7 +205,7 @@
                             </t>
                             <p t-if="routine.get('metadata_note')" class="form-text" t-out="routine['metadata_note']"/>
                             <ul t-if="routine['conflicts']" class="alert alert-info"><li t-foreach="routine['conflicts']" t-as="conflict" t-out="conflict"/></ul>
-                            <p>Prix total de la routine : <strong t-out="'%.2f' % routine['total']"/> DH hors taxes et livraison · budget indiqué : <span t-out="routine['budget']"/> DH</p>
+                            <p>Prix total de la routine : <strong t-out="money(routine['total'])"/> hors taxes et livraison · budget indiqué : <span t-out="routine['budget']"/> DH</p>
                             <a class="btn btn-outline-secondary" t-att-href="'/guide-routine-premium/analyse/%s/pdf' % token">Télécharger le PDF</a>
                             <form class="d-inline" method="post" t-att-action="'/guide-routine-premium/analyse/%s/panier' % token"><input type="hidden" name="csrf_token" t-att-value="csrf_token"/><button class="btn alya-button" t-if="not routine['blocked_for_safety']" type="submit">Ajouter la routine au panier</button></form>
                             <div t-if="routine.get('advice')">
@@ -247,7 +259,9 @@
                 <h2>Limites de l’analyse</h2>
                 <p>Alya décrit des caractéristiques visibles de la peau à titre indicatif. Ce n’est ni un dispositif médical ni un diagnostic, et ce service ne prescrit aucun médicament. En présence d’une lésion suspecte, d’une douleur, d’un problème persistant ou d’une aggravation, consultez un dermatologue.</p>
                 <h2>Votre photo</h2>
-                <p>La photo n’est traitée qu’après votre consentement. Elle est analysée en mémoire, transmise au fournisseur d’intelligence artificielle configuré par Alya Skin, et n’est pas enregistrée dans Odoo.</p>
+                <p>La photo n’est traitée qu’après votre consentement. Elle est réduite et débarrassée de ses métadonnées (dont la localisation), puis envoyée à un prestataire d’intelligence artificielle tiers, uniquement pour réaliser l’analyse. Alya Skin ne l’enregistre pas.</p>
+                <p t-if="ai['code'] != 'mock'">Prestataire actuel : <strong t-out="ai['third_party']"/>. Il peut traiter la photo hors du Maroc, selon ses propres conditions.</p>
+                <p t-else="">Le service fonctionne actuellement en mode démonstration : aucune photo n’est envoyée à un prestataire.</p>
                 <h2>Vos données</h2>
                 <p>Vos réponses, le résultat de l’analyse et la routine sont conservés pour vous permettre de consulter votre rapport, puis effacés automatiquement 90 jours après la fin de votre accès. Vous pouvez les supprimer à tout moment depuis votre rapport. Votre position n’est utilisée que pour la recherche demandée et n’est pas conservée.</p>
                 <h2>Dermatologues</h2>

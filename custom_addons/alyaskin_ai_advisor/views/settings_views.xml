@@ -8,14 +8,32 @@
             <xpath expr="//form" position="inside">
                 <app string="Conseiller IA Alya" name="alyaskin_ai_advisor" groups="base.group_system">
                     <block title="Analyse photo" name="alyaskin_ai_vision">
-                        <setting string="Fournisseur d’analyse" help="Le mode Mock local est activé par défaut et n’envoie aucune photo à un tiers.">
+                        <div class="col-12 alert alert-warning mb-3" role="alert" invisible="not alyaskin_ai_status">
+                            <strong>Analyse premium retirée de la vente.</strong>
+                            <field name="alyaskin_ai_status" readonly="1" nolabel="1" class="d-block mt-1"/>
+                            <span class="d-block mt-1 small">Les analyses déjà payées restent utilisables.</span>
+                        </div>
+                        <setting string="Fournisseur d’analyse" help="Mock n’envoie aucune photo à un tiers. Les autres fournisseurs reçoivent la photo, après consentement de la cliente, pour la seule analyse.">
                             <field name="alyaskin_ai_provider"/>
                         </setting>
-                        <setting string="Clé API Anthropic" help="Utilisée uniquement si le fournisseur Anthropic est choisi et que la cliente a accepté l’envoi de la photo.">
-                            <field name="alyaskin_ai_api_key" password="True" placeholder="sk-ant-…"/>
+                        <setting string="Palier" help="Gratuit : bandeau « Démo » et vente bloquée sur une base de production. Les paliers gratuits peuvent réutiliser les données envoyées.">
+                            <field name="alyaskin_ai_tier"/>
                         </setting>
-                        <setting string="Modèle Anthropic">
-                            <field name="alyaskin_ai_model" placeholder="claude-opus-5-5"/>
+                        <setting string="Modèle" help="Laissez la valeur proposée par défaut, sauf modèle avec vision vérifié dans la documentation du fournisseur.">
+                            <field name="alyaskin_ai_model" placeholder="gemini-3.5-flash-lite"/>
+                        </setting>
+                        <setting string="URL de base" help="Seulement pour le fournisseur compatible OpenAI, par exemple https://api.groq.com/openai/v1." invisible="alyaskin_ai_provider != 'openai_compatible'">
+                            <field name="alyaskin_ai_base_url" placeholder="https://api.groq.com/openai/v1"/>
+                        </setting>
+                        <setting string="Clé API" help="En production, utilisez la variable d’environnement du serveur (GEMINI_API_KEY, ANTHROPIC_API_KEY ou ALYA_AI_API_KEY) : une clé saisie ici est copiée dans les sauvegardes de la base.">
+                            <field name="alyaskin_ai_api_key" password="True" placeholder="Variable d’environnement recommandée"/>
+                        </setting>
+                        <setting string="Limites" help="Délai d’attente, nouveaux essais en cas de panne réseau, et plafond d’appels par heure et par IP ou compte.">
+                            <div class="d-flex flex-column gap-1">
+                                <span>Délai (s) <field name="alyaskin_ai_timeout" class="oe_inline"/></span>
+                                <span>Nouveaux essais <field name="alyaskin_ai_max_retries" class="oe_inline"/></span>
+                                <span>Appels par heure <field name="alyaskin_ai_hourly_cap" class="oe_inline"/></span>
+                            </div>
                         </setting>
                     </block>
                     <block title="Recherche de dermatologues" name="alyaskin_ai_places">

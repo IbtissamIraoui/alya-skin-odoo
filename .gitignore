@@ -14,6 +14,11 @@ __pycache__/
 
 # Configuration locale et secrets
 .env
+.env.*
+!.env.example
+# Photos réelles pour le test manuel de l'IA : jamais dans Git
+/design/test_photos/*
+!/design/test_photos/LISEZMOI.md
 *.conf
 /data/demo/DEMO_CREDENTIALS.txt
 

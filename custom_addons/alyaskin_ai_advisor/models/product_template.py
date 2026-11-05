@@ -27,3 +27,13 @@ class ProductTemplate(models.Model):
     alya_sensitive_avoid = fields.Boolean(string="À éviter pour une peau sensible")
     alya_metadata_demo_only = fields.Boolean(string="Métadonnées de démonstration", default=False)
 
+
+
+class ProductProduct(models.Model):
+    _inherit = "product.product"
+
+    def _is_add_to_cart_allowed(self):
+        # Analyse retirée de la vente si l'IA n'est pas prête (clé absente, démo en production…).
+        if self.product_tmpl_id.alya_analysis_service and not self.env["alyaskin.ai.service"].sudo().ai_status()["sellable"]:
+            return False
+        return super()._is_add_to_cart_allowed()
