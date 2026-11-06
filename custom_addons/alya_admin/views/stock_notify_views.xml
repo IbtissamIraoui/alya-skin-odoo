@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_alya_stock_notify_list" model="ir.ui.view">
+        <field name="name">stock.notify.request.list.alya_admin</field>
+        <field name="model">stock.notify.request</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Alertes retour en stock" create="false"
+                  decoration-success="state == 'notified'" decoration-danger="state == 'error'">
+                <header>
+                    <button name="action_alya_relaunch" type="object" string="Relancer"/>
+                </header>
+                <field name="create_date" string="Demandée le"/>
+                <field name="product_tmpl_id"/>
+                <field name="email"/>
+                <field name="state" widget="badge" decoration-success="state == 'notified'" decoration-danger="state == 'error'" decoration-info="state == 'pending'"/>
+                <field name="mail_state" optional="show"/>
+                <field name="notified_at" optional="show"/>
+                <field name="error_message" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_alya_stock_notify_search" model="ir.ui.view">
+        <field name="name">stock.notify.request.search.alya_admin</field>
+        <field name="model">stock.notify.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <field name="email"/>
+                <filter name="filter_pending" string="En attente" domain="[('state', '=', 'pending')]"/>
+                <filter name="filter_notified" string="Notifiées" domain="[('state', '=', 'notified')]"/>
+                <filter name="filter_error" string="En erreur" domain="[('state', '=', 'error')]"/>
+                <separator/>
+                <filter name="filter_month" string="Ce mois-ci" date="create_date" default_period="month"/>
+                <group>
+                    <filter name="group_product" string="Produit" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_state" string="État" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_alya_stock_notify" model="ir.actions.act_window">
+        <field name="name">Alertes retour en stock</field>
+        <field name="res_model">stock.notify.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alya_stock_notify_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_alya_stock_notify_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('stock_notify_website.stock_notify_request_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aucune demande de retour en stock</p>
+            <p>Les clientes s’inscrivent depuis la fiche d’un produit en rupture. « Relancer » remet les erreurs en attente et lance l’envoi tout de suite.</p>
+        </field>
+    </record>
+</odoo>

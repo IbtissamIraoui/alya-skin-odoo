@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Analyses IA : lecture seule. Ni la photo (jamais stockée) ni le contenu JSON brut ne sont affichés. -->
+    <record id="view_alya_analysis_list" model="ir.ui.view">
+        <field name="name">alyaskin.skin.analysis.list.alya_admin</field>
+        <field name="model">alyaskin.skin.analysis</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" decoration-muted="state in ('expired', 'deleted')">
+                <field name="create_date" string="Achetée le"/>
+                <field name="sale_order_id" string="Commande"/>
+                <field name="partner_id" string="Cliente"/>
+                <field name="state" widget="badge" decoration-success="state == 'analyzed'" decoration-info="state == 'paid'"/>
+                <field name="alya_provider"/>
+                <field name="alya_model" optional="show"/>
+                <field name="alya_analysis_date"/>
+                <field name="attempt_count" string="Tentatives"/>
+                <field name="alya_duration" optional="show"/>
+                <field name="alya_cost" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_alya_analysis_form" model="ir.ui.view">
+        <field name="name">alyaskin.skin.analysis.form.alya_admin</field>
+        <field name="model">alyaskin.skin.analysis</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_alya_erase_data" type="object" string="Supprimer les données"
+                            class="btn-secondary" groups="alya_admin.group_alya_admin" invisible="state == 'deleted'"
+                            confirm="Le bilan, les réponses, la routine et les dermatologues de cette analyse seront effacés définitivement. Continuer ?"/>
+                    <button name="action_reset_attempts" type="object" string="Rouvrir les essais d’analyse"
+                            groups="alya_admin.group_alya_admin" invisible="state != 'paid' or attempt_count == 0"/>
+                    <field name="state" widget="statusbar" statusbar_visible="paid,analyzed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Achat">
+                            <field name="sale_order_id" string="Commande"/>
+                            <field name="partner_id" string="Cliente"/>
+                            <field name="expires_at" string="Accès valable jusqu’au"/>
+                            <field name="analyses_used" string="Analyses utilisées"/>
+                        </group>
+                        <group string="Analyse">
+                            <field name="alya_provider"/>
+                            <field name="alya_model"/>
+                            <field name="alya_mode"/>
+                            <field name="alya_analysis_date"/>
+                            <field name="attempt_count" string="Tentatives"/>
+                            <field name="alya_failures"/>
+                            <field name="alya_duration"/>
+                            <field name="alya_cost"/>
+                        </group>
+                    </group>
+                    <separator string="Appels au fournisseur"/>
+                    <field name="alya_call_ids" readonly="1">
+                        <list>
+                            <field name="create_date" string="Date"/>
+                            <field name="provider"/>
+                            <field name="model_name"/>
+                            <field name="status" widget="badge" decoration-success="status == 'ok'" decoration-danger="status != 'ok'"/>
+                            <field name="duration"/>
+                            <field name="tokens_input"/>
+                            <field name="tokens_output"/>
+                            <field name="cost"/>
+                        </list>
+                    </field>
+                    <p class="text-muted small mt-3">La photo n’est jamais enregistrée : elle est analysée en mémoire puis oubliée.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_alya_analysis_search" model="ir.ui.view">
+        <field name="name">alyaskin.skin.analysis.search.alya_admin</field>
+        <field name="model">alyaskin.skin.analysis</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <filter name="filter_paid" string="À analyser" domain="[('state', '=', 'paid')]"/>
+                <filter name="filter_analyzed" string="Analysées" domain="[('state', '=', 'analyzed')]"/>
+                <filter name="filter_expired" string="Expirées" domain="[('state', '=', 'expired')]"/>
+                <separator/>
+                <filter name="filter_month" string="Ce mois-ci" date="create_date" default_period="month"/>
+                <group>
+                    <filter name="group_state" string="Statut" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_alya_analyses" model="ir.actions.act_window">
+        <field name="name">Analyses IA</field>
+        <field name="res_model">alyaskin.skin.analysis</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_alya_analysis_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_alya_analysis_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_alya_analysis_form')})]"/>
+    </record>
+
+    <!-- Journal des appels -->
+    <record id="view_alya_ai_call_list" model="ir.ui.view">
+        <field name="name">alya.ai.call.list</field>
+        <field name="model">alya.ai.call</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" decoration-danger="status != 'ok'">
+                <field name="create_date" string="Date"/>
+                <field name="reference"/>
+                <field name="provider"/>
+                <field name="model_name"/>
+                <field name="status" widget="badge" decoration-success="status == 'ok'" decoration-danger="status != 'ok'"/>
+                <field name="detail" optional="hide"/>
+                <field name="duration" sum="Total"/>
+                <field name="tokens_input" sum="Total"/>
+                <field name="tokens_output" sum="Total"/>
+                <field name="tokens_thinking" optional="hide" sum="Total"/>
+                <field name="cost" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_alya_ai_call_graph" model="ir.ui.view">
+        <field name="name">alya.ai.call.graph</field>
+        <field name="model">alya.ai.call</field>
+        <field name="arch" type="xml">
+            <graph string="Appels IA" type="bar" stacked="1">
+                <field name="create_date" interval="day"/>
+                <field name="status"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_alya_ai_call_pivot" model="ir.ui.view">
+        <field name="name">alya.ai.call.pivot</field>
+        <field name="model">alya.ai.call</field>
+        <field name="arch" type="xml">
+            <pivot string="Appels IA">
+                <field name="model_name" type="row"/>
+                <field name="status" type="col"/>
+                <field name="cost" type="measure"/>
+                <field name="tokens_input" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_alya_ai_call_search" model="ir.ui.view">
+        <field name="name">alya.ai.call.search</field>
+        <field name="model">alya.ai.call</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="reference"/>
+                <field name="model_name"/>
+                <filter name="filter_ok" string="Réussis" domain="[('status', '=', 'ok')]"/>
+                <filter name="filter_failed" string="Échecs" domain="[('status', '!=', 'ok')]"/>
+                <separator/>
+                <filter name="filter_month" string="Ce mois-ci" date="create_date" default_period="month"/>
+                <group>
+                    <filter name="group_status" string="Statut" context="{'group_by': 'status'}"/>
+                    <filter name="group_model" string="Modèle" context="{'group_by': 'model_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_alya_ai_calls" model="ir.actions.act_window">
+        <field name="name">Journal des appels IA</field>
+        <field name="res_model">alya.ai.call</field>
+        <field name="view_mode">list,graph,pivot</field>
+        <field name="search_view_id" ref="view_alya_ai_call_search"/>
+    </record>
+
+    <!-- Configuration IA (administrateurs) : la clé n'est jamais lue, seulement son état. -->
+    <record id="view_alya_ai_config_form" model="ir.ui.view">
+        <field name="name">alya.ai.config.form</field>
+        <field name="model">alya.ai.config</field>
+        <field name="arch" type="xml">
+            <form string="Configuration IA" class="o_alya_config" create="false" delete="false">
+                <header>
+                    <button name="action_save" type="object" string="Enregistrer" class="btn-primary"/>
+                    <button name="action_test_connection" type="object" string="Tester la connexion"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1>Configuration de l’analyse IA</h1></div>
+                    <div class="alert alert-warning" role="alert" invisible="not warnings">
+                        <strong>Analyse premium retirée de la vente.</strong>
+                        <field name="warnings" nolabel="1" class="d-block mt-1"/>
+                        <span class="d-block mt-1 small">Les analyses déjà payées restent utilisables.</span>
+                    </div>
+                    <div class="alert alert-success" role="status" invisible="warnings">
+                        L’analyse premium est en vente avec la configuration enregistrée.
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not test_result">
+                        <field name="test_result" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group string="Fournisseur">
+                            <field name="provider"/>
+                            <field name="model_name" placeholder="Modèle par défaut"/>
+                            <field name="default_model" readonly="1"/>
+                            <field name="tier"/>
+                            <field name="base_url" invisible="provider != 'openai_compatible'" placeholder="https://api.groq.com/openai/v1"/>
+                        </group>
+                        <group string="Clé">
+                            <field name="key_status" readonly="1" decoration-success="key_status == 'Présente'" decoration-danger="key_status == 'Absente'"/>
+                            <field name="key_variable" readonly="1" invisible="not key_variable"/>
+                            <div colspan="2" class="text-muted small">La valeur de la clé n’est jamais affichée. Elle se définit sur le serveur par variable d’environnement.</div>
+                        </group>
+                        <group string="Plafonds">
+                            <field name="timeout"/>
+                            <field name="max_retries"/>
+                            <field name="hourly_cap"/>
+                        </group>
+                        <group string="Coûts et production">
+                            <field name="usd_mad_rate"/>
+                            <field name="force_production"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_alya_ai_config" model="ir.actions.act_window">
+        <field name="name">Configuration IA</field>
+        <field name="res_model">alya.ai.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

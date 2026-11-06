@@ -1,0 +1,111 @@
+// Style Alya léger pour le back-office : uniquement sous les classes o_alya_*, le thème Odoo reste intact.
+$alya-plum: #6B4560;
+$alya-rose: #A5687A;
+$alya-blush: #F3E4E1;
+$alya-ink: #2E2329;
+
+.o_alya_dashboard {
+    .o_kanban_renderer {
+        padding: 1.5rem;
+    }
+
+    .o_kanban_record.o_alya_dashboard__card {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1.75rem;
+        border: 0;
+        border-radius: 1rem;
+        background: linear-gradient(180deg, rgba($alya-blush, .65), #fff 40%);
+        box-shadow: 0 .5rem 1.5rem rgba($alya-plum, .08);
+    }
+}
+
+.o_alya_dashboard__head {
+    margin-bottom: 1.25rem;
+}
+
+.o_alya_dashboard__eyebrow {
+    display: block;
+    color: $alya-rose;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+}
+
+.o_alya_dashboard__title {
+    margin: .25rem 0;
+    color: $alya-plum;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.9rem;
+}
+
+.o_alya_dashboard__mode {
+    color: rgba($alya-ink, .7);
+    font-size: .875rem;
+}
+
+.o_alya_tiles {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.o_alya_tile {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-height: 8.5rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid rgba($alya-plum, .14);
+    border-left: .35rem solid $alya-plum;
+    border-radius: .75rem;
+    background: #fff;
+    color: $alya-ink;
+    text-align: left;
+    transition: box-shadow .15s ease, transform .15s ease;
+
+    &:hover,
+    &:focus-visible {
+        box-shadow: 0 .5rem 1rem rgba($alya-plum, .14);
+        transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $alya-rose;
+        outline-offset: 2px;
+    }
+
+    &--alert {
+        border-left-color: #B4533E;
+    }
+
+    &--rose {
+        border-left-color: $alya-rose;
+    }
+}
+
+.o_alya_tile__label {
+    color: rgba($alya-ink, .75);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.o_alya_tile__value {
+    color: $alya-plum;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.o_alya_tile__hint {
+    color: rgba($alya-ink, .65);
+    font-size: .85rem;
+}
+
+.o_alya_config .oe_title h1 {
+    color: $alya-plum;
+    font-family: Georgia, "Times New Roman", serif;
+}

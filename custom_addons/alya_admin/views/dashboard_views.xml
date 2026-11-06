@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_alya_dashboard_kanban" model="ir.ui.view">
+        <field name="name">alya.admin.dashboard.kanban</field>
+        <field name="model">alya.admin.dashboard</field>
+        <field name="arch" type="xml">
+            <kanban create="false" can_open="0" class="o_alya_dashboard">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card" class="o_alya_dashboard__card">
+                        <div class="o_alya_dashboard__head">
+                            <span class="o_alya_dashboard__eyebrow">ALYA SKIN · EL JADIDA</span>
+                            <h2 class="o_alya_dashboard__title">Tableau de bord</h2>
+                            <span class="o_alya_dashboard__mode">Analyse IA : <field name="ai_mode"/></span>
+                        </div>
+                        <div class="o_alya_tiles">
+                            <button type="object" name="action_open_sales_today" class="o_alya_tile">
+                                <span class="o_alya_tile__label">Ventes du jour</span>
+                                <span class="o_alya_tile__value"><field name="sales_today_amount" widget="monetary"/></span>
+                                <span class="o_alya_tile__hint"><field name="sales_today_count"/> commande(s) confirmée(s)</span>
+                            </button>
+                            <button type="object" name="action_open_critical" class="o_alya_tile o_alya_tile--alert">
+                                <span class="o_alya_tile__label">Produits critiques</span>
+                                <span class="o_alya_tile__value"><field name="critical_count"/></span>
+                                <span class="o_alya_tile__hint"><field name="attention_count"/> à surveiller</span>
+                            </button>
+                            <button type="object" name="action_open_alerts" class="o_alya_tile">
+                                <span class="o_alya_tile__label">Alertes retour en stock</span>
+                                <span class="o_alya_tile__value"><field name="pending_alert_count"/></span>
+                                <span class="o_alya_tile__hint">en attente · <field name="error_alert_count"/> en erreur</span>
+                            </button>
+                            <button type="object" name="action_open_ai_calls" class="o_alya_tile o_alya_tile--rose">
+                                <span class="o_alya_tile__label">Analyses IA du mois</span>
+                                <span class="o_alya_tile__value"><field name="ai_month_analyses"/></span>
+                                <span class="o_alya_tile__hint"><field name="ai_month_failures"/> échec(s) · coût estimé <field name="ai_month_cost" widget="monetary"/></span>
+                            </button>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_alya_dashboard" model="ir.actions.act_window">
+        <field name="name">Tableau de bord</field>
+        <field name="res_model">alya.admin.dashboard</field>
+        <field name="view_mode">kanban</field>
+        <field name="domain" eval="[('id', '=', ref('alya_admin.dashboard_main'))]"/>
+    </record>
+</odoo>

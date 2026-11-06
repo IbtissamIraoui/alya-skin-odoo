@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Raccourcis vers smart_replenishment : mêmes vues, filtre « critique » déjà posé. -->
+    <record id="view_alya_critical_search" model="ir.ui.view">
+        <field name="name">product.template.search.alya_critical</field>
+        <field name="model">product.template</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="default_code"/>
+                <filter name="filter_critical" string="Critiques" domain="[('sr_alert_level', '=', 'critical')]"/>
+                <filter name="filter_attention" string="À surveiller" domain="[('sr_alert_level', '=', 'attention')]"/>
+                <group>
+                    <filter name="group_level" string="Niveau" context="{'group_by': 'sr_alert_level'}"/>
+                    <filter name="group_supplier" string="Meilleur fournisseur" context="{'group_by': 'sr_best_supplier_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_alya_critical_products" model="ir.actions.act_window">
+        <field name="name">Produits critiques</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,graph,form</field>
+        <field name="domain">[('is_storable', '=', True), ('sr_alert_level', 'in', ('critical', 'attention'))]</field>
+        <field name="context">{'search_default_filter_critical': 1}</field>
+        <field name="search_view_id" ref="view_alya_critical_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('smart_replenishment.product_template_replenishment_list')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('smart_replenishment.product_template_replenishment_graph')})]"/>
+    </record>
+
+    <record id="view_alya_supplier_score_list" model="ir.ui.view">
+        <field name="name">res.partner.list.alya_supplier_score</field>
+        <field name="model">res.partner</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Notes fournisseurs" create="false">
+                <field name="name"/>
+                <field name="country_id" optional="show"/>
+                <field name="sr_punctuality_score"/>
+                <field name="sr_quantity_score"/>
+                <field name="sr_price_score"/>
+                <field name="sr_supplier_score" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_alya_supplier_scores" model="ir.actions.act_window">
+        <field name="name">Notes fournisseurs</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('supplier_rank', '>', 0)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_alya_supplier_score_list')})]"/>
+    </record>
+</odoo>

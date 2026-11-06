@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_alya_shop3d_config_form" model="ir.ui.view">
+        <field name="name">alya.shop3d.config.form</field>
+        <field name="model">alya.shop3d.config</field>
+        <field name="arch" type="xml">
+            <form string="Boutique 3D" create="false" delete="false" class="o_alya_config">
+                <header>
+                    <button name="action_load_default_mapping" type="object" string="Reprendre la correspondance d’origine"
+                            confirm="Les catégories de chaque rayon seront remplacées par celles d’origine. Continuer ?"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1>Boutique 3D</h1></div>
+                    <group>
+                        <field name="enabled" widget="boolean_toggle"/>
+                    </group>
+                    <div class="text-muted small mb-3" invisible="enabled">
+                        Visite désactivée : /boutique-3d redirige vers la boutique classique et l’entrée « Visite 3D » est masquée du menu du site.
+                    </div>
+                    <separator string="Rayons et catégories"/>
+                    <p class="text-muted small">Les sept rayons sont dessinés dans la visite : on choisit ici les catégories rangées dans chacun. Une catégorie non rangée va au rayon 07. Le rayon 05 (borne guide) et le rayon 06 (cabine d’analyse) n’ont pas d’étagères.</p>
+                    <field name="aisle_ids">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="category_ids" widget="many2many_tags"/>
+                            <field name="product_count"/>
+                        </list>
+                    </field>
+                    <separator string="Produits masqués de la visite"/>
+                    <p class="text-muted small">Ces produits restent en vente dans la boutique classique, mais n’apparaissent pas sur les étagères 3D.</p>
+                    <field name="hidden_product_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_alya_shop3d_config" model="ir.actions.act_window">
+        <field name="name">Boutique 3D</field>
+        <field name="res_model">alya.shop3d.config</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="alya_admin.shop3d_config"/>
+        <field name="target">current</field>
+    </record>
+</odoo>

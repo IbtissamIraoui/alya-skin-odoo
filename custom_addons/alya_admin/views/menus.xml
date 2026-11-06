@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_alya_root" name="Alya Skin" sequence="1"
+              web_icon="alya_admin,static/description/icon.png"
+              groups="alya_admin.group_alya_manager"/>
+
+    <menuitem id="menu_alya_dashboard" name="Tableau de bord" parent="menu_alya_root"
+              action="action_alya_dashboard" sequence="1"/>
+
+    <menuitem id="menu_alya_ai" name="Analyses IA" parent="menu_alya_root" sequence="10"/>
+    <menuitem id="menu_alya_ai_analyses" name="Analyses" parent="menu_alya_ai"
+              action="action_alya_analyses" sequence="1"/>
+    <menuitem id="menu_alya_ai_calls" name="Journal des appels" parent="menu_alya_ai"
+              action="action_alya_ai_calls" sequence="2"/>
+
+    <menuitem id="menu_alya_shop" name="Boutique" parent="menu_alya_root" sequence="20"/>
+    <menuitem id="menu_alya_stock_notify" name="Alertes retour en stock" parent="menu_alya_shop"
+              action="action_alya_stock_notify" sequence="1"/>
+
+    <menuitem id="menu_alya_replenishment" name="Réapprovisionnement" parent="menu_alya_root" sequence="30"/>
+    <menuitem id="menu_alya_critical" name="Produits critiques" parent="menu_alya_replenishment"
+              action="action_alya_critical_products" sequence="1"/>
+    <menuitem id="menu_alya_abc" name="Analyse ABC" parent="menu_alya_replenishment"
+              action="smart_replenishment.smart_abc_line_action" sequence="2"/>
+    <menuitem id="menu_alya_suppliers" name="Notes fournisseurs" parent="menu_alya_replenishment"
+              action="action_alya_supplier_scores" sequence="3"/>
+
+    <menuitem id="menu_alya_config" name="Configuration" parent="menu_alya_root" sequence="90"
+              groups="alya_admin.group_alya_admin"/>
+    <menuitem id="menu_alya_ai_config" name="Analyse IA" parent="menu_alya_config"
+              action="action_alya_ai_config" sequence="1"/>
+    <menuitem id="menu_alya_shop3d_config" name="Boutique 3D" parent="menu_alya_config"
+              action="action_alya_shop3d_config" sequence="2"/>
+</odoo>

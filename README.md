@@ -1,7 +1,7 @@
 # Alya Skin — parapharmacie en ligne sous Odoo 19
 
 Projet universitaire. Ce dépôt contient le site e-commerce d'une parapharmacie fictive d'El
-Jadida, construit sur Odoo 19 et PostgreSQL 15. Il ajoute quatre modules personnalisés :
+Jadida, construit sur Odoo 19 et PostgreSQL 15. Il ajoute cinq modules personnalisés :
 
 | Module | Rôle |
 |---|---|
@@ -9,6 +9,7 @@ Jadida, construit sur Odoo 19 et PostgreSQL 15. Il ajoute quatre modules personn
 | `smart_replenishment` | Réapprovisionnement intelligent, analyse ABC, demandes de prix fournisseurs |
 | `alyaskin_ai_advisor` | Analyse de peau premium à 50 DH, routine personnalisée et rapport PDF |
 | `alya_shop_3d` | Visite 3D du magasin à l'adresse `/boutique-3d` |
+| `alya_admin` | Application « Alya Skin » du back-office : tableau de bord, analyses IA, configuration |
 
 Ce guide explique comment installer le projet sur **Windows**, de zéro, en une trentaine de
 minutes. Pour un Mac, voir `docs/GUIDE_INSTALLATION_MAC.md`.
@@ -110,10 +111,11 @@ cd $HOME\Desktop\alya-skin-odoo
 ```
 
 ```bash
-C:\odoo19\venv\Scripts\python.exe C:\odoo19\odoo\setup\odoo server -c C:\odoo19\odoo-alya.conf -d alya_skin_dev -i alya_shop_3d,smart_replenishment,product_expiry,crm,contacts,l10n_ma --without-demo=all --load-language=fr_FR --stop-after-init
+C:\odoo19\venv\Scripts\python.exe C:\odoo19\odoo\setup\odoo server -c C:\odoo19\odoo-alya.conf -d alya_skin_dev -i alya_admin,product_expiry,crm,contacts,l10n_ma --without-demo=all --load-language=fr_FR --stop-after-init
 ```
 
-Cette commande installe aussi automatiquement les modules dont ceux-ci dépendent : site web,
+`alya_admin` dépend des quatre autres modules du projet : ils sont installés avec lui. La
+commande installe aussi automatiquement les modules standard dont ils dépendent : site web,
 e-commerce, stock, achats, facturation et paiement démo. `product_expiry` (dates
 d'expiration), `crm` et `contacts` (comptes de démonstration) et `l10n_ma` (comptabilité
 marocaine) sont des modules standard d'Odoo utilisés par les scripts de l'étape 7.
@@ -173,7 +175,7 @@ Laissez cette fenêtre ouverte, puis ouvrez dans le navigateur :
 | http://127.0.0.1:8075/boutique-3d | Visite 3D du magasin |
 | http://127.0.0.1:8075/guide-routine | Guide de routine gratuit |
 | http://127.0.0.1:8075/guide-routine-premium | Analyse de peau premium (50 DH) |
-| http://127.0.0.1:8075/odoo | Back-office |
+| http://127.0.0.1:8075/odoo | Back-office (application « Alya Skin » : voir `docs/ADMINISTRATION.md`) |
 
 **Connexion au back-office** : identifiant `admin`, mot de passe `admin`. Ce sont les valeurs par
 défaut d'une base créée en ligne de commande. Changez ce mot de passe dans votre profil dès la
@@ -194,7 +196,7 @@ git pull
 ```
 
 ```bash
-C:\odoo19\venv\Scripts\python.exe C:\odoo19\odoo\setup\odoo server -c C:\odoo19\odoo-alya.conf -d alya_skin_dev -u stock_notify_website,smart_replenishment,alyaskin_ai_advisor,alya_shop_3d --stop-after-init
+C:\odoo19\venv\Scripts\python.exe C:\odoo19\odoo\setup\odoo server -c C:\odoo19\odoo-alya.conf -d alya_skin_dev -u stock_notify_website,smart_replenishment,alyaskin_ai_advisor,alya_shop_3d,alya_admin --stop-after-init
 ```
 
 Relancez ensuite le site comme à l'étape 8.
@@ -205,15 +207,15 @@ Les tests créent puis utilisent leur propre base, `alya_test_auto`, et ne touch
 `alya_skin_dev`. Odoo doit être arrêté :
 
 ```bash
-C:\odoo19\venv\Scripts\python.exe C:\odoo19\odoo\setup\odoo server -c C:\odoo19\odoo-alya.conf -d alya_test_auto --db-filter=alya_test_auto -i alya_shop_3d,smart_replenishment --without-demo=all --stop-after-init --http-port=8076
+C:\odoo19\venv\Scripts\python.exe C:\odoo19\odoo\setup\odoo server -c C:\odoo19\odoo-alya.conf -d alya_test_auto --db-filter=alya_test_auto -i alya_admin --without-demo=all --stop-after-init --http-port=8076
 ```
 
 ```bash
-C:\odoo19\venv\Scripts\python.exe C:\odoo19\odoo\setup\odoo server -c C:\odoo19\odoo-alya.conf -d alya_test_auto --db-filter=alya_test_auto -u stock_notify_website,smart_replenishment,alyaskin_ai_advisor,alya_shop_3d --test-enable --test-tags=/stock_notify_website,/smart_replenishment,/alyaskin_ai_advisor,/alya_shop_3d --stop-after-init --http-port=8076
+C:\odoo19\venv\Scripts\python.exe C:\odoo19\odoo\setup\odoo server -c C:\odoo19\odoo-alya.conf -d alya_test_auto --db-filter=alya_test_auto -u stock_notify_website,smart_replenishment,alyaskin_ai_advisor,alya_shop_3d,alya_admin --test-enable --test-tags=/stock_notify_website,/smart_replenishment,/alyaskin_ai_advisor,/alya_shop_3d,/alya_admin --stop-after-init --http-port=8076
 ```
 
 La première commande ne sert qu'une fois, pour créer la base de test. À la fin de la seconde,
-la ligne attendue est `0 failed, 0 error(s) of 77 tests`.
+la ligne attendue est `0 failed, 0 error(s) of 87 tests`.
 
 ## 11. Analyse de peau par IA (facultatif)
 
@@ -254,6 +256,7 @@ D'autres cas sont décrits dans `docs/DEPANNAGE.md`.
 
 - `docs/GUIDE_UTILISATEUR.md` : utilisation du site et du back-office.
 - `docs/GUIDE_DE_DEMONSTRATION.md` : déroulé de la démonstration devant le jury.
+- `docs/ADMINISTRATION.md` : back-office Alya, rôles et sécurité.
 - `docs/BOUTIQUE_3D.md` : fonctionnement de la visite 3D.
 - `docs/IA_ANALYSE_REELLE.md` : configuration de l'analyse IA.
 - `docs/GUIDE_DEVELOPPEMENT.md` : conventions de code du projet.

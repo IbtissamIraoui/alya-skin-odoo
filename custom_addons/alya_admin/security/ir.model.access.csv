@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_alya_dashboard_manager,alya.admin.dashboard gestionnaire,model_alya_admin_dashboard,group_alya_manager,1,0,0,0
+access_alya_ai_call_manager,alya.ai.call gestionnaire,model_alya_ai_call,group_alya_manager,1,0,0,0
+access_alya_ai_config_admin,alya.ai.config administrateur,model_alya_ai_config,group_alya_admin,1,1,1,1
+access_alya_shop3d_config_admin,alya.shop3d.config administrateur,model_alya_shop3d_config,group_alya_admin,1,1,0,0
+access_alya_shop3d_aisle_admin,alya.shop3d.aisle administrateur,model_alya_shop3d_aisle,group_alya_admin,1,1,0,0
+access_alya_skin_analysis_manager,alyaskin.skin.analysis gestionnaire,alyaskin_ai_advisor.model_alyaskin_skin_analysis,group_alya_manager,1,0,0,0
+access_alya_stock_notify_manager,stock.notify.request gestionnaire,stock_notify_website.model_stock_notify_request,group_alya_manager,1,1,0,0

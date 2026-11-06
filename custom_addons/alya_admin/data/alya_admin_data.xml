@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="dashboard_main" model="alya.admin.dashboard">
+        <field name="name">Tableau de bord Alya Skin</field>
+    </record>
+
+    <record id="shop3d_config" model="alya.shop3d.config">
+        <field name="name">Boutique 3D</field>
+        <field name="enabled" eval="True"/>
+    </record>
+
+    <!-- Les rayons à étagères de la visite ; 05 (borne) et 06 (cabine) n'ont pas de produits. -->
+    <record id="shop3d_aisle_01" model="alya.shop3d.aisle">
+        <field name="config_id" ref="shop3d_config"/>
+        <field name="code">01</field>
+        <field name="name">Nettoyants</field>
+    </record>
+    <record id="shop3d_aisle_02" model="alya.shop3d.aisle">
+        <field name="config_id" ref="shop3d_config"/>
+        <field name="code">02</field>
+        <field name="name">Sérums</field>
+    </record>
+    <record id="shop3d_aisle_03" model="alya.shop3d.aisle">
+        <field name="config_id" ref="shop3d_config"/>
+        <field name="code">03</field>
+        <field name="name">Crèmes</field>
+    </record>
+    <record id="shop3d_aisle_04" model="alya.shop3d.aisle">
+        <field name="config_id" ref="shop3d_config"/>
+        <field name="code">04</field>
+        <field name="name">Protection solaire</field>
+    </record>
+    <record id="shop3d_aisle_07" model="alya.shop3d.aisle">
+        <field name="config_id" ref="shop3d_config"/>
+        <field name="code">07</field>
+        <field name="name">Corps, cheveux et coffrets</field>
+    </record>
+</odoo>

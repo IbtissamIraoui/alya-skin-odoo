@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Visite 3D désactivée dans l'administration : le lien de l'accueil disparaît aussi. -->
+    <template id="alya_admin_home_3d_link" inherit_id="alya_shop_3d.alya_shop_3d_home_link"
+              name="Alya Skin - Lien visite 3D selon l'administration">
+        <xpath expr="//a[@href='/boutique-3d']" position="attributes">
+            <attribute name="t-if">request.env.ref('alya_admin.shop3d_config').sudo().enabled</attribute>
+        </xpath>
+    </template>
+</odoo>
