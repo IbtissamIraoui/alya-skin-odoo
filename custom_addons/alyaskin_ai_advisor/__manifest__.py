@@ -8,6 +8,7 @@
     "depends": [
         "stock_notify_website",
         "website_sale",
+        "website_sale_wishlist",
         "account",
         "portal",
         "payment_demo",

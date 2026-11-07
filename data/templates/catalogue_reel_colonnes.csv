@@ -1,0 +1,22 @@
+﻿colonne,obligatoire,description
+reference,OUI,"Référence interne unique (default_code). Clé de mise à jour : si elle existe déjà, le produit est mis à jour, sinon créé."
+marque,OUI,Marque (pas de champ dédié dans Odoo : nom affiché = « marque nom »).
+nom,OUI,Nom du produit sans la marque. Ajoutez le volume dans « format ».
+categorie,OUI,Catégorie Odoo exacte (voir valeurs autorisées). Pilote aussi les rayons de la boutique 3D.
+prix_vente,OUI,"Prix de vente TTC en DH, nombre > 0, point décimal."
+pays,OUI,Étiquette pays d'origine du site (une seule).
+stock_initial,OUI,Quantité en stock (entier >= 0). Ignorée si le produit a déjà des mouvements de stock.
+prix_achat,non,Coût d'achat en DH (nombre >= 0).
+code_barres,non,EAN-8/13 unique.
+format,non,"Volume ou contenance, ajouté en tête de la description."
+description,non,"Description courte affichée sur la fiche, la boutique 3D et la routine."
+seuil_reappro,non,Seuil manuel d'alerte de réapprovisionnement (entier >= 0).
+etape_routine,non*,Étape de la routine Alya (voir valeurs autorisées). *Requise pour apparaître dans le guide routine.
+utilisable_matin,non*,1 ou 0. *Requis avec etape_routine.
+utilisable_soir,non*,1 ou 0. *Requis avec etape_routine.
+types_peau,non*,Clés séparées par | (voir valeurs autorisées). Vide = convient à tous. *Fortement recommandé.
+preoccupations,non*,Clés séparées par | (voir valeurs autorisées). *Fortement recommandé.
+actifs,non,Clés d'actifs documentés séparées par |. Vide si aucun actif connu.
+inci,non*,Actifs ou INCI tels qu'imprimés sur l'emballage. *À renseigner avant mise en ligne.
+eviter_peau_sensible,non,"1 si à éviter pour peau sensible (actifs forts), sinon 0."
+publie,non,"1 = visible sur le site, 0 = brouillon (défaut 0)."

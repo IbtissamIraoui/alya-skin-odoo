@@ -1,0 +1,2 @@
+﻿reference,marque,nom,categorie,prix_vente,pays,stock_initial,prix_achat,code_barres,format,description,seuil_reappro,etape_routine,utilisable_matin,utilisable_soir,types_peau,preoccupations,actifs,inci,eviter_peau_sensible,publie
+ALY-EXEMPLE,Marque Exemple,Crème hydratante visage,Hydratants et crèmes,149.00,France,12,92.00,3400000000000,50 ml,Crème légère pour peaux sèches à normales.,5,hydrate,1,1,dry|normal|sensitive,dehydration|redness,hyaluronic_acid,"Aqua, Glycerin, Sodium Hyaluronate",0,0

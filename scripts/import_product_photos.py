@@ -38,30 +38,10 @@ ROOT = Path(os.environ.get("ALYA_PROJECT_ROOT") or Path.cwd())
 CANDIDATES = ROOT / "design" / "product_photos_candidates"
 BACKUP = ROOT / "design" / "backup_images"
 APPLY = os.environ.get("ALYA_APPLY") == "1" or "--apply" in sys.argv
-SIZE = 1024
 
 
-def square(path):
-    """Retourne les octets JPEG 1024x1024 de la photo, sans la recadrer."""
-    img = Image.open(path).convert("RGB")
-    w, h = img.size
-    scale = SIZE / max(w, h)
-    img = img.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.LANCZOS)
-    if img.size != (SIZE, SIZE):
-        edge = [img.getpixel(p) for p in (
-            (0, 0), (img.width - 1, 0), (0, img.height - 1), (img.width - 1, img.height - 1))]
-        bg = tuple(sorted(c[i] for c in edge)[len(edge) // 2] for i in range(3))
-        canvas = Image.new("RGB", (SIZE, SIZE), bg)
-        canvas.paste(img, ((SIZE - img.width) // 2, (SIZE - img.height) // 2))
-        img = canvas
-    out = io.BytesIO()
-    img.save(out, "JPEG", quality=92, optimize=True)
-    return out.getvalue()
-
-
-def extension(raw):
-    fmt = (Image.open(io.BytesIO(raw)).format or "png").lower()
-    return {"jpeg": "jpg"}.get(fmt, fmt)
+sys.path.insert(0, str(Path(__file__).resolve().parent)) if "__file__" in globals() else sys.path.insert(0, str(ROOT / "scripts"))
+from photo_utils import SIZE, extension, square  # noqa: E402
 
 
 rows = list(csv.DictReader(open(CANDIDATES / "sources.csv", encoding="utf-8-sig")))

@@ -33,3 +33,7 @@ __pycache__/
 .DS_Store
 *.tmp
 /.claude/
+
+# Sauvegardes générées par les scripts d'import du catalogue
+/design/backup_images/
+/design/backup_catalogue/

@@ -362,6 +362,15 @@ class AlyaPortal(http.Controller):
 
 
 class AlyaWebsiteSale(WebsiteSale):
+    @http.route()
+    def product(self, product, category=None, pricelist=None, **kwargs):
+        # La fiche produit du service d'analyse n'est pas une page de vente : les visiteurs
+        # passent par la page d'analyse (conditions, état de l'IA). Les utilisateurs internes
+        # gardent la fiche pour l'éditer. L'ajout au panier et le paiement ne passent pas ici.
+        if product.sudo().alya_analysis_service and not request.env.user._is_internal():
+            return request.redirect("/guide-routine-premium")
+        return super().product(product, category=category, pricelist=pricelist, **kwargs)
+
     def _prepare_shop_payment_confirmation_values(self, order):
         values = super()._prepare_shop_payment_confirmation_values(order)
         for line in order.order_line.filtered(lambda item: item.product_id.product_tmpl_id.alya_analysis_service):

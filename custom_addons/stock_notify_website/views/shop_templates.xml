@@ -5,6 +5,10 @@
               name="Alya Skin - Actions de la vitrine" priority="40">
         <xpath expr="//div[hasclass('o_wsale_product_sub')]" position="after">
             <t t-set="alya_variant" t-value="(variant or product.product_variant_id).sudo()"/>
+            <!-- Même tuile sur /shop (get_product_prices) et /shop/wishlist (combination_info,
+                 product_price défini) : on lit le prix comme le fait website_sale.products_item. -->
+            <t t-set="alya_tile_price"
+               t-value="combination_info['price'] if product_price else get_product_prices(product)['price_reduce']"/>
             <div class="alya-tile-actions">
                 <a t-if="alya_variant.is_storable and alya_variant.free_qty &lt;= 0"
                    t-att-href="'%s#alyaskin_stock_notify' % product_href"
@@ -18,7 +22,7 @@
                             'tmpl': product.id,
                             'variant': alya_variant.id,
                             'name': product.name,
-                            'price': get_product_prices(product)['price_reduce'],
+                            'price': alya_tile_price,
                         })">
                     <span class="alya-ritual-toggle__off"><span class="alya-icon alya-icon--add" aria-hidden="true"/> Au rituel</span>
                     <span class="alya-ritual-toggle__on"><span class="alya-icon alya-icon--check" aria-hidden="true"/> Sélectionné</span>

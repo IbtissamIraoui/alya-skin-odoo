@@ -10,6 +10,7 @@
         <field name="alya_analysis_service">1</field>
         <field name="list_price">50</field>
         <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="image_1920" type="base64" file="alyaskin_ai_advisor/static/img/analysis_product.png"/>
         <field name="website_description" type="html">
             <p>Analyse cosmétique de démonstration Alya, routine personnalisée et conseils de recherche dermatologique. Ce service ne fournit aucun diagnostic médical.</p>
         </field>

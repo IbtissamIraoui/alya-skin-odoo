@@ -1,0 +1,42 @@
+﻿champ,valeur,libelle,remarque
+categorie,Nettoyants et toniques,,Rayon 01 Nettoyants
+categorie,Sérums et essences,,Rayon 02 Sérums
+categorie,Hydratants et crèmes,,Rayon 03 Crèmes
+categorie,Solaire,,Rayon 04 Protection solaire
+categorie,Corps et mains,,Rayon 07
+categorie,Cheveux,,Rayon 07
+categorie,Coffrets,,Rayon 07
+pays,Corée,,
+pays,Japon,,
+pays,France,,
+pays,Europe,,
+pays,États-Unis,,
+pays,Maroc,,
+etape_routine,remove,Démaquiller,Le soir seulement en pratique
+etape_routine,cleanse,Nettoyer,
+etape_routine,serum,Sérum,
+etape_routine,hydrate,Hydrater,
+etape_routine,spf,Protection solaire,Matin
+etape_routine,other,Autre,Exclu des routines
+types_peau,dry,Sèche,
+types_peau,oily,Grasse,
+types_peau,combination,Mixte,
+types_peau,normal,Normale,
+types_peau,sensitive,Sensible,
+preoccupations,blackheads,Points noirs,
+preoccupations,pores,Pores visibles,
+preoccupations,texture,Texture irrégulière,
+preoccupations,pigmentation_marks,Marques pigmentaires,
+preoccupations,blemishes,Imperfections visibles,
+preoccupations,dehydration,Déshydratation apparente,
+preoccupations,redness,Rougeurs visibles,
+preoccupations,dullness,Teint terne,
+preoccupations,shine,Brillance ou excès de sébum,
+actifs,retinol,Rétinol,Actif fort : exclu des routines du matin
+actifs,aha,AHA,Actif fort
+actifs,bha,BHA,Actif fort
+actifs,hyaluronic_acid,Acide hyaluronique,
+actifs,snail_mucin,Mucine d'escargot,
+actifs,centella,Centella asiatica,
+actifs,urea,Urée,
+booléens,1 / 0,Oui / Non,"utilisable_matin, utilisable_soir, eviter_peau_sensible, publie"
