@@ -16,6 +16,19 @@
     <menuitem id="menu_alya_shop" name="Boutique" parent="menu_alya_root" sequence="20"/>
     <menuitem id="menu_alya_stock_notify" name="Alertes retour en stock" parent="menu_alya_shop"
               action="action_alya_stock_notify" sequence="1"/>
+    <menuitem id="menu_alya_second_order_program" name="Bon pour la deuxième commande" parent="menu_alya_shop"
+              action="action_alya_second_order_program" sequence="2"/>
+
+    <!-- Catalogue : actions standard d'Odoo (aucun modèle dupliqué). Les droits sont ceux des
+         groupes impliqués : le gestionnaire lit les produits, compte le stock et valide les
+         réceptions ; l'administrateur (Gestion des produits) crée, change les prix et publie. -->
+    <menuitem id="menu_alya_catalog" name="Catalogue" parent="menu_alya_root" sequence="15"/>
+    <menuitem id="menu_alya_catalog_products" name="Produits" parent="menu_alya_catalog"
+              action="website_sale.product_template_action_website" sequence="1"/>
+    <menuitem id="menu_alya_catalog_stock" name="Stock" parent="menu_alya_catalog"
+              action="stock.action_view_inventory_tree" sequence="2"/>
+    <menuitem id="menu_alya_catalog_receipts" name="Réceptions" parent="menu_alya_catalog"
+              action="stock.action_picking_tree_incoming" sequence="3"/>
 
     <menuitem id="menu_alya_replenishment" name="Réapprovisionnement" parent="menu_alya_root" sequence="30"/>
     <menuitem id="menu_alya_critical" name="Produits critiques" parent="menu_alya_replenishment"
@@ -28,7 +41,7 @@
     <menuitem id="menu_alya_config" name="Configuration" parent="menu_alya_root" sequence="90"
               groups="alya_admin.group_alya_admin"/>
     <menuitem id="menu_alya_ai_config" name="Analyse IA" parent="menu_alya_config"
-              action="action_alya_ai_config" sequence="1"/>
+              action="action_alya_ai_config_open" sequence="1"/>
     <menuitem id="menu_alya_shop3d_config" name="Boutique 3D" parent="menu_alya_config"
               action="action_alya_shop3d_config" sequence="2"/>
 </odoo>

@@ -63,6 +63,7 @@
                             <field name="alya_use_evening"/>
                             <field name="alya_sensitive_avoid"/>
                             <field name="alya_metadata_demo_only"/>
+                            <field name="alya_catalog_placeholder"/>
                         </group>
                         <group>
                             <field name="alya_skin_type_ids" widget="many2many_tags"/>

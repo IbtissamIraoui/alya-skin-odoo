@@ -178,6 +178,8 @@ class TestAlyaRoutineEngine(TransactionCase):
         tags = {"alya_concern_ids": [(6, 0, self.concern.ids)]}
         self._product("Sérum AHA", "serum", 10, alya_active_ids=[(6, 0, self.aha.ids)], **tags)
         self._product("Nettoyant BHA", "cleanse", 1, alya_active_ids=[(6, 0, bha.ids)], **tags)
+        # Le nettoyant du matin n'est pas réutilisable le soir : le BHA est retenu le soir.
+        self.Product.search([("name", "=", "Test cleanse")]).alya_use_evening = False
         routine = self.engine.build_routine({"concerns": []}, self._answers())
         evening = {row["name"] for row in routine["evening"] if row.get("name")}
         self.assertFalse({"Sérum AHA", "Nettoyant BHA"} <= evening)
@@ -207,6 +209,69 @@ class TestAlyaRoutineEngine(TransactionCase):
         refreshed = self.engine.refresh_rows(routine)
         self.assertEqual(refreshed["morning"][0]["price"], 77)
         self.assertEqual(refreshed["morning"][0]["available_qty"], 0)
+
+    def test_branded_products_are_preferred_to_generic_demo_references(self):
+        generic = self._product("Nettoyant générique", "cleanse", 5, alya_catalog_placeholder=True)
+        routine = self.engine.build_routine({"concerns": []}, self._answers())
+        chosen = [row["product_id"] for row in routine["morning"]]
+        self.assertNotIn(generic.id, chosen)
+        self.Product.search([("name", "=", "Test cleanse")]).alya_routine_step = False
+        routine = self.engine.build_routine({"concerns": []}, self._answers())
+        self.assertIn(generic.id, [row["product_id"] for row in routine["morning"]])
+
+    def test_main_concern_favours_the_matching_active_unless_excluded(self):
+        pores = self.env["alyaskin.skin.concern"].search([("key", "=", "pores")])
+        bha = self.env["alyaskin.skin.active"].search([("key", "=", "bha")])
+        tags = {"alya_concern_ids": [(6, 0, pores.ids)]}
+        plain = self._product("Sérum pores", "serum", 20, **tags)
+        acid = self._product("Sérum BHA", "serum", 60, alya_active_ids=[(6, 0, bha.ids)], **tags)
+        routine = self.engine.build_routine({"concerns": []}, self._answers(main_concern="pores"))
+        evening = [row["product_id"] for row in routine["evening"]]
+        self.assertIn(acid.id, evening)
+        self.assertNotIn(acid.id, [row["product_id"] for row in routine["morning"]])
+        routine = self.engine.build_routine({"concerns": []}, self._answers(main_concern="pores", avoid_actives=["bha"]))
+        self.assertNotIn(acid.id, [row["product_id"] for row in routine["evening"]])
+        self.assertIn(plain.id, [row["product_id"] for row in routine["evening"]])
+
+    def _row(self, routine, step):
+        return next(row for row in routine["morning"] if row["step"] == step)
+
+    def test_over_budget_routine_shows_one_total_and_a_coherent_split(self):
+        # Essentiels : nettoyant 100 + crème 50 + solaire 50 = 200 DH pour un budget de 150 DH.
+        self.Product.search([("name", "=", "Test cleanse")]).list_price = 100
+        routine = self.engine.build_routine({"concerns": []}, self._answers(budget="150"))
+        self.assertEqual(routine["total"], 200)
+        self.assertEqual(routine["over_budget_amount"], 50)
+        self.assertIn("Hors budget", routine["budget_note"])
+        # Les moins chers entrent dans le budget, le plus cher est « Hors budget ».
+        self.assertFalse(self._row(routine, "spf")["over_budget"])
+        self.assertFalse(self._row(routine, "hydrate")["over_budget"])
+        self.assertTrue(self._row(routine, "cleanse")["over_budget"])
+        # Un solaire plus cher que tout le budget est quand même proposé, signalé hors budget.
+        self.Product.search([("name", "=", "Test spf")]).list_price = 200
+        routine = self.engine.build_routine({"concerns": []}, self._answers(budget="150"))
+        self.assertTrue(self._row(routine, "spf")["product_id"])
+        self.assertTrue(self._row(routine, "spf")["over_budget"])
+        self.assertFalse(self._row(routine, "cleanse")["over_budget"])
+        self.assertEqual(routine["total"], 350)
+        self.assertEqual(routine["over_budget_amount"], 200)
+
+    def test_over_budget_picks_the_cheapest_compatible_essential(self):
+        pores = self.env["alyaskin.skin.concern"].search([("key", "=", "pores")])
+        combination = self.env["alyaskin.skin.profile"].search([("key", "=", "combination")])
+        self.Product.search([("name", "=", "Test spf")]).list_price = 200
+        tailored = self._product("Crème pores mixte", "hydrate", 90, alya_concern_ids=[(6, 0, pores.ids)],
+                                 alya_skin_type_ids=[(6, 0, combination.ids)])
+        answers = self._answers(budget="150", skin_type="combination", after_wash="shiny", main_concern="pores")
+        routine = self.engine.build_routine({"concerns": []}, answers)
+        self.assertEqual(routine["profile"], "combination")
+        self.assertNotIn(tailored.id, [row["product_id"] for row in routine["morning"]])
+        self.assertEqual(self._row(routine, "hydrate")["price"], 50)
+        # Budget suffisant : le produit le mieux adapté reprend la main.
+        routine = self.engine.build_routine({"concerns": []}, dict(answers, budget="800"))
+        self.assertEqual(self._row(routine, "hydrate")["product_id"], tailored.id)
+        self.assertFalse(routine["over_budget_amount"])
+        self.assertFalse(routine["budget_note"])
 
 
 @tagged("post_install", "-at_install")

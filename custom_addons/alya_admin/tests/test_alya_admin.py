@@ -45,12 +45,38 @@ class TestAlyaAdminSecurity(AlyaAdminCase):
         with self.assertRaises(AccessError):
             self.env["alya.ai.config"].with_user(self.manager).create({})
         with self.assertRaises(AccessError):
+            self.env["alya.ai.config"].with_user(self.manager).action_open_config()
+        with self.assertRaises(AccessError):
             self.env["alya.shop3d.config"].with_user(self.manager).browse(self.env.ref("alya_admin.shop3d_config").id).read(["enabled"])
         config_menu = self.env.ref("alya_admin.menu_alya_config")
         visible = self.env["ir.ui.menu"].with_user(self.manager)._visible_menu_ids()
         self.assertNotIn(config_menu.id, visible)
         self.assertIn(self.env.ref("alya_admin.menu_alya_dashboard").id, visible)
         self.assertIn(config_menu.id, self.env["ir.ui.menu"].with_user(self.admin)._visible_menu_ids())
+
+    def test_catalog_menu_uses_standard_actions_with_role_rights(self):
+        Menu = self.env["ir.ui.menu"]
+        expected = {
+            "alya_admin.menu_alya_catalog_products": "website_sale.product_template_action_website",
+            "alya_admin.menu_alya_catalog_stock": "stock.action_view_inventory_tree",
+            "alya_admin.menu_alya_catalog_receipts": "stock.action_picking_tree_incoming",
+        }
+        for menu_xmlid, action_xmlid in expected.items():
+            menu = self.env.ref(menu_xmlid)
+            self.assertEqual(menu.action, self.env.ref(action_xmlid))
+            for user in (self.manager, self.admin):
+                self.assertIn(menu.id, Menu.with_user(user)._visible_menu_ids(), (menu_xmlid, user.login))
+        Product = self.env["product.template"]
+        # Gestionnaire : lecture des produits, comptage du stock et réceptions.
+        self.assertTrue(Product.with_user(self.manager).has_access("read"))
+        self.assertFalse(Product.with_user(self.manager).has_access("create"))
+        self.assertTrue(self.env["stock.quant"].with_user(self.manager).has_access("write"))
+        self.assertTrue(self.env["stock.picking"].with_user(self.manager).has_access("write"))
+        # Administrateur : création, prix et publication sur le site.
+        product = Product.with_user(self.admin).create({"name": "Produit admin Alya", "list_price": 99})
+        product.write({"list_price": 120, "is_published": True})
+        self.assertTrue(product.is_published)
+        self.assertFalse(self.admin.has_group("base.group_system"))
 
     def test_manager_reads_analyses_but_cannot_erase_them(self):
         analysis = self._paid_analysis()
@@ -64,21 +90,39 @@ class TestAlyaAdminSecurity(AlyaAdminCase):
         self.assertTrue(self.env["alyaskin.skin.analysis"].with_user(self.admin).search([("id", "=", analysis.id)]))
 
     def test_admin_configuration_shows_the_key_state_never_its_value(self):
-        config = self.env["alya.ai.config"].with_user(self.admin).create({})
+        config = self.env["alya.ai.config"].with_user(self.admin)._alya_default_config()
         self.assertEqual(config.provider, "gemini")
         self.assertEqual(config.key_status, "Présente")
         self.assertEqual(config.key_variable, "GEMINI_API_KEY")
         values = config.read()[0]
         self.assertNotIn(FAKE_KEY, json.dumps(values, default=str))
         config.write({"tier": "paid", "hourly_cap": 25})
-        config.action_save()
         self.assertEqual(self.params.get_param("alyaskin_ai.tier"), "paid")
         self.assertEqual(self.params.get_param("alyaskin_ai.hourly_cap"), "25")
         with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
-            self.assertEqual(self.env["alya.ai.config"].with_user(self.admin).create({}).key_status, "Absente")
+            config.invalidate_recordset()
+            self.assertEqual(config.key_status, "Absente")
+
+    def test_menu_always_opens_the_single_saved_configuration(self):
+        Config = self.env["alya.ai.config"].with_user(self.admin)
+        first = Config.action_open_config()
+        self.assertTrue(first["res_id"])
+        self.assertEqual(Config.browse(first["res_id"]).provider, "gemini")
+        # Une valeur changée ailleurs (Réglages) est relue ; la fiche reste la même.
+        self.params.set_param("alyaskin_ai.provider", "anthropic")
+        second = Config.action_open_config()
+        self.assertEqual(second["res_id"], first["res_id"])
+        self.assertEqual(Config.browse(second["res_id"]).provider, "anthropic")
+        self.assertEqual(self.env["alya.ai.config"].sudo().search_count([]), 1)
+        with self.assertRaises(UserError):
+            Config.create({})
+        menu_action = self.env.ref("alya_admin.menu_alya_ai_config").action
+        self.assertEqual(menu_action._name, "ir.actions.server")
+        result = menu_action.with_user(self.admin).run()
+        self.assertEqual(result["res_id"], first["res_id"])
 
     def test_test_connection_sends_a_text_request_and_hides_the_key(self):
-        config = self.env["alya.ai.config"].with_user(self.admin).create({})
+        config = self.env["alya.ai.config"].with_user(self.admin)._alya_default_config()
         ok = MagicMock(status_code=200)
         ok.json.return_value = {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "OK"}]}}]}
         with patch(POST, return_value=ok) as post:

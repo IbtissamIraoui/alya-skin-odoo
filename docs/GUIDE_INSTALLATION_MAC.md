@@ -71,10 +71,110 @@ Avant toute restauration, vérifier la base cible et restaurer uniquement dans u
 
 ## 6. Limites et composants non installés
 
-- `wkhtmltopdf` n’est pas trouvé dans le PATH; Odoo 19 s’appuie sur cet exécutable pour imprimer ses rapports QWeb en PDF. La page officielle amont répertorie une installation macOS 64 bits, sans binaire Apple Silicon distinct; le dépôt de packaging amont est archivé depuis 2023. La compatibilité native Apple Silicon n’est donc pas confirmée. Aucun installateur n’a été lancé; il faut choisir une voie compatible avant d’installer un composant système. Références : [documentation Odoo sur les rapports QWeb](https://www.odoo.com/documentation/19.0/fr/developer/howtos/backend.html), [téléchargements wkhtmltopdf](https://wkhtmltopdf.org/downloads), [dépôt de packaging archivé](https://github.com/wkhtmltopdf/packaging).
+- `wkhtmltopdf` n’est pas installé : les factures, devis et bons de livraison Odoo ne s’impriment pas en PDF (« Wkhtmltopdf est introuvable »). La solution proposée est décrite à la section 8 ; rien n’a été installé. Le rapport PDF de l’analyse premium et la fiche de réapprovisionnement n’en dépendent pas (ReportLab).
 - `rtlcss` n’a pas été trouvé; le site est en français gauche-à-droite et ce composant RTL n’est pas requis pour cette démonstration.
-- SMTP n’est ni configuré ni vérifié. Le scénario crée un message en file `outgoing`; cela ne signifie pas qu’il a été livré.
+- Aucun serveur SMTP réel n’est configuré. Sans serveur, les alertes de retour en stock finissent en « Échec de l’envoi ». Pour la démonstration, utiliser le serveur de capture local décrit à la section 7 : il reçoit les e-mails sans jamais les envoyer.
 - Le serveur ne doit pas tourner sur un port déjà occupé. Les commandes CLI doivent toujours inclure `--database=alya_skin_dev` et `--workers=0`.
+
+## 7. E-mails en démonstration : serveur SMTP de capture local
+
+Pour montrer un e-mail reçu (alerte de retour en stock, confirmation de commande) sans rien envoyer sur Internet, on fait pointer Odoo vers **Mailpit**, un serveur SMTP de développement. Il accepte tous les messages sur `127.0.0.1:1025`, ne les relaie à personne et les affiche dans une boîte de réception web sur `http://127.0.0.1:8025`.
+
+### 7.1 Installer et lancer Mailpit
+
+```sh
+brew install mailpit
+mailpit --smtp 127.0.0.1:1025 --listen 127.0.0.1:8025
+```
+
+Laisser ce terminal ouvert pendant la démonstration (Ctrl+C pour arrêter). Les deux adresses restent sur `127.0.0.1` : rien n’est exposé sur le réseau. Les messages capturés sont gardés en mémoire et disparaissent à l’arrêt. Variante sans Homebrew : `docker run --rm -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/mailpit`.
+
+### 7.2 Brancher Odoo sur Mailpit
+
+Choisir **une** des deux méthodes.
+
+**Méthode A, depuis le back-office (conseillée, elle reste dans la base).** Activer le mode développeur (`http://127.0.0.1:8069/odoo?debug=1`), puis **Paramètres → Technique → Serveurs de messagerie sortants → Nouveau** :
+
+| Champ | Valeur |
+|---|---|
+| Nom | Mailpit (démo locale) |
+| Priorité | 1 |
+| Authentifier avec | Nom d’utilisateur |
+| Serveur SMTP | `127.0.0.1` |
+| Port SMTP | `1025` |
+| Sécurité de la connexion | Aucune |
+| Nom d’utilisateur / mot de passe | vides |
+
+Cliquer **Tester la connexion** : Odoo doit indiquer que la connexion a réussi. Avant de passer en production, archiver ce serveur et en créer un vrai.
+
+**Méthode B, en option de lancement (rien n’est écrit dans la base).** Ajouter ces options à la commande de la section 2 :
+
+```sh
+  --smtp=127.0.0.1 --smtp-port=1025 --email-from=boutique@alya-skin.test
+```
+
+Elles ne servent que si aucun serveur sortant n’est défini dans la base : la méthode A est prioritaire.
+
+Dans les deux cas, la société doit avoir une adresse e-mail (**Paramètres → Sociétés**) : l’expéditeur des alertes est l’adresse de la société.
+
+### 7.3 Montrer un e-mail reçu pendant la démo
+
+1. Sur le site, inscrire une adresse fictive (par exemple `cliente@example.test`) à l’alerte « Me prévenir » d’un produit en rupture.
+2. Dans **Alya Skin → Catalogue → Stock**, remettre une quantité positive sur ce produit et l’appliquer.
+3. Lancer l’envoi sans attendre les tâches planifiées : **Paramètres → Technique → Actions planifiées**, ouvrir « Alya Skin : notifications de retour en stock » puis **Exécuter manuellement**, ensuite la tâche **Mail : gestionnaire de la file d’e-mails** (*Mail: Email Queue Manager*).
+4. Ouvrir `http://127.0.0.1:8025` : l’e-mail apparaît, avec son objet, son HTML et le lien vers le produit.
+
+Pour montrer **l’e-mail du bon d’achat** (programme « Bon pour la deuxième commande ») :
+
+1. Sur le site, connecté avec un compte client qui n’a encore aucune commande payée, commander au moins 100 DH de produits (l’analyse premium ne compte pas) et payer avec le paiement de démonstration.
+2. La page de confirmation affiche le code du bon. Odoo envoie au même moment l’e-mail du bon (modèle « Alya Skin : bon pour la deuxième commande » : code, remise de 10 %, date limite, sans pièce jointe) ; il part immédiatement et apparaît tout de suite dans Mailpit. L’e-mail de confirmation de commande arrive aussi, mais sans le code : le code est dans l’e-mail du bon, envoyé séparément.
+3. Le code reste visible dans l’espace client (`/my`) et sur la page de la commande, tant qu’il n’a pas servi.
+
+Les alertes déjà en « Échec de l’envoi » se relancent depuis **Alya Skin → Boutique → Alertes retour en stock**, bouton **Relancer**, puis les étapes 3 et 4. Les e-mails Odoo restés en échec (**Paramètres → Technique → E-mails**, filtre « Échec ») peuvent aussi être renvoyés avec **Réessayer**.
+
+### 7.4 Dépannage
+
+- **Connexion refusée** : Mailpit n’est pas lancé, ou un autre programme occupe le port 1025 (`lsof -i :1025`).
+- **Rien dans Mailpit, e-mail resté « Sortant »** : la file d’e-mails n’a pas tourné ; relancer l’étape 3.
+- **« Échec de l’envoi » malgré Mailpit** : vérifier que le serveur sortant a la sécurité « Aucune » (Mailpit n’utilise ni TLS ni mot de passe) et qu’aucun autre serveur sortant ne passe avant lui (priorité plus basse = utilisé en premier).
+
+## 8. PDF Odoo standard (wkhtmltopdf) sur Mac Apple Silicon
+
+Odoo 19 imprime ses rapports QWeb (devis, factures, bons de livraison) avec l’exécutable `wkhtmltopdf`, de préférence la version **0.12.6 « with patched qt »**. État de ce Mac au 7 novembre 2026 : processeur `arm64`, macOS 15.8.1, `wkhtmltopdf` absent, **Rosetta 2 absent**, et Homebrew ne propose plus de cask `wkhtmltopdf` (le projet amont est archivé).
+
+### 8.1 Solution proposée (à valider avant toute installation)
+
+Le seul paquet macOS officiel est le paquet Intel `wkhtmltox-0.12.6-2.macos-cocoa.pkg`. Sur Apple Silicon, il fonctionne par la traduction Rosetta 2. Deux installations système, qui demandent le mot de passe administrateur du Mac :
+
+1. Installer Rosetta 2 (composant Apple) :
+
+   ```sh
+   softwareupdate --install-rosetta --agree-to-license
+   ```
+
+2. Télécharger `wkhtmltox-0.12.6-2.macos-cocoa.pkg` depuis la page des versions du dépôt officiel (`https://github.com/wkhtmltopdf/packaging/releases`, version 0.12.6-2), vérifier que le fichier vient bien de ce dépôt, puis l’ouvrir et suivre l’installateur. Il dépose `wkhtmltopdf` dans `/usr/local/bin`.
+
+3. Vérifier, puis redémarrer Odoo depuis un Terminal (le `PATH` doit contenir `/usr/local/bin`) :
+
+   ```sh
+   /usr/local/bin/wkhtmltopdf --version   # attendu : wkhtmltopdf 0.12.6 (with patched qt)
+   ```
+
+4. Dans Odoo, mode développeur, **Paramètres → Technique → Paramètres système** : créer `report.url` = `http://127.0.0.1:8069`, pour que wkhtmltopdf récupère les feuilles de style en local. Imprimer ensuite un devis : le PDF doit avoir l’en-tête et la mise en page de la société.
+
+Pour revenir en arrière : supprimer `/usr/local/bin/wkhtmltopdf` et `/usr/local/bin/wkhtmltoimage` ; Rosetta peut rester installé sans effet sur le reste.
+
+### 8.2 Alternatives écartées
+
+- **Binaire Homebrew ou compilation native arm64** : plus de cask maintenu, et une compilation de Qt 4 patché n’est pas raisonnable pour le projet.
+- **wkhtmltopdf « unpatched qt »** (paquets tiers) : Odoo l’accepte, mais en-têtes et pieds de page sont mal placés.
+- **Odoo dans Docker** (image officielle avec wkhtmltopdf) : fonctionne, mais change toute l’installation validée (base, filestore, addons) ; à garder pour un futur déploiement, pas pour la démo.
+
+### 8.3 Ce qui marche déjà sans wkhtmltopdf
+
+- Le **rapport PDF de l’analyse premium** (`/guide-routine-premium/analyse/<jeton>/pdf`) est produit par ReportLab : il a été vérifié le 7 novembre 2026 (réponse HTTP 200, type `application/pdf`, routine, total et dépassement de budget présents).
+- La **fiche de réapprovisionnement** (bouton « Fiche PDF » et `scripts/generate_replenishment_pdf.sh`) est aussi produite par ReportLab.
+- Les e-mails de commande joignent un PDF : sans wkhtmltopdf, l’envoi reste différé (`sale.async_emails`) et ne bloque jamais le paiement.
 
 ### Démonstration du paiement web
 

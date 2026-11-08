@@ -8,20 +8,35 @@ from .ai_service import (
     AGE_RANGES, CONCERN_KEYS, CURRENT_ROUTINES, PROFILE_KEYS, RED_FLAG_KEYS, SAFE_RED_FLAGS,
 )
 
-# (moment, step, position in the displayed routine, label). Listed by priority: the
-# essentials claim the budget first, the optional steps only use what remains.
+# (moment, step, position in the displayed routine, label). Listed by budget priority: the
+# sun protection claims its share first, then the other essentials, and the optional steps
+# only use what remains. The display order is given by the position.
 ROUTINE_PLAN = [
-    ("morning", "cleanse", 10, "Nettoyer doucement"),
     ("morning", "spf", 40, "Terminer par une protection solaire SPF 30 ou 50"),
-    ("morning", "hydrate", 30, "Hydrater"),
+    ("morning", "cleanse", 10, "Nettoyer doucement"),
     ("evening", "cleanse", 20, "Nettoyer pour retirer les impuretés"),
+    ("morning", "hydrate", 30, "Hydrater"),
     ("evening", "hydrate", 40, "Maintenir l’hydratation"),
     ("evening", "remove", 10, "Démaquiller"),
-    ("morning", "serum", 20, "Appliquer un sérum adapté"),
     ("evening", "serum", 30, "Appliquer un sérum sans superposer les actifs forts"),
+    ("morning", "serum", 20, "Appliquer un sérum adapté"),
 ]
 OPTIONAL_STEPS = {"serum", "remove"}
+ESSENTIAL_STEPS = {"cleanse", "hydrate", "spf"}
 STRONG_ACTIVES = {"retinol", "aha", "bha"}
+# Documented actives that answer the main concern (e.g. visible pores → BHA).
+CONCERN_ACTIVES = {
+    "blackheads": {"bha"},
+    "pores": {"bha"},
+    "blemishes": {"bha"},
+    "shine": {"bha"},
+    "texture": {"aha", "bha"},
+    "dullness": {"aha"},
+    "pigmentation_marks": {"aha"},
+    "dehydration": {"hyaluronic_acid", "urea", "snail_mucin"},
+    "redness": {"centella"},
+}
+ALL_PROFILES = 5
 
 SKIN_NEEDS = {
     "blackheads": "Garder les pores dégagés avec un nettoyage régulier et doux.",
@@ -79,7 +94,8 @@ class AlyaRoutineEngine(models.AbstractModel):
             return "sensitive"
         if answers["after_wash"] == "tight":
             return "dry"
-        if answers["after_wash"] == "shiny":
+        if answers["after_wash"] == "shiny" and answers["skin_type"] != "combination":
+            # A combination skin is shiny on the T-zone: the declared type stays the right one.
             return "oily"
         return answers["skin_type"]
 
@@ -143,9 +159,21 @@ class AlyaRoutineEngine(models.AbstractModel):
         }
         if answers["current_routine"] == "none":
             result["advice"].insert(0, "Vous débutez : commencez par nettoyant, crème et protection solaire, puis ajoutez le sérum.")
-        for moment, step, position, label in ROUTINE_PLAN:
-            if step == "remove" and answers["makeup"] != "yes":
-                continue
+        main_concern = answers["main_concern"]
+        wanted_actives = CONCERN_ACTIVES.get(main_concern, set()) - avoid_actives
+
+        def score(product):
+            product_concerns = set(product.alya_concern_ids.mapped("key"))
+            product_actives = set(product.alya_active_ids.mapped("key"))
+            profiles = product.alya_skin_type_ids.mapped("key")
+            return (
+                4 * (main_concern in product_concerns)
+                + len(product_concerns & (concern_keys - {main_concern}))
+                + 5 * bool(product_actives & wanted_actives)
+                + (profile_key in profiles and len(profiles) < ALL_PROFILES)
+            )
+
+        def eligible(moment, step):
             candidates = self.env["product.template"].sudo().search([
                 ("alya_routine_step", "=", step), ("is_published", "=", True),
                 ("alya_analysis_service", "=", False),
@@ -162,47 +190,138 @@ class AlyaRoutineEngine(models.AbstractModel):
             if step == "serum":
                 # A serum is only proposed when it answers a concern of this skin.
                 candidates = candidates.filtered(lambda product: product.alya_concern_ids & concerns)
-            candidates = candidates.sorted(
-                key=lambda product: (-len(product.alya_concern_ids & concerns), product.list_price, product.id)
-            )
-            selected = self.env["product.template"]
+            # Generic demo references only stand in when no branded product fits the step.
+            branded = candidates.filtered(lambda product: not product.alya_catalog_placeholder)
+            candidates = branded or candidates
+            return candidates.sorted(key=lambda product: (-score(product), product.list_price, product.id))
+
+        plan = [(moment, step, position, label) for moment, step, position, label in ROUTINE_PLAN
+                if step != "remove" or answers["makeup"] == "yes"]
+        pool = {(moment, step): eligible(moment, step) for moment, step, _position, _label in plan}
+        covered = set()
+
+        def cheapest_price(step):
+            prices = [product.list_price for (moment, key), products in pool.items()
+                      if key == step for product in products]
+            return min(prices) if prices else 0.0
+
+        # The cheapest compatible essentials already exceed the budget: the routine keeps only the
+        # essential steps, each with its cheapest compatible product, and says by how much it goes over.
+        over_budget_mode = sum(cheapest_price(step) for step in ESSENTIAL_STEPS) > budget
+
+        def reserve_for(current):
+            """Cheapest price still needed by the essential steps not yet covered."""
+            total = 0.0
+            for step in ESSENTIAL_STEPS - covered - {current}:
+                prices = [product.list_price for (moment, key), products in pool.items()
+                          if key == step for product in products if product not in chosen_products]
+                reused = any(product in chosen_products for (moment, key), products in pool.items()
+                             if key == step for product in products)
+                if prices and not reused:
+                    total += min(prices)
+            return total
+
+        def stacks_strong_actives(product):
+            existing_strong = chosen_active_keys & STRONG_ACTIVES
+            new_strong = set(product.alya_active_ids.mapped("key")) & STRONG_ACTIVES
+            if existing_strong and new_strong and not new_strong <= existing_strong:
+                note = "%s écarté : à ne pas superposer avec les actifs forts déjà retenus." % product.name
+                if note not in conflict_notes:
+                    conflict_notes.append(note)
+                return True
+            return False
+
+        def first_fitting(candidates, needed):
             for product in candidates:
-                if product in chosen_products:
-                    selected = product
-                    break
-                if used_total + product.list_price > budget:
-                    continue
-                keys = set(product.alya_active_ids.mapped("key"))
-                existing_strong = chosen_active_keys & STRONG_ACTIVES
-                new_strong = keys & STRONG_ACTIVES
-                if existing_strong and new_strong and not new_strong <= existing_strong:
-                    note = "%s écarté : à ne pas superposer avec les actifs forts déjà retenus." % product.name
-                    if note not in conflict_notes:
-                        conflict_notes.append(note)
-                    continue
-                selected = product
-                chosen_products |= product
-                chosen_active_keys.update(keys)
-                used_total += product.list_price
-                break
+                if used_total + product.list_price + needed <= budget and not stacks_strong_actives(product):
+                    return product
+            return self.env["product.template"]
+
+        def cheapest(candidates):
+            ordered = candidates.sorted(key=lambda product: (product.list_price, -score(product), product.id))
+            return next((product for product in ordered if not stacks_strong_actives(product)),
+                        self.env["product.template"])
+
+        rows = []
+        for moment, step, position, label in plan:
+            candidates = pool[(moment, step)]
+            selected = candidates.filtered(lambda product: product in chosen_products)[:1]
+            skipped_for_budget = over_budget_mode and step not in ESSENTIAL_STEPS
+            if not selected and not skipped_for_budget:
+                if over_budget_mode:
+                    selected = cheapest(candidates)
+                else:
+                    reserve = reserve_for(step) if step in ESSENTIAL_STEPS else 0.0
+                    # First keep enough for the other essentials, then accept what the budget allows.
+                    selected = first_fitting(candidates, reserve) or first_fitting(candidates, 0.0)
+                    if not selected and step in ESSENTIAL_STEPS:
+                        selected = cheapest(candidates)
+                if selected:
+                    chosen_products |= selected
+                    chosen_active_keys.update(selected.alya_active_ids.mapped("key"))
+                    used_total += selected.list_price
             if selected:
-                result[moment].append(self._product_row(selected, step, position, label))
+                covered.add(step)
+                rows.append((moment, self._product_row(selected, step, position, label)))
             elif step not in OPTIONAL_STEPS or step == "remove":
-                result[moment].append({
+                if skipped_for_budget:
+                    note = "Non retenu : votre budget ne couvre déjà pas les étapes essentielles."
+                elif candidates:
+                    note = "Aucune référence disponible ne correspond à ce budget."
+                else:
+                    note = "Aucune référence disponible ne correspond à votre peau et à vos exclusions."
+                rows.append((moment, {
                     "step": step, "position": position, "label": label,
-                    "product_id": False, "name": False, "price": 0,
-                    "missing_note": "Aucune référence disponible ne correspond à ce budget et à vos exclusions.",
-                })
+                    "product_id": False, "name": False, "price": 0, "missing_note": note,
+                }))
+        for moment, row in rows:
+            result[moment].append(row)
         for moment in ("morning", "evening"):
             result[moment].sort(key=lambda row: row["position"])
-        result["total"] = round(used_total, 2)
         result["metadata_note"] = "Les types de peau et actifs du catalogue sont des métadonnées de démonstration; vérifiez l’INCI de l’emballage."
-        return result
+        return self._apply_budget(result)
+
+    @api.model
+    def _apply_budget(self, routine):
+        """One total for the whole routine; when it exceeds the budget, the cheapest products are
+        counted within the budget first and the others are flagged « Hors budget »."""
+        prices = {}
+        for moment in ("morning", "evening"):
+            for row in routine.get(moment, []):
+                if row.get("product_id"):
+                    prices[row["product_id"]] = row["price"]
+        budget = routine.get("budget") or 0
+        total = round(sum(prices.values()), 2)
+        within, running = set(), 0.0
+        for product_id, price in sorted(prices.items(), key=lambda item: (item[1], item[0])):
+            if running + price <= budget:
+                within.add(product_id)
+                running += price
+        for moment in ("morning", "evening"):
+            for row in routine.get(moment, []):
+                if row.get("product_id"):
+                    row["over_budget"] = row["product_id"] not in within
+                    row["over_budget_note"] = (
+                        "Hors budget : proposée car cette étape est essentielle." if row["over_budget"] else False
+                    )
+        routine.pop("extra_total", None)
+        routine["total"] = total
+        routine["over_budget_amount"] = round(max(0.0, total - budget), 2)
+        routine["budget_note"] = (
+            "La routine dépasse votre budget de %s DH de %s DH. Nous avons retenu, pour chaque étape "
+            "essentielle, le produit compatible le moins cher ; les produits marqués « Hors budget » "
+            "sont ceux qui dépassent votre budget." % (budget, self._fmt(routine["over_budget_amount"]))
+            if routine["over_budget_amount"] else False
+        )
+        return routine
+
+    @staticmethod
+    def _fmt(amount):
+        return ("%.2f" % amount).rstrip("0").rstrip(".")
 
     @api.model
     def refresh_rows(self, routine):
         """Replace the stored price and stock by the live Odoo values before display."""
-        seen = {}
         for moment in ("morning", "evening"):
             for row in routine.get(moment, []):
                 if not row.get("product_id"):
@@ -212,10 +331,9 @@ class AlyaRoutineEngine(models.AbstractModel):
                 row["available_qty"] = product.product_variant_id.free_qty if available else 0
                 if available:
                     row["price"] = product.list_price
-                    seen[product.id] = product.list_price
-        if seen:
-            routine["total"] = round(sum(seen.values()), 2)
-        return routine
+        if routine.get("blocked_for_safety"):
+            return routine
+        return self._apply_budget(routine)
 
     @api.model
     def serialize_answers(self, answers):

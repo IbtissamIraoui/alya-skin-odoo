@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- E-mail du bon, sans pièce jointe : le modèle standard joint une carte PDF à code-barres,
+         dont le rendu échoue sans les composants PDF et bloquerait la confirmation du paiement. -->
+    <record id="mail_template_second_order_coupon" model="mail.template">
+        <field name="name">Alya Skin : bon pour la deuxième commande</field>
+        <field name="model_id" ref="loyalty.model_loyalty_card"/>
+        <field name="subject">Votre bon Alya Skin : 10 % sur votre prochaine commande</field>
+        <field name="partner_to" eval="False"/>
+        <field name="use_default_to" eval="True"/>
+        <field name="description">Envoyé après la première commande payée sur le site</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #3b2a35;">
+    <p>Bonjour <t t-out="object._mail_get_customer().name or ''">Cliente</t>,</p>
+    <p>Merci pour votre première commande chez <t t-out="object.program_id.company_id.name or ''">Alya Skin</t> !
+       Voici votre bon pour la prochaine :</p>
+    <p t-foreach="object.program_id.reward_ids" t-as="reward" style="font-size: 20px; font-weight: bold; color: #6B4560;"
+       t-out="reward.description">10 % sur votre prochaine commande</p>
+    <p style="margin: 16px 0;">
+        <strong style="padding: 12px 10px; border-radius: 4px; background-color: #F3ECEA; font-size: 18px; letter-spacing: 1px;"
+                t-out="object.code or ''">044a-1234-abcd</strong>
+    </p>
+    <p t-if="object.expiration_date">Valable jusqu’au <t t-out="format_date(object.expiration_date) or ''">01/01/2027</t>, pour une seule commande.</p>
+    <p>Saisissez ce code dans le champ « Appliquer » de votre panier sur le site. Il ne s’applique pas à l’analyse premium.</p>
+    <p>À bientôt,<br/>L’équipe Alya Skin</p>
+</div>
+        </field>
+    </record>
+
+    <!-- Programme standard « Coupons pour la prochaine commande » (sale_loyalty / website_sale_loyalty).
+         Première commande payée sur le site d'au moins 100 DH TTC hors analyse premium : bon de 10 %
+         valable 30 jours, à usage unique (1 point par commande, la remise coûte 1 point). -->
+    <record id="loyalty_program_second_order" model="loyalty.program">
+        <field name="name">Bon pour la deuxième commande</field>
+        <field name="program_type">next_order_coupons</field>
+        <field name="trigger">auto</field>
+        <field name="applies_on">future</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="ecommerce_ok" eval="True"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="portal_visible" eval="True"/>
+        <field name="portal_point_name">bon(s) d'achat</field>
+        <field name="alya_first_order_only" eval="True"/>
+        <field name="alya_coupon_validity_days">30</field>
+        <field name="rule_ids" eval="[(5, 0, 0), (0, 0, {
+            'mode': 'auto',
+            'minimum_amount': 100,
+            'minimum_amount_tax_mode': 'incl',
+            'minimum_qty': 0,
+            'product_domain': &quot;[('alya_analysis_service', '=', False)]&quot;,
+            'reward_point_mode': 'order',
+            'reward_point_amount': 1,
+        })]"/>
+        <field name="reward_ids" eval="[(5, 0, 0), (0, 0, {
+            'reward_type': 'discount',
+            'discount_mode': 'percent',
+            'discount': 10,
+            'discount_applicability': 'specific',
+            'discount_product_domain': &quot;[('alya_analysis_service', '=', False)]&quot;,
+            'required_points': 1,
+            'description': '10 % sur votre prochaine commande (hors analyse premium)',
+        })]"/>
+        <field name="communication_plan_ids" eval="[(5, 0, 0), (0, 0, {
+            'trigger': 'create',
+            'mail_template_id': ref('alya_admin.mail_template_second_order_coupon'),
+        })]"/>
+    </record>
+</odoo>

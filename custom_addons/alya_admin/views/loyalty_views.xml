@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="loyalty_program_view_form_alya" model="ir.ui.view">
+        <field name="name">loyalty.program.form.alya_admin</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="arch" type="xml">
+            <field name="date_to" position="after">
+                <field name="alya_first_order_only" invisible="program_type != 'next_order_coupons'"/>
+                <field name="alya_coupon_validity_days" invisible="program_type != 'next_order_coupons'"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Raccourci Alya Skin > Boutique : la fiche standard du programme (règles, remise, bons générés). -->
+    <record id="action_alya_second_order_program" model="ir.actions.act_window">
+        <field name="name">Bon pour la deuxième commande</field>
+        <field name="res_model">loyalty.program</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="alya_admin.loyalty_program_second_order"/>
+        <field name="view_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Bloc commun : code, remise et date limite d'un bon. -->
+    <template id="next_order_coupon_notice" name="Bon d'achat Alya">
+        <div t-if="coupons" class="alert alert-success mt-3 o_alya_next_order_coupon" role="status">
+            <h4 class="alert-heading">Votre bon pour la prochaine commande</h4>
+            <p t-foreach="coupons" t-as="coupon" class="mb-1">
+                Code <strong class="font-monospace user-select-all" t-out="coupon.code"/>
+                · <t t-out="coupon._alya_reward_label()"/>
+                <t t-if="coupon.expiration_date"> · valable jusqu’au <span t-out="coupon.expiration_date" t-options="{'widget': 'date'}"/></t>
+            </p>
+            <p class="small mb-0">Saisissez ce code dans le champ « Appliquer » du panier lors de votre prochaine commande. Il n’est utilisable qu’une fois.</p>
+        </div>
+    </template>
+
+    <template id="website_sale_confirmation_alya_coupon" inherit_id="website_sale.confirmation" name="Bon d'achat Alya après paiement">
+        <xpath expr="//div[@id='order_name']" position="after">
+            <t t-call="alya_admin.next_order_coupon_notice">
+                <t t-set="coupons" t-value="order._alya_next_order_coupons()"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="sale_order_portal_alya_coupon" inherit_id="sale.sale_order_portal_content" name="Bon d'achat Alya sur la commande">
+        <xpath expr="//div[@id='total']" position="after">
+            <t t-call="alya_admin.next_order_coupon_notice">
+                <t t-set="coupons" t-value="sale_order._alya_next_order_coupons().filtered(lambda coupon: coupon.points > 0)"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home_alya_coupon" inherit_id="portal.portal_my_home" name="Bons d'achat Alya">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-call="alya_admin.next_order_coupon_notice">
+                <t t-set="coupons" t-value="request.env['loyalty.card']._alya_portal_coupons(request.env.user.partner_id)"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

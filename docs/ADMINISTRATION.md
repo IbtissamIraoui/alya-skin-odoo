@@ -12,9 +12,13 @@ exactement comme avant.
 | Tableau de bord | Ventes du jour en DH, produits critiques, alertes en attente, analyses IA du mois (nombre, échecs, coût estimé). Chaque tuile ouvre la liste, le graphe ou le pivot correspondant. | oui | oui |
 | Analyses IA → Analyses | Liste et fiche en lecture seule : statut, fournisseur, modèle, date, tentatives, durée, coût, appels au fournisseur. Bouton « Supprimer les données ». | lecture | lecture et suppression |
 | Analyses IA → Journal des appels | Un enregistrement par appel au fournisseur : durée, tokens, statut, coût. Vues liste, graphe et pivot. | oui | oui |
+| Catalogue → Produits | Action standard « Produits » du site (`website_sale`) : fiches, photo, prix, bouton de publication sur le site. | lecture | création, prix, photo, publication |
+| Catalogue → Stock | Action standard « Inventaire physique » (`stock`) : quantités disponibles, saisie et application des comptages. | oui | oui |
+| Catalogue → Réceptions | Action standard « Réceptions » (`stock`) : arrivages fournisseurs, validation. | oui | oui |
 | Boutique → Alertes retour en stock | Filtres par produit et par état. Le bouton « Relancer » remet les erreurs en attente et lance l'envoi tout de suite. | oui | oui |
+| Boutique → Bon pour la deuxième commande | Fiche du programme standard « Coupons pour la prochaine commande » : première commande payée sur le site d'au moins 100 DH TTC (hors analyse premium) → bon de 10 % valable 30 jours, à usage unique, non applicable à l'analyse premium. Onglet des bons générés. | lecture | modification |
 | Réapprovisionnement | Produits critiques, Analyse ABC (écran de `smart_replenishment`), Notes fournisseurs. | oui | oui |
-| Configuration → Analyse IA | Fournisseur, modèle, palier, plafonds, taux $ → DH. Affiche l'état de la clé (présente ou absente, jamais sa valeur) et les avertissements de production. Bouton « Tester la connexion ». | non | oui |
+| Configuration → Analyse IA | Ouvre toujours l'unique fiche de configuration, relue depuis les paramètres enregistrés (aussi modifiables dans Paramètres → Conseiller IA) ; elle ne peut être ni dupliquée ni supprimée. Fournisseur, modèle, palier, plafonds, taux $ → DH. Affiche l'état de la clé (présente ou absente, jamais sa valeur) et les avertissements de production. Bouton « Tester la connexion ». | non | oui |
 | Configuration → Boutique 3D | Interrupteur de la visite, catégories de chaque rayon, produits masqués. | non | oui |
 
 ## Sécurité
@@ -22,9 +26,21 @@ exactement comme avant.
 - **Alya Gestionnaire** : suivi au quotidien. Ce groupe inclut « Utilisateur stock » et « Ventes :
   tous les documents ». Une règle d'enregistrement lui cache les analyses dont les données ont été
   effacées.
-- **Alya Administrateur** : inclut le gestionnaire. Il a en plus les deux écrans de configuration
-  et la suppression des données d'une analyse. Ce groupe n'est **pas** administrateur système. La
+- **Alya Administrateur** : inclut le gestionnaire et « Gestion des produits » (création, prix et
+  publication des produits). Il a en plus les deux écrans de configuration et la suppression des
+  données d'une analyse. Ce groupe n'est **pas** administrateur système. La
   page Paramètres → Conseiller IA reste réservée aux administrateurs système.
+- **Catalogue** : les trois menus pointent vers les actions standard d'Odoo, sans modèle ni vue
+  dupliqués. Les droits viennent des groupes impliqués : le gestionnaire (Utilisateur stock) lit
+  les produits, compte et ajuste le stock et valide les réceptions ; seul l'administrateur crée ou
+  modifie un produit et le publie sur le site.
+- **Bon de deuxième commande** : programme standard de `website_sale_loyalty`, créé par
+  `data/loyalty_data.xml`. Le module n'ajoute que deux réglages au programme : « Première
+  commande uniquement » (une commande ne contenant qu'une analyse ne compte pas) et « Validité
+  des bons (jours) ». La cliente voit son code sur la page de confirmation, dans `/my`, sur la page
+  de sa commande et dans l'e-mail du bon (modèle « Alya Skin : bon pour la deuxième commande »,
+  sans la carte PDF du modèle standard, dont le rendu échoue sans wkhtmltopdf) ; elle le saisit dans le champ « Appliquer » du
+  panier.
 - Pour attribuer un rôle : **Paramètres → Utilisateurs**, fiche de l'utilisateur, ligne
   « Alya Skin ».
 - **Aucune vue n'affiche la photo, la clé ni le contenu brut du bilan.** La photo n'est jamais
@@ -69,9 +85,15 @@ Un appel Gemini Flash-Lite réel coûte environ 0,007 DH.
 python odoo-bin -c odoo-alya.conf -d alya_test_auto -u alya_admin --test-enable --test-tags=/alya_admin --stop-after-init --http-port=8076
 ```
 
-Les 10 tests vérifient :
+Les 17 tests vérifient :
 - un gestionnaire ne peut ouvrir ni la configuration IA ni la configuration 3D, et ne voit pas le
   menu Configuration ;
+- le menu Configuration → Analyse IA ouvre toujours la même fiche, relue depuis les paramètres,
+  et aucune seconde fiche ne peut être créée ;
+- les menus Catalogue pointent vers les actions standard, avec les droits de chaque rôle ;
+- le bon de deuxième commande : règles du programme, bon reçu après la première commande,
+  remise de 10 % hors analyse sur la deuxième, refus à la troisième utilisation, aucun bon pour
+  une analyse seule, pour moins de 100 DH de produits ou pour une commande saisie au back-office ;
 - un gestionnaire ne peut pas effacer une analyse, et la règle lui cache les analyses effacées ;
 - la clé n'apparaît dans aucune donnée de la configuration, ni dans le journal ;
 - aucune vue du module n'affiche de champ secret, et aucun champ photo n'existe ;

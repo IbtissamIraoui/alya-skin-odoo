@@ -67,6 +67,8 @@ def build_analysis_pdf(analysis, answers, routine, doctors=None, labels=None, ba
             name = escape(str(item.get("name") or "À choisir dans le catalogue"))
             if item.get("url"):
                 name = '<link href="%s">%s</link>' % (escape(base_url + item["url"], quote=True), name)
+            if item.get("over_budget"):
+                name += " <i>(hors budget)</i>"
             rows.append([
                 Paragraph(escape(str(item.get("label", item.get("step", "")))), styles["BodyText"]),
                 Paragraph(name, styles["BodyText"]),
@@ -84,9 +86,13 @@ def build_analysis_pdf(analysis, answers, routine, doctors=None, labels=None, ba
             ("PADDING", (0, 0), (-1, -1), 5),
         ]))
         story.extend([table, Spacer(1, 3 * mm)])
-    story.append(Paragraph("Prix total de la routine : %s hors taxes et livraison · budget déclaré : %s DH" % (
+    story.append(Paragraph("Prix total de la routine complète : %s hors taxes et livraison · budget déclaré : %s DH" % (
         escape(money(routine.get("total", 0))), escape(str(answers.get("budget", "—"))),
     ), styles["Heading3"]))
+    if routine.get("over_budget_amount"):
+        story.append(Paragraph("Dépassement de budget : %s" % escape(money(routine["over_budget_amount"])), styles["Heading4"]))
+        if routine.get("budget_note"):
+            story.append(Paragraph(escape(routine["budget_note"]), styles["BodyText"]))
 
     if doctors:
         story.append(Paragraph("Dermatologues à proximité (source : %s)" % escape(doctors[0]["source"]), styles["Heading2"]))

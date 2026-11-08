@@ -1,50 +1,50 @@
-default_code,skin_types,concerns,routine_step,morning,evening,active_keys,inci_actives,sensitive_avoid
-ALY-001,dry|oily|combination|normal|sensitive,blackheads|pores|blemishes|shine,cleanse,1,1,,,0
-ALY-002,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,snail_mucin,Mucine d’escargot (mention explicite dans le nom du produit),0
-ALY-003,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,,,0
-ALY-004,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0
-ALY-005,normal|oily|combination|dry,blackheads|pores|blemishes|shine,other,0,0,,,0
-ALY-006,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-007,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-008,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,centella,Centella asiatica (mention explicite dans le nom du produit),0
-ALY-009,normal|oily|combination|dry,blackheads|pores|blemishes|shine,other,0,0,,,0
-ALY-010,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,aha|bha,AHA/BHA/ PHA (mention explicite dans le nom; dosage INCI à vérifier),1
-ALY-011,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-012,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-013,normal|oily|combination|dry,blackheads|pores|blemishes|shine,cleanse,1,1,,,0
-ALY-014,dry|oily|combination|normal|sensitive,blackheads|pores|blemishes|shine,remove,0,1,,,0
-ALY-015,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-016,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-017,normal|oily|combination|dry,blackheads|pores|blemishes|shine,cleanse,1,1,,,0
-ALY-018,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,hyaluronic_acid,Acide hyaluronique (mention explicite dans le nom du produit),0
-ALY-019,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0
-ALY-020,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0
-ALY-021,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-022,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-023,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0
-ALY-024,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0
-ALY-025,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0
-ALY-026,normal|oily|combination|dry,blackheads|pores|blemishes|shine,other,0,0,,,0
-ALY-027,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0
-ALY-028,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0
-ALY-029,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0
-ALY-030,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,hyaluronic_acid,Acide hyaluronique (mention explicite dans le nom du produit),0
-ALY-031,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0
-ALY-032,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0
-ALY-033,dry|oily|combination|normal|sensitive,dehydration,other,0,1,urea,Urée (mention explicite dans le nom du produit),0
-ALY-034,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-035,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0
-ALY-036,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-037,dry|oily|combination|normal|sensitive,blackheads|pores|blemishes|shine,cleanse,1,1,,,0
-ALY-038,dry|oily|combination|normal|sensitive,blackheads|pores|blemishes|shine,cleanse,1,1,,,0
-ALY-039,dry|oily|combination|normal|sensitive,dehydration,other,0,0,,,0
-ALY-040,dry|oily|combination|normal|sensitive,dehydration|texture,serum,1,1,,,0
-ALY-041,normal|oily|combination|dry,dullness|pigmentation_marks,serum,1,1,,,0
-ALY-042,normal|oily|combination,dehydration|shine,hydrate,1,1,,,0
-ALY-043,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0
-ALY-044,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0
-ALY-045,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0
-ALY-046,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0
-ALY-047,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0
-ALY-048,dry|oily|combination|normal|sensitive,,other,0,0,,,0
-ALY-049,dry|oily|combination|normal|sensitive,,other,0,0,,,0
+default_code,skin_types,concerns,routine_step,morning,evening,active_keys,inci_actives,sensitive_avoid,placeholder
+ALY-001,dry|oily|combination|normal|sensitive,blackheads|pores|blemishes|shine,cleanse,1,1,,,0,0
+ALY-002,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,snail_mucin,Mucine d’escargot (mention explicite dans le nom du produit),0,0
+ALY-003,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,,,0,0
+ALY-004,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0,0
+ALY-005,normal|oily|combination|dry,blackheads|pores|blemishes|shine,other,0,0,,,0,0
+ALY-006,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0,0
+ALY-007,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0,0
+ALY-008,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,centella,Centella asiatica (mention explicite dans le nom du produit),0,0
+ALY-009,normal|oily|combination|dry,blackheads|pores|blemishes|shine,other,0,0,,,0,0
+ALY-010,normal|oily|combination,blackheads|pores|blemishes|texture|shine,serum,1,1,aha|bha,AHA/BHA/ PHA (mention explicite dans le nom; dosage INCI à vérifier),1,0
+ALY-011,dry|normal|combination|oily,dehydration|dullness,hydrate,1,1,,,0,0
+ALY-012,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0,0
+ALY-013,oily|combination|normal,blackheads|pores|blemishes|shine,cleanse,1,1,,,0,0
+ALY-014,dry|oily|combination|normal|sensitive,blackheads|pores|blemishes|shine,remove,0,1,,,0,0
+ALY-015,dry|sensitive,dehydration|redness|texture,hydrate,1,1,,,0,0
+ALY-016,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0,0
+ALY-017,oily|combination|normal,blackheads|pores|blemishes|shine,cleanse,1,1,,,0,0
+ALY-018,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,hyaluronic_acid,Acide hyaluronique (mention explicite dans le nom du produit),0,0
+ALY-019,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0,0
+ALY-020,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0,0
+ALY-021,normal|combination|oily|dry,dehydration|shine|pores|dullness,hydrate,1,1,,,0,0
+ALY-022,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0,0
+ALY-023,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0,0
+ALY-024,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0,0
+ALY-025,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0,0
+ALY-026,normal|oily|combination|dry,blackheads|pores|blemishes|shine,other,0,0,,,0,0
+ALY-027,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0,0
+ALY-028,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0,0
+ALY-029,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0,0
+ALY-030,normal|oily|combination|dry,texture|pigmentation_marks|dehydration|dullness,serum,1,1,hyaluronic_acid,Acide hyaluronique (mention explicite dans le nom du produit),0,0
+ALY-031,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0,0
+ALY-032,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0,0
+ALY-033,dry|oily|combination|normal|sensitive,dehydration,other,0,1,urea,Urée (mention explicite dans le nom du produit),0,0
+ALY-034,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0,0
+ALY-035,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0,0
+ALY-036,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0,0
+ALY-037,oily|combination|normal,blackheads|pores|shine,cleanse,1,1,,,0,0
+ALY-038,dry|oily|combination|normal|sensitive,blackheads|pores|blemishes|shine,cleanse,1,1,,,0,1
+ALY-039,dry|oily|combination|normal|sensitive,dehydration,other,0,0,,,0,1
+ALY-040,dry|oily|combination|normal|sensitive,dehydration|texture,serum,1,1,,,0,1
+ALY-041,normal|oily|combination|dry,dullness|pigmentation_marks,serum,1,1,,,0,1
+ALY-042,normal|oily|combination,dehydration|shine,hydrate,1,1,,,0,1
+ALY-043,dry|normal|combination|sensitive,dehydration|redness|texture,hydrate,1,1,,,0,1
+ALY-044,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0,1
+ALY-045,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0,1
+ALY-046,dry|oily|combination|normal|sensitive,dehydration,other,0,1,,,0,1
+ALY-047,dry|oily|combination|normal|sensitive,pigmentation_marks|dullness,spf,1,0,,,0,1
+ALY-048,dry|oily|combination|normal|sensitive,,other,0,0,,,0,1
+ALY-049,dry|oily|combination|normal|sensitive,,other,0,0,,,0,1

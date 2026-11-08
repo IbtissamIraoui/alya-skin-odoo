@@ -21,14 +21,15 @@
         <field name="comment">Tableau de bord, analyses IA en lecture, alertes de retour en stock et réapprovisionnement.</field>
     </record>
 
-    <!-- Administrateur : en plus, configuration IA et 3D, suppression des données d'analyse. -->
+    <!-- Administrateur : en plus, catalogue (création, prix, publication), configuration IA et 3D,
+         suppression des données d'analyse. -->
     <record id="group_alya_admin" model="res.groups">
         <field name="name">Alya Administrateur</field>
         <field name="sequence">20</field>
         <field name="privilege_id" ref="res_groups_privilege_alya"/>
-        <field name="implied_ids" eval="[(4, ref('group_alya_manager'))]"/>
+        <field name="implied_ids" eval="[(4, ref('group_alya_manager')), (4, ref('product.group_product_manager'))]"/>
         <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
-        <field name="comment">Configuration de l'analyse IA et de la boutique 3D, suppression des données d'analyse.</field>
+        <field name="comment">Création des produits, prix et publication sur le site, configuration de l'analyse IA et de la boutique 3D, suppression des données d'analyse.</field>
     </record>
 
     <!-- Les gestionnaires ne voient pas les accès dont les données ont été effacées. -->

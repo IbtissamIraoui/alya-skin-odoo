@@ -26,6 +26,11 @@ class ProductTemplate(models.Model):
     alya_inci_actives = fields.Char(string="Actifs INCI documentés / à confirmer")
     alya_sensitive_avoid = fields.Boolean(string="À éviter pour une peau sensible")
     alya_metadata_demo_only = fields.Boolean(string="Métadonnées de démonstration", default=False)
+    alya_catalog_placeholder = fields.Boolean(
+        string="Produit générique de démonstration",
+        help="Référence générique « Alya Skin … de démonstration » : la routine ne la propose "
+             "que si aucun produit de marque ne convient à l’étape.",
+    )
 
 
 

@@ -190,7 +190,8 @@
                                                 <div>
                                                     <a t-att-href="item['url']" t-out="item['name']"/>
                                                     <p class="form-text mb-1" t-out="item['description']"/>
-                                                    <p class="mb-1"><strong t-out="money(item['price'])"/> · <span t-if="item['available_qty'] > 0">En stock</span><span t-else="">Rupture de stock</span></p>
+                                                    <p class="mb-1"><strong t-out="money(item['price'])"/> · <span t-if="item['available_qty'] > 0">En stock</span><span t-else="">Rupture de stock</span> <span t-if="item.get('over_budget')" class="badge text-bg-warning alya-badge">Hors budget</span></p>
+                                                    <p t-if="item.get('over_budget_note')" class="form-text mb-1" t-out="item['over_budget_note']"/>
                                                     <p class="form-text mb-1"><t t-out="item['inci']"/></p>
                                                     <form t-if="item['available_qty'] > 0" method="post" t-att-action="'/guide-routine-premium/analyse/%s/panier' % token">
                                                         <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
@@ -205,7 +206,11 @@
                             </t>
                             <p t-if="routine.get('metadata_note')" class="form-text" t-out="routine['metadata_note']"/>
                             <ul t-if="routine['conflicts']" class="alert alert-info"><li t-foreach="routine['conflicts']" t-as="conflict" t-out="conflict"/></ul>
-                            <p>Prix total de la routine : <strong t-out="money(routine['total'])"/> hors taxes et livraison · budget indiqué : <span t-out="routine['budget']"/> DH</p>
+                            <p>Prix total de la routine complète : <strong t-out="money(routine['total'])"/> hors taxes et livraison · budget indiqué : <span t-out="routine['budget']"/> DH</p>
+                            <div t-if="routine.get('over_budget_amount')" class="alert alert-warning">
+                                <strong>Dépassement de budget : <t t-out="money(routine['over_budget_amount'])"/></strong>
+                                <p class="mb-0" t-out="routine.get('budget_note')"/>
+                            </div>
                             <a class="btn btn-outline-secondary" t-att-href="'/guide-routine-premium/analyse/%s/pdf' % token">Télécharger le PDF</a>
                             <form class="d-inline" method="post" t-att-action="'/guide-routine-premium/analyse/%s/panier' % token"><input type="hidden" name="csrf_token" t-att-value="csrf_token"/><button class="btn alya-button" t-if="not routine['blocked_for_safety']" type="submit">Ajouter la routine au panier</button></form>
                             <div t-if="routine.get('advice')">

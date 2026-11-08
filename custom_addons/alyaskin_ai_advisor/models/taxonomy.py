@@ -63,6 +63,7 @@ class AlyaSkinMetadataLoader(models.AbstractModel):
                     "alya_inci_actives": row["inci_actives"] or "À confirmer sur l’emballage; INCI détaillé non fourni.",
                     "alya_sensitive_avoid": row["sensitive_avoid"] == "1",
                     "alya_metadata_demo_only": True,
+                    "alya_catalog_placeholder": row.get("placeholder") == "1",
                 }
                 values["alya_skin_type_ids"] = [fields.Command.set(
                     self.env["alyaskin.skin.profile"].sudo().search(

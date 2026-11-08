@@ -226,10 +226,13 @@
         </field>
     </record>
 
-    <record id="action_alya_ai_config" model="ir.actions.act_window">
+    <!-- Le menu ouvre toujours l'unique fiche, relue depuis la configuration enregistrée
+         (une action fenêtre sans res_id ouvrirait un formulaire vide /new). -->
+    <record id="action_alya_ai_config_open" model="ir.actions.server">
         <field name="name">Configuration IA</field>
-        <field name="res_model">alya.ai.config</field>
-        <field name="view_mode">form</field>
-        <field name="target">current</field>
+        <field name="model_id" ref="alya_admin.model_alya_ai_config"/>
+        <field name="state">code</field>
+        <field name="group_ids" eval="[(4, ref('alya_admin.group_alya_admin'))]"/>
+        <field name="code">action = model.action_open_config()</field>
     </record>
 </odoo>
