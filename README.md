@@ -11,6 +11,42 @@ Jadida, construit sur Odoo 19 et PostgreSQL 15. Il ajoute cinq modules personnal
 | `alya_shop_3d` | Visite 3D du magasin à l'adresse `/boutique-3d` |
 | `alya_admin` | Application « Alya Skin » du back-office : tableau de bord, analyses IA, configuration |
 
+## Aperçu
+
+### Visite 3D du magasin
+
+![Entrée du magasin en 3D](docs/captures/magasin-3d.jpg)
+
+| Dans les rayons | Cabine d'analyse de peau |
+|---|---|
+| ![Rayon des nettoyants en 3D](docs/captures/rayon-3d.jpg) | ![Cabine d'analyse de peau en 3D](docs/captures/cabine-analyse-3d.jpg) |
+
+Un clic sur un produit ouvre sa fiche, avec le stock réel d'Odoo et l'ajout au panier :
+
+![Fiche produit ouverte dans la visite 3D](docs/captures/fiche-produit-3d.jpg)
+
+### Site e-commerce
+
+| Accueil | Boutique |
+|---|---|
+| ![Page d'accueil](docs/captures/accueil.jpg) | ![Catalogue de la boutique](docs/captures/boutique.jpg) |
+| **Guide de routine gratuit** | **Analyse de peau premium** |
+| ![Guide de routine en six questions](docs/captures/guide-routine.jpg) | ![Page d'achat de l'analyse de peau](docs/captures/analyse-premium.jpg) |
+
+### Back-office
+
+Tableau de bord Alya Skin :
+
+![Tableau de bord du back-office](docs/captures/tableau-de-bord.jpg)
+
+Produits critiques à réapprovisionner, avec le meilleur fournisseur :
+
+![Liste des produits critiques](docs/captures/produits-critiques.jpg)
+
+Toutes les données affichées (clients, ventes, stocks) sont fictives.
+
+---
+
 Ce guide explique comment installer le projet sur **Windows**, de zéro, en une trentaine de
 minutes. Pour un Mac, voir `docs/GUIDE_INSTALLATION_MAC.md`.
 
